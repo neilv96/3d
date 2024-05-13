@@ -1,0 +1,11 @@
+<div class="w-full h-12 flex items-center justify-center bg-themeColor02-100 relative">
+		<div class="tracking wide">3D Sandbox</div>
+		<div class="absolute right-6">
+				<button class="" mat-button [matMenuTriggerFor]="menu">Menu</button>
+				<mat-menu #menu="matMenu">
+						<div class="text-themeColor02-100 p-2 cursor-pointer hover:bg-gray-400" *ngFor="let i of routes" [routerLink]="i.path">
+								{{i.title}}
+						</div>
+				</mat-menu>
+		</div>
+</div>

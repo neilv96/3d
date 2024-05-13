@@ -1,0 +1,40 @@
+
+				<th-canvas>
+						<th-scene [background]="'#ffffff' | color" [castShadow]="false" [position]="[0,0,0]" #scene>
+								<th-ambientLight [intensity]="5" [color]="'#ffffff' | color "/>
+								<th-group>
+										<th-object3D  #bus (onLoaded)="objInit($event)" (beforeRender)="beforeRender($event)" loadGLTF url="assets/3d/bus.glb" [position]="[0,-1,0]">
+												<th-mesh #door [refById]="'Door1_0'" (onClick)="animate()">
+												</th-mesh>
+												<th-mesh #door2 [refById]="'Door2'"></th-mesh>
+												<th-mesh #exterior [refById]="'Exterior'"></th-mesh>
+
+										</th-object3D>
+								</th-group>
+								<th-directionalLight
+					#light1
+										[castShadow]="false"
+										[position]="[3,1.5,-3]"
+										[color]="'#ffffff' | color"
+										[intensity]="5"
+								/>
+								<th-directionalLight
+					#light2
+										[castShadow]="false"
+										[position]="[-3,1.5,3]"
+										[color]="'#ffffff' | color"
+										[intensity]="5"
+								/>
+								<!--						<th-mesh  [receiveShadow]="true" [rotation]="[(3 * Math.PI) / 2, 0, 0]" [position]="[0, -3, 0]">-->
+								<!--								<th-planeGeometry [args]="[100, 100]"/>-->
+								<!--								<th-meshBasicMaterial [color]="'#ffffff' | color"/>-->
+								<!--						</th-mesh>-->
+								<th-perspectiveCamera #camera2 [args]="[25, 2, 0.1, 100]"  [rotation]="[0,0,0]" [position]="[15,4,15]">
+										<th-orbitControls [target]="[0,0,0]" [threeEvents]="{
+										end: getPos | bind : this
+										}"
+										                  [enablePan]="true" [enableRotate]="true" [enableZoom]="true" #controls [autoRotateSpeed]="-2" [autoRotate]="false">
+										</th-orbitControls>
+								</th-perspectiveCamera>
+						</th-scene>
+				</th-canvas>

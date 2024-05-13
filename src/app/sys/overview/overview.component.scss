@@ -1,0 +1,9 @@
+::ng-deep select {
+	color: black;
+}
+
+.annotation-headers {
+	@apply h-6 pt-1 px-2 flex items-center;
+	@apply text-white font-bold uppercase text-sm leading-none;
+	//transform : skewX(-16deg);
+}

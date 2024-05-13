@@ -1,0 +1,103 @@
+<th-canvas>
+		<th-scene>
+				<th-mesh #parentSphere (beforeRender)="beforeSphereRender()"[rotation]="[-Math.PI/2,0,0]">
+						<th-sphereGeometry  [args]="[8,32,16]"></th-sphereGeometry>
+						<th-meshBasicMaterial [objRef]="textureMaterial"></th-meshBasicMaterial>
+				</th-mesh>
+				<th-mesh [position]="[-0.6,0,-3]">
+						<th-sphereGeometry [args]="[1,32,16]"></th-sphereGeometry>
+						<th-meshBasicMaterial [side]="THREE.DoubleSide" [opacity]="0.5" [transparent]="true" [wireframe]="false" [color]="'white' | color"></th-meshBasicMaterial>
+				</th-mesh>
+
+
+				<th-mesh (onClick)="onHover()">
+						<th-cSS3DObject  [scale]="[0.008, 0.008, 0.008]" [position]="[1.5, 2, -3]">
+								<div class="uppercase tracking-wide">Memory</div>
+						</th-cSS3DObject>
+				</th-mesh>
+				<th-mesh [position]="[0.3, 1,-3]">
+						<th-sphereGeometry [args]="[0.2,32,16]"></th-sphereGeometry>
+						<th-meshBasicMaterial [side]="THREE.DoubleSide" [opacity]="1" [transparent]="true" [wireframe]="false" [color]="'white' | color"></th-meshBasicMaterial>
+				</th-mesh>
+				<th-mesh [position]="[1.7,1,-3]">
+						<th-boxGeometry [args]="[2,0.3,0.1]"></th-boxGeometry>
+						<th-meshBasicMaterial [transparent]="true" [opacity]="0.2"  [color]="'white' | color"></th-meshBasicMaterial>
+				</th-mesh>
+				<th-mesh [position]="[1.7,1,-3]">
+						<th-lineSegments [objRef]="edges1"></th-lineSegments>
+				</th-mesh>
+
+				<th-mesh>
+						<th-cSS3DObject  [scale]="[0.008, 0.008, 0.008]" [position]="[1.8, 1.5, -3]">
+								<div class="uppercase tracking-wide">Music</div>
+						</th-cSS3DObject>
+				</th-mesh>
+				<th-mesh [position]="[0.6, 0.5,-3]">
+						<th-sphereGeometry [args]="[0.2,32,16]"></th-sphereGeometry>
+						<th-meshBasicMaterial [side]="THREE.DoubleSide" [opacity]="1" [transparent]="true" [wireframe]="false" [color]="'white' | color"></th-meshBasicMaterial>
+				</th-mesh>
+				<th-mesh [position]="[2,0.5,-3]">
+						<th-boxGeometry [args]="[2,0.3,0.1]"></th-boxGeometry>
+						<th-meshBasicMaterial  [transparent]="true" [opacity]="0.2" [color]="'white' | color"></th-meshBasicMaterial>
+				</th-mesh>
+				<th-mesh [position]="[2,0.5,-3]">
+						<th-lineSegments [objRef]="edges2"></th-lineSegments>
+				</th-mesh>
+
+				<th-mesh>
+						<th-cSS3DObject  [scale]="[0.008, 0.008, 0.008]" [position]="[1.9, 1, -3]">
+								<div class="uppercase tracking-wide">Xbox Live</div>
+						</th-cSS3DObject>
+				</th-mesh>
+				<th-mesh [position]="[0.7, 0,-3]">
+						<th-sphereGeometry [args]="[0.2,32,16]"></th-sphereGeometry>
+						<th-meshBasicMaterial [side]="THREE.DoubleSide" [opacity]="1" [transparent]="true" [wireframe]="false" [color]="'white' | color"></th-meshBasicMaterial>
+				</th-mesh>
+				<th-mesh #box1 [position]="[2.1,0,-3]">
+						<th-boxGeometry [args]="[2,0.3,0.1]"></th-boxGeometry>
+						<th-meshBasicMaterial [transparent]="true" [opacity]="0.2"  [color]="'white' | color"></th-meshBasicMaterial>
+				</th-mesh>
+				<th-mesh [position]="[2.1,0,-3]">
+						<th-lineSegments [objRef]="edges3"></th-lineSegments>
+				</th-mesh>
+
+
+				<th-mesh>
+						<th-cSS3DObject  [scale]="[0.008, 0.008, 0.008]" [position]="[1.8, 0.5, -3]">
+								<div class="uppercase tracking-wide">Settings</div>
+						</th-cSS3DObject>
+				</th-mesh>
+				<th-mesh [position]="[0.6, -0.5,-3]">
+						<th-sphereGeometry [args]="[0.2,32,16]"></th-sphereGeometry>
+						<th-meshBasicMaterial [side]="THREE.DoubleSide" [opacity]="1" [transparent]="true" [wireframe]="false" [color]="'white' | color"></th-meshBasicMaterial>
+				</th-mesh>
+				<th-mesh [position]="[2,-0.5,-3]">
+						<th-boxGeometry [args]="[2,0.3,0.1]"></th-boxGeometry>
+						<th-meshBasicMaterial [transparent]="true" [opacity]="0.2"  [color]="'white' | color"></th-meshBasicMaterial>
+				</th-mesh>
+				<th-mesh [position]="[2,-0.5,-3]">
+						<th-lineSegments [objRef]="edges4"></th-lineSegments>
+				</th-mesh>
+
+				<th-pointLight
+			#light1
+						[castShadow]="false"
+						[position]="[0,1, 0]"
+						[color]="'#ffffff' | color"
+						[intensity]="20"
+			[distance]="100"
+			[decay]="20"
+				/>
+				<th-ambientLight [intensity]="1" [color]="'#ffffff' | color "/>
+
+
+
+				<th-perspectiveCamera #camera2 [args]="[75, 2, 0.1, 100]" [rotation]="[0,0,0]" [position]="[0,0,1]">
+						<th-orbitControls [target]="[0,0,0]"
+						>
+						</th-orbitControls>
+				</th-perspectiveCamera>
+<!--				<th-pointLightHelper [args]="[light1.objRef,1]"/>-->
+		</th-scene>
+</th-canvas>
+

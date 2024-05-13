@@ -1,0 +1,97 @@
+<th-canvas>
+		<th-scene>
+				<th-object3D #phone_1 [position]="[-1,-1,-2]" [rotation]="[0, Math.PI/3, 0]" loadGLTF url="assets/3d/iphone.glb">
+						<th-mesh #placeholder [refById]="'Screen_Placeholder'">
+								<th-meshBasicMaterial
+												[opacity]="0"
+												[blending]="THREE.NoBlending"
+												[side]="THREE.DoubleSide"
+												[color]="'black' | color"
+								/>
+						</th-mesh>
+						<th-cSS3DObject (mouseleave)="leavePhone(phone_1, 0)" (mouseover)="hoverPhone(phone_1)" [position]="[0.03,0.75,0.1]" [scale]="[0.005, 0.005, 0.005]">
+								<iframe style="width: 330px; height: 700px" class="rounded-3xl" [src]="'https://www.wikipedia.org' | sanitizeUrl" frameborder="0" allowfullscreen></iframe>
+						</th-cSS3DObject>
+
+				</th-object3D>
+				<th-object3D #iphone_2 [position]="[0,-1,-2]" [rotation]="[0, Math.PI/3, 0]" loadGLTF url="assets/3d/iphone.glb">
+						<th-mesh #placeholder [refById]="'Screen_Placeholder'">
+								<th-meshBasicMaterial
+												[opacity]="0"
+												[blending]="THREE.NoBlending"
+												[side]="THREE.DoubleSide"
+												[color]="'black' | color"
+								/>
+						</th-mesh>
+						<th-cSS3DObject (click)="clickPhone(iphone_2)" (mousedown)="clickPhone(iphone_2)" (mouseleave)="leavePhone(iphone_2, 1)" (mouseover)="hoverPhone(iphone_2)" [position]="[0.03,0.75,0.1]" [scale]="[0.005, 0.005, 0.005]">
+								<iframe (mousedown)="clickPhone(iphone_2)"  style="width: 330px; height: 700px" class="rounded-3xl" [src]="'https://www.wikipedia.org' | sanitizeUrl" frameborder="0" allowfullscreen></iframe>
+						</th-cSS3DObject>
+
+				</th-object3D>
+				<th-object3D #iphone_3 [position]="[1,-1,-2]" [rotation]="[0, Math.PI/3, 0]" loadGLTF url="assets/3d/iphone.glb">
+						<th-mesh #placeholder [refById]="'Screen_Placeholder'">
+								<th-meshBasicMaterial
+												[opacity]="0"
+												[blending]="THREE.NoBlending"
+												[side]="THREE.DoubleSide"
+												[color]="'black' | color"
+								/>
+						</th-mesh>
+						<th-cSS3DObject (mouseleave)="leavePhone(iphone_3, 2)" (mouseover)="hoverPhone(iphone_3)" [position]="[0.03,0.75,0.1]" [scale]="[0.005, 0.005, 0.005]">
+								<iframe style="width: 330px; height: 700px" class="rounded-3xl" [src]="'https://www.wikipedia.org' | sanitizeUrl" frameborder="0" allowfullscreen></iframe>
+						</th-cSS3DObject>
+
+				</th-object3D>
+				<th-object3D #iphone_4 [position]="[2,-1,-2]" [rotation]="[0, Math.PI/3, 0]" loadGLTF url="assets/3d/iphone.glb">
+						<th-mesh #placeholder [refById]="'Screen_Placeholder'">
+								<th-meshBasicMaterial
+												[opacity]="0"
+												[blending]="THREE.NoBlending"
+												[side]="THREE.DoubleSide"
+												[color]="'black' | color"
+								/>
+						</th-mesh>
+						<th-cSS3DObject (mouseleave)="leavePhone(iphone_4, 3)" (mouseover)="hoverPhone(iphone_4)" [position]="[0.03,0.75,0.1]" [scale]="[0.005, 0.005, 0.005]">
+								<iframe style="width: 330px; height: 700px" class="rounded-3xl" [src]="'https://www.wikipedia.org' | sanitizeUrl" frameborder="0" allowfullscreen></iframe>
+						</th-cSS3DObject>
+
+				</th-object3D>
+				<th-ambientLight [intensity]="1"></th-ambientLight>
+				<th-directionalLight
+			#light
+						[castShadow]="true"
+						[position]="[0,5,0]"
+						[lookAt]="[0,0,0]"
+						[color]="'#ffffff' | color"
+						[intensity]="2"
+
+				/>
+				<th-directionalLight
+
+								[castShadow]="true"
+								[position]="[0,2,-5]"
+								[lookAt]="[0,0,0]"
+								[color]="'#ffffff' | color"
+								[intensity]="2"
+
+				/>
+				<th-directionalLight
+
+								[castShadow]="true"
+								[position]="[0,2,5]"
+								[lookAt]="[0,0,0]"
+								[color]="'#ffffff' | color"
+								[intensity]="2"
+
+				/>
+
+				<!--								<th-mesh [receiveShadow]="true" [rotation]="[(3 * Math.PI) / 2, 0, 0]" [position]="[0, 0, 0]">-->
+				<!--										<th-planeGeometry #floor [args]="[100, 100]"/>-->
+				<!--										<th-meshStandardMaterial [fog]="true" [roughness]="0.5" [metalness]="1" [color]="floorColor"/>-->
+				<!--								</th-mesh>-->
+				<th-perspectiveCamera #camera2 [args]="[75, 2, 0.1, 100]" [rotation]="[0,0,0]" [position]="[2,0,2]">
+						<th-orbitControls #controls>
+						</th-orbitControls>
+				</th-perspectiveCamera>
+		</th-scene>
+</th-canvas>

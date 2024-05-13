@@ -1,0 +1,80 @@
+<div class="relative w-full h-full">
+		<th-canvas #canvas [disableDefaultView]="true"
+		           [viewPort]="{
+    x: 0,
+    y: 0,
+    width: 0.5 * canvasWidth,
+    height: canvasHeight
+  }"
+		>
+				<th-scene (beforeRender)="beforeSceneRender()" [background]="'#ffffff' | color" [castShadow]="false" #scene>
+
+						<th-gridHelper/>
+						<th-group>
+								<th-object3D [position]="[0,0.4,0]" loadGLTF url="assets/3d/warehouse/warehouse.glb"></th-object3D>
+								<th-object3D [scale]="[0.025,0.025,0.025]" (onLoaded)="onSheetLoad()" [visible]="addMode.sheet" #sheet loadGLTF url="assets/3d/warehouse/metal_sheet.glb"></th-object3D>
+								<th-object3D [scale]="[0.03,0.03,0.03]" (beforeRender)="beforePalletRender()" (onLoaded)="onPalletLoad()" [visible]="addMode.pallet" #pallet loadGLTF url="assets/3d/warehouse/pallet.glb"></th-object3D>
+						</th-group>
+
+						<th-ambientLight [intensity]="2" [color]="'#ffffff' | color "/>
+						<th-directionalLight
+				#light1
+								[castShadow]="false"
+								[position]="[3,1.5,-3]"
+								[color]="'#ffffff' | color"
+								[intensity]="2"
+						/>
+						<th-directionalLight
+				#light2
+								[castShadow]="false"
+								[position]="[-3,1.5,3]"
+								[color]="'#ffffff' | color"
+								[intensity]="2"
+						/>
+				</th-scene>
+				<th-view (click)="onMouseClick($event)" #thView
+				         *ngFor="let view of views; let i = index"
+				         [scene]="scene"
+				         [viewPort]="{
+      x: view.left * canvasWidth,
+      y: view.bottom * canvasHeight,
+      width: view.width * canvasWidth,
+      height: view.height * canvasHeight
+    }"
+				         [scissor]="thView.viewPort"
+				         [scissorTest]="true"
+				         [clearColor]="view.background"
+				>
+						<th-perspectiveCamera
+				#camera
+								[position]="$any(view.eye)"
+								[fov]="view.fov"
+								[aspect]="2"
+								[near]="1"
+								[far]="1000"
+								[lookAt]="$any(view.up)"
+						>
+								<th-orbitControls *ngIf="view.controls" [target]="[0,0,0]">
+
+								</th-orbitControls>
+						</th-perspectiveCamera>
+				</th-view>
+
+		</th-canvas>
+		<div class="absolute left-1/2 top-1/2 w-1/2 h-1/2 grid grid-cols-4 gap-1 p-2">
+				<div class="flex flex-col border border-white">
+						<div class="border-b border-white p-1">Controls</div>
+						<div class="p-1 cursor-pointer hover:bg-gray-800" (click)="addSheet($event,'sheet')">Add Sheet</div>
+						<div class="p-1 cursor-pointer hover:bg-gray-800" (click)="addSheet($event,'pallet')">Add Pallet</div>
+				</div>
+				<div class="col-span-3 flex flex-col gap-1">
+						<div class="flex items-center border border-white gap-1 p-1" *ngFor="let i of items">
+								<div class="w-48 ">{{i.name}}</div>
+								<div class="text-sm"><span class="font-bold">Width:</span> {{i.dimensions.width}}</div>
+								<div class="text-sm"><span class="font-bold">Height:</span> {{i.dimensions.height}}</div>
+								<div class="text-sm"><span class="font-bold">Depth:</span>{{i.dimensions.depth}}</div>
+						</div>
+
+				</div>
+		</div>
+</div>

@@ -1,0 +1,36 @@
+<div class="w-full h-full flex">
+		<th-canvas>
+				<th-scene #scene [background]="'#ffffff' | color">
+						<th-effectComposer >
+								<th-renderPass/>
+																<th-unrealBloomPass [strength]="0.2"/>
+								<th-sMAAPass></th-sMAAPass>
+								<!--								<th-shaderPass [args]="[LuminosityShader]" [uniforms]="{ amount: { value: shiftAmount } }" />-->
+						</th-effectComposer>
+						<th-ambientLight [intensity]="3"/>
+						<th-group>
+								<th-object3D (onLoaded)="objInit($event)" #kym loadGLTF url="assets/3d/kym.glb" [position]="[0,0,0]">
+
+										<th-mesh [refById]="'Visor'">
+												<th-meshPhysicalMaterial [transparent]="false" [opacity]="0.95" [roughness]="0" [transmission]="1" [color]="'#000000' | color" />
+										</th-mesh>
+								</th-object3D>
+						</th-group>
+						<th-directionalLight
+				#light1
+								[castShadow]="false"
+								[position]="[-3,2,0]"
+								[color]="'#ffffff' | color"
+								[intensity]="5"
+						/>
+						<th-mesh [receiveShadow]="true" [rotation]="[(3 * Math.PI) / 2, 0, 0]" [position]="[0, -3, 0]">
+								<th-planeGeometry [args]="[100, 100]" />
+								<th-meshBasicMaterial [color]="'#ffffff' | color" />
+						</th-mesh>
+						<th-perspectiveCamera #camera2 [args]="[75, 2, 0.1, 100]" [rotation]="[0,0,0]" [position]="[0,2,0]">
+								<th-orbitControls  [enablePan]="true" [enableRotate]="true" [enableZoom]="true"  #controls [autoRotate]="false">
+								</th-orbitControls>
+						</th-perspectiveCamera>
+				</th-scene>
+		</th-canvas>
+</div>

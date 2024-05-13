@@ -1,0 +1,37 @@
+	<th-canvas>
+						<th-scene [background]="'#ffffff' | color" [castShadow]="false" [position]="[0,0,0]" #scene>
+
+								<th-mesh (beforeRender)="beforeRender()"  #box>
+										<th-boxGeometry [args]="[2,2,2]"/>
+										<th-shaderMaterial [objRef]="sMaterial"></th-shaderMaterial>
+								</th-mesh>
+<!--								<th-mesh (beforeRender)="beforeRender()"  #box>-->
+<!--										<th-boxGeometry [args]="[2,2,2]"/>-->
+<!--								<th-shaderMaterial [objRef]="sMaterial"></th-shaderMaterial>-->
+<!--								</th-mesh>-->
+
+								<th-ambientLight [intensity]="5" [color]="'#ffffff' | color "/>
+								<th-directionalLight
+					#light1
+										[castShadow]="false"
+										[position]="[3,1.5,-3]"
+										[color]="'#ffffff' | color"
+										[intensity]="5"
+								/>
+								<th-directionalLight
+					#light2
+										[castShadow]="false"
+										[position]="[-3,1.5,3]"
+										[color]="'#ffffff' | color"
+										[intensity]="5"
+								/>
+								<th-perspectiveCamera #camera2 [args]="[25, 2, 0.1, 100]" [rotation]="[0,0,0]" [position]="[15,4,15]">
+										<th-orbitControls [target]="[0,0,0]"
+										>
+										</th-orbitControls>
+								</th-perspectiveCamera>
+
+						</th-scene>
+
+				</th-canvas>
+

@@ -1,0 +1,75 @@
+<th-canvas>
+		<th-scene [background]="'#141414' | color" [castShadow]="false" [position]="[0,0,0]" #scene>
+
+				<th-object3D (beforeRender)="beforePodiumRender()"  (onLoaded)="onPodiumInit()" #podium [scale]=[7,7,7] [position]="[0,0,0]" loadGLTF url="assets/3d/circle-podium.glb">
+
+				</th-object3D>
+
+
+				<th-object3D (onLoaded)="onBoatInit()" [scale]="[0.5,0.5,0.5]" [visible]="visible[1]" #boat [position]="[0,-0.5,0]" loadGLTF url="assets/3d/boat.glb">
+
+				</th-object3D>
+				<th-object3D (onLoaded)="onBusInit($event)" (beforeRender)="beforeBusRender($event)"  [visible]="visible[2]" #bus [position]="[0,0.3,0]" loadGLTF url="assets/3d/bus.glb">
+
+				</th-object3D>
+				<th-object3D (onLoaded)="onBirdInit()" [visible]="visible[3]" #bird [position]="[0,1,0]" loadGLTF url="assets/3d/3d-logo.glb">
+
+				</th-object3D>
+				<th-object3D [visible]="visible[4]" #kym [position]="[0,1,0]" loadGLTF url="assets/3d/kym.glb">
+
+				</th-object3D>
+				<th-effectComposer *ngIf="visible[4]">
+
+						<th-renderPass/>
+
+						<th-unrealBloomPass [strength]="0.22"/>
+						<!--																<th-shaderPass [args]="[LuminosityShader]" [uniforms]="{ amount: { value: shiftAmount } }" />-->
+						<th-sMAAPass></th-sMAAPass>
+						<!--								<th-shaderPass [args]="[FXAAShader]"/>-->
+				</th-effectComposer>
+
+
+				<th-group [visible]="visible[0]">
+						<th-line [objRef]="line1"></th-line>
+						<th-cSS2DObject [visible]="visible[0]" [scale]="[0.03,0.03,0.03]" [rotation]="[0,Math.PI/2,0]" [position]="[3,4,0]">
+								<div class="flex flex-col text-turquoise  justify-center">
+										<div class="annotation-headers cursor-pointer">Track Wheels</div>
+								</div>
+						</th-cSS2DObject>
+						<th-line [objRef]="line2"></th-line>
+						<th-cSS2DObject [visible]="visible[0]" [scale]="[0.03,0.03,0.03]" [rotation]="[0,Math.PI/2,0]" [position]="[0,3,-9]">
+								<div class="flex flex-col text-turquoise  justify-center">
+										<div (click)="clickBarrel()" class="annotation-headers cursor-pointer">Barrel</div>
+								</div>
+						</th-cSS2DObject>
+
+						<th-object3D (onLoaded)="onTankInit()" #tank [scale]="[0.3,0.3,0.3]" [position]="[0,0.1,0]" loadGLTF url="assets/3d/free_k-2_tank.glb">
+
+						</th-object3D>
+				</th-group>
+
+
+				<th-ambientLight [intensity]="2" [color]="'#ffffff' | color "/>
+				<th-directionalLight
+			#light1
+						[castShadow]="false"
+						[position]="[3,1.5,-3]"
+						[color]="'#ffffff' | color"
+						[intensity]="2"
+				/>
+				<th-directionalLight
+			#light2
+						[castShadow]="false"
+						[position]="[-3,1.5,3]"
+						[color]="'#ffffff' | color"
+						[intensity]="2"
+				/>
+				<th-perspectiveCamera #camera [args]="[50, 2, 0.1, 100]" [rotation]="[0,0,0]" [position]="[15,4,15]">
+						<th-orbitControls [autoRotate]="autoRotate.AutoRotate" #controls [target]="[0,0,0]"
+						>
+						</th-orbitControls>
+				</th-perspectiveCamera>
+
+		</th-scene>
+
+</th-canvas>

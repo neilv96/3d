@@ -3,6 +3,15 @@
 @tailwind components;
 @tailwind utilities;
 
-body,html {
-	@apply h-full w-full
+
+@font-face {
+	font-family: "mono";
+	src: url("./assets/fonts/JetBrainsMono/JetBrainsMono-Regular.ttf");
 }
+
+body,html {
+	@apply h-full w-full font-mono
+
+}
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }

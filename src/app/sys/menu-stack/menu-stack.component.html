@@ -1,0 +1,33 @@
+<div>
+		<th-canvas>
+				<th-scene>
+<!--						<ng-container *ngFor="let i of stacks; index as a">-->
+<!--								<th-mesh [position]="[0,0,0]">-->
+<!--										<th-cylinderGeometry [args]="[5,5,10,32]"></th-cylinderGeometry>-->
+<!--										<th-meshBasicMaterial ></th-meshBasicMaterial>-->
+<!--								</th-mesh>-->
+<!--						</ng-container>-->
+
+						<th-ambientLight [intensity]="5" [color]="'#ffffff' | color "/>
+						<th-directionalLight
+				#light1
+								[castShadow]="false"
+								[position]="[3,1.5,-3]"
+								[color]="'#ffffff' | color"
+								[intensity]="5"
+						/>
+						<th-directionalLight
+				#light2
+								[castShadow]="false"
+								[position]="[-3,1.5,3]"
+								[color]="'#ffffff' | color"
+								[intensity]="5"
+						/>
+						<th-perspectiveCamera #camera2 [args]="[25, 2, 0.1, 100]" [rotation]="[0,0,0]" [position]="[15,4,15]">
+								<th-orbitControls [target]="[0,0,0]"
+								>
+								</th-orbitControls>
+						</th-perspectiveCamera>
+				</th-scene>
+		</th-canvas>
+</div>
