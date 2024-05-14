@@ -1,0 +1,23 @@
+<th-canvas>
+		<th-scene #scene>
+
+
+				<th-cSS2DObject  *ngFor="let i of textData"
+				                [position]="i.position"
+				>
+						<div class="w-12">
+								{{ i.text }}
+						</div>
+				</th-cSS2DObject>
+
+				<th-ambientLight [intensity]="2"></th-ambientLight>
+				<th-directionalLight [color]="'#ffffff' | color"
+				                     [intensity]="5">
+				</th-directionalLight>
+
+				<th-perspectiveCamera [position]="[0,2, 40]" [args]="[75, 2, 0.1, 1000]">
+						<th-orbitControls [target]="[0,0,0]">
+						</th-orbitControls>
+				</th-perspectiveCamera>
+		</th-scene>
+</th-canvas>

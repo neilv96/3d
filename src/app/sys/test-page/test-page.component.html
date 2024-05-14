@@ -1,23 +1,13 @@
 <div class="w-full h-full flex">
-		<th-canvas>
-				<th-scene #scene>
-						<th-mesh #box>
-								<th-boxGeometry [args]="[4,4,4]"></th-boxGeometry>
-								<th-meshBasicMaterial [color]="'#000000' | color"></th-meshBasicMaterial>
-						</th-mesh>
 
-						<th-ambientLight [intensity]="2"></th-ambientLight>
-						<th-directionalLight [color]="'#ffffff' | color"
-						                     [intensity]="5">
-						</th-directionalLight>
+		<app-three-wrapper [lights]="lights" [camera]="camera" [controlProps]="controlProps">
+				<th-mesh >
+						<th-boxGeometry [args]="[4,4,4]"></th-boxGeometry>
+						<th-meshBasicMaterial [color]="'#000000' | color"></th-meshBasicMaterial>
+				</th-mesh>
+		</app-three-wrapper>
 
-						<th-perspectiveCamera [position]="[0,2, 20]" [args]="[45, aspect, 0.1, 100]">
-								<th-orbitControls [target]="[0,0,0]">
-								</th-orbitControls>
-						</th-perspectiveCamera>
-				</th-scene>
-		</th-canvas>
 		<div class="w-32 h-full">
-			<div class="cursor-pointer" (click)="doSomething()">CLICK ME</div>
+				<div class="cursor-pointer" (click)="doSomething()">CLICK ME</div>
 		</div>
 </div>

@@ -40,6 +40,7 @@ export class SandboxThreeComponent implements AfterViewInit {
 
 	constructor() {
 		this.initGUI();
+
 	}
 
 	ngAfterViewInit() {

@@ -13,6 +13,7 @@ import { WarehouseComponent } from './warehouse/warehouse.component';
 import { CtrlComponent } from './ctrl/ctrl.component';
 import { MenuStackComponent } from './menu-stack/menu-stack.component';
 import { TestPageComponent } from './test-page/test-page.component';
+import { ChartsComponent } from './charts/charts.component';
 
 export const routes: Routes = [
 	{
@@ -79,6 +80,11 @@ export const routes: Routes = [
 		path        : 'test-page',
 		title       : 'Test Page',
 		component   : TestPageComponent
+	},
+	{
+		path        : 'charts',
+		title       : 'Charts',
+		component   : ChartsComponent
 	}
 ];
 
