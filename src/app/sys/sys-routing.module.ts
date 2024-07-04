@@ -14,6 +14,13 @@ import { CtrlComponent } from './ctrl/ctrl.component';
 import { MenuStackComponent } from './menu-stack/menu-stack.component';
 import { TestPageComponent } from './test-page/test-page.component';
 import { ChartsComponent } from './charts/charts.component';
+import { DemoComponent } from './demo/demo.component';
+import { ThreeCubeComponent } from './three-cube/three-cube.component';
+import { CurlComponent } from './curl/curl.component';
+import { InstancedCubesComponent } from './instanced-cubes/instanced-cubes.component';
+import { CubeSceneComponent } from './cube-scene/cube-scene.component';
+import { LowPolyScenesComponent } from './low-poly-scenes/low-poly-scenes.component';
+import { TubeComponent } from './tube/tube.component';
 
 export const routes: Routes = [
 	{
@@ -85,6 +92,41 @@ export const routes: Routes = [
 		path        : 'charts',
 		title       : 'Charts',
 		component   : ChartsComponent
+	},
+	{
+		path        : 'demo',
+		title       : 'Demo',
+		component   : DemoComponent
+	},
+	{
+		path        : 'cube',
+		title       : 'Cube',
+		component   : ThreeCubeComponent
+	},
+	{
+		path        : 'cube-scene',
+		title       : 'Cube Scene',
+		component   : CubeSceneComponent
+	},
+	{
+		path        : 'curl',
+		title       : 'Curl Orb',
+		component   : CurlComponent
+	},
+	{
+		path        : 'instanced-cubes',
+		title       : 'Instanced Cubes',
+		component   : InstancedCubesComponent
+	},
+	{
+		path        : 'low-poly',
+		title       : 'Low Poly Scenes',
+		component   : LowPolyScenesComponent
+	},
+	{
+		path        : 'tube',
+		title       : 'Tube',
+		component   : TubeComponent
 	}
 ];
 

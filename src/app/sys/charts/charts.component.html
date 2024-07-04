@@ -1,9 +1,14 @@
-<div class="w-full h-full grid grid-cols-2">
+<div class="w-full h-full bg-gray-900 grid grid-cols-2 ">
+<!--		<app-force-directed-chart></app-force-directed-chart>-->
+
 		<div class="w-full h-full grid grid-rows-2">
 				<app-bar-chart></app-bar-chart>
 				<app-heat-map></app-heat-map>
 		</div>
-		<app-chord-chart [chordData]="chordData"></app-chord-chart>
+		<div class="w-full h-full grid grid-rows-1">
+				<app-force-directed-chart></app-force-directed-chart>
+<!--				<app-chord-chart [chordData]="chordData"></app-chord-chart>-->
+		</div>
 </div>
 
 <!--<app-chord-chart [chordData]="chordData"></app-chord-chart>-->

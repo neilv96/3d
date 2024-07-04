@@ -24,6 +24,15 @@ import { ChordChartComponent } from './charts/lib/components/chord-chart/chord-c
 import { BarChartComponent } from './charts/lib/components/bar-chart/bar-chart.component';
 import { SankeyChartComponent } from './charts/lib/components/sankey-chart/sankey-chart.component';
 import { HeatMapComponent } from './charts/lib/components/heat-map/heat-map.component';
+import { PieChartComponent } from './charts/lib/components/pie-chart/pie-chart.component';
+import { DemoComponent } from './demo/demo.component';
+import { ForceDirectedChartComponent } from './charts/lib/components/force-directed-chart/force-directed-chart.component';
+import { PlaceholderComponent } from './three-cube/components/placeholder/placeholder.component';
+import { CurlComponent } from './curl/curl.component';
+import { InstancedCubesComponent } from './instanced-cubes/instanced-cubes.component';
+import { CubeSceneComponent } from './cube-scene/cube-scene.component';
+import { LowPolyScenesComponent } from './low-poly-scenes/low-poly-scenes.component';
+import { TubeComponent } from './tube/tube.component';
 
 
 
@@ -49,7 +58,16 @@ import { HeatMapComponent } from './charts/lib/components/heat-map/heat-map.comp
             ChordChartComponent,
             BarChartComponent,
             SankeyChartComponent,
-            HeatMapComponent
+            HeatMapComponent,
+            PieChartComponent,
+            DemoComponent,
+            ForceDirectedChartComponent,
+            PlaceholderComponent,
+            CurlComponent,
+            InstancedCubesComponent,
+            CubeSceneComponent,
+            LowPolyScenesComponent,
+            TubeComponent
 	          ],
 	          exports     : [
 		          NavigationMenuComponent,

@@ -7,7 +7,10 @@ module.exports = {
 	],
 	theme  : {
 		fontFamily: {
-			mono: 'mono'
+			mono: 'mono',
+			neo: 'neo',
+			jersey: 'jersey',
+			teko: 'teko'
 		},
 		extend    : {
 

@@ -1,0 +1,97 @@
+<div class="h-full w-full flex items-center justify-center relative bg-white">
+
+
+		<th-canvas #canvas>
+				<th-scene #scene (beforeRender)="beforeRender()">
+						<th-group [position]="[0,0,0]" [scale]="[500,500,500]">
+								<app-cube-dissolve
+												[rotate]="true"
+												[args]="[0.4,0.4,0.4]"
+												[position]="[0,0,0]"
+								>
+								</app-cube-dissolve>
+
+
+								<th-group [castShadow]="true" (beforeRender)="beforeCubeRender()">
+										<th-mesh [castShadow]="true" #cube [position]="[0,0,0]">
+												<!--								<th-icosahedronGeometry [args]="[0.35,4]"></th-icosahedronGeometry>-->
+												<th-boxGeometry #cubeGeo [args]="[0.35,0.35,0.35]"></th-boxGeometry>
+												<th-meshPhysicalMaterial
+							#cubeMaterial1
+														[transparent]="true"
+														[opacity]="0.4"
+														[side]="THREE.DoubleSide"
+														[transmission]="1"
+														[roughness]="0.3"
+														[thickness]="0.1"
+														[color]="'#411ee6' | color">
+												</th-meshPhysicalMaterial>
+										</th-mesh>
+										<th-mesh #cube1 [position]="[0,0,0]">
+												<th-boxGeometry #cubeGeo
+												                [args]="[0.3,0.3,0.3]">
+												</th-boxGeometry>
+												<th-meshPhysicalMaterial
+							#cubeMaterial2
+														[transparent]="true"
+														[opacity]="0.5"
+														[side]="THREE.DoubleSide"
+														[transmission]="0.5"
+														[roughness]="0.1"
+														[thickness]="0.1"
+														[color]="'#6840fd' | color">
+												</th-meshPhysicalMaterial>
+										</th-mesh>
+										<th-mesh #cube2 [position]="[0,0,0]">
+												<th-boxGeometry #cubeGeo
+												                [args]="[0.15,0.15,0.15]"></th-boxGeometry>
+												<th-meshPhysicalMaterial
+							#cubeMaterial3
+														[transparent]="true"
+														[opacity]="0.5"
+														[side]="THREE.DoubleSide"
+														[transmission]="0.5"
+														[roughness]="0.1"
+														[thickness]="0.1"
+														[color]="'#75e6da' | color">
+												</th-meshPhysicalMaterial>
+										</th-mesh>
+										<th-mesh #cube3 [position]="[0,0,0]">
+												<th-boxGeometry #cubeGeo
+												                [args]="[0.05,0.05,0.05]"></th-boxGeometry>
+												<th-meshPhysicalMaterial #cubeMaterial4
+												                         [side]="THREE.DoubleSide"
+												                         [transmission]="0.1"
+												                         [roughness]="0.5"
+												                         [thickness]="1"
+												                         [color]="'#ffffff' | color">
+												</th-meshPhysicalMaterial>
+										</th-mesh>
+								</th-group>
+						</th-group>
+						<!-- CSS -->
+
+
+
+
+						<th-ambientLight [position]="[0,0,0]" [intensity]="2"/>
+						<th-pointLight
+				#light
+								[position]="[0,0, 0]"
+								[color]="'#75e6da' | color"
+								[intensity]="1000"
+								[distance]="10000"
+								[decay]="0"/>
+
+						<th-perspectiveCamera #camera2
+						                      [args]="[25, aspect , 0.1, 15000]"
+						                      [rotation]="[0,0,0]"
+						                      [position]="[0,800,2500]">
+								<th-orbitControls [enableRotate]="true" [enablePan]="false" [enableZoom]="true" #controls [target]="[0,0,0]" [enableDamping]="true">
+								</th-orbitControls>
+						</th-perspectiveCamera>
+				</th-scene>
+
+
+		</th-canvas>
+</div>

@@ -1,0 +1,5 @@
+<th-mesh (beforeRender)="beforeCubeRender()" #dissolveCube [position]="position">
+		<th-boxGeometry #cubeGeo [args]="args"></th-boxGeometry>
+		<th-shaderMaterial [objRef]="dissolveShader">
+		</th-shaderMaterial>
+</th-mesh>

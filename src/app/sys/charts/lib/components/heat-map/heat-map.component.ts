@@ -84,7 +84,7 @@ export class HeatMapComponent implements AfterViewInit {
 
 	generateMockData(size: number): number[][] {
 		return Array.from({length: size}, () =>
-				Array.from({length: size}, () => Math.floor(Math.random() * 6))
+				Array.from({length: size}, () => Math.floor(Math.random() * 5) + 1)
 		);
 	}
 

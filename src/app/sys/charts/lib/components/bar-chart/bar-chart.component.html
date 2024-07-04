@@ -16,7 +16,7 @@
 				</th-directionalLight>
 
 				<th-perspectiveCamera [position]="[0,2, 40]" [args]="[75, 2, 0.1, 1000]">
-						<th-orbitControls [target]="[0,0,0]">
+						<th-orbitControls [target]="[0,0,0]" [enableDamping]="true">
 						</th-orbitControls>
 				</th-perspectiveCamera>
 		</th-scene>

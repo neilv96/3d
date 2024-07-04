@@ -1,0 +1,25 @@
+<th-canvas>
+		<th-scene [background]="'#000000' | color" (beforeRender)="beforeRender($event)" #scene>
+
+
+				<th-mesh>
+						<th-bufferGeometry [objRef]="dotBufferGeo"></th-bufferGeometry>
+						<th-shaderMaterial [objRef]="pointMaterial"></th-shaderMaterial>
+				</th-mesh>
+
+
+				<th-ambientLight [intensity]="2"></th-ambientLight>
+				<th-directionalLight [color]="'#ffffff' | color"
+				                     [intensity]="5">
+				</th-directionalLight>
+
+				<!--				<th-orthographicCamera #camera [args]="[-1,1,1,-1, Math.pow(2, 53), 1]">-->
+				<th-perspectiveCamera [position]="[0,0, 6]" [args]="[25, 2,  1 / Math.pow(2, 53), 1]">
+						<th-orbitControls [target]="[0,0,0]" [autoRotate]="true" [autoRotateSpeed]="0.5" [enableDamping]="true">
+						</th-orbitControls>
+				</th-perspectiveCamera>
+				<!--				</th-orthographicCamera>-->
+		</th-scene>
+</th-canvas>
+
+<!-- -1, 1, 1, -1, 1 / Math.pow(2, 53), 1)-->

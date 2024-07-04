@@ -1,5 +1,6 @@
 import { Component }                                   from '@angular/core';
 import { ForceDataIntf, ForceLinkIntf, ForceNodeIntf } from './lib/models/chard-models';
+import * as THREE                                             from 'three';
 
 
 

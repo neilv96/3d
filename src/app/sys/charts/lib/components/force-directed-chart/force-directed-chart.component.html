@@ -1,0 +1,14 @@
+<th-canvas #canvas>
+		<th-scene (beforeRender)="beforeRender($event)" #scene>
+
+				<th-ambientLight [intensity]="2"></th-ambientLight>
+				<th-directionalLight [color]="'#ffffff' | color"
+				                     [intensity]="5">
+				</th-directionalLight>
+
+				<th-perspectiveCamera #camera [position]="[0,2, outerRadius * 2]" [args]="[75, 2, 0.1, 1000]">
+						<th-orbitControls #controls [target]="[0,0,0]" [enableDamping]="true">
+						</th-orbitControls>
+				</th-perspectiveCamera>
+		</th-scene>
+</th-canvas>

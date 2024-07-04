@@ -41,8 +41,8 @@ vNormal = normal;
 	 float rotationAngle = radians(uTime * 50.0);  // Adjust the scale of x if needed
    mat3 rotationMatrix = rotateY(rotationAngle);
     vec3 rotatedPosition = (rotationMatrix * nPos ) ;
-	gl_Position = projectionMatrix * modelViewMatrix * vec4(rotatedPosition, 1.0);
-    
-	// gl_Position = projectionMatrix * modelViewMatrix * vec4(nPos, 1.0);
+	// gl_Position = projectionMatrix * modelViewMatrix * vec4(rotatedPosition, 1.0);
+  //  
+	gl_Position = projectionMatrix * modelViewMatrix * vec4(nPos, 1.0);
 }
 `;
