@@ -70,10 +70,10 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
-              "browserTarget": "PDX-SHOWCASE:build:production"
+              "buildTarget": "PDX-SHOWCASE:build:production"
             },
             "development": {
-              "browserTarget": "PDX-SHOWCASE:build:development"
+              "buildTarget": "PDX-SHOWCASE:build:development"
             }
           },
           "defaultConfiguration": "development"
@@ -81,7 +81,7 @@
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "PDX-SHOWCASE:build"
+            "buildTarget": "PDX-SHOWCASE:build"
           }
         },
         "test": {
