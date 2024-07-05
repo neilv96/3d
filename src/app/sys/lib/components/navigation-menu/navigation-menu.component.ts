@@ -23,6 +23,5 @@ export class NavigationMenuComponent {
 	protected readonly routes = routes;
 
 	constructor() {
-		console.log(routes);
 	}
 }

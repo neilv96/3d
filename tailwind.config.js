@@ -1,4 +1,5 @@
 /** @type {import('tailwindcss').Config} */
+import colors          from 'tailwindcss/colors';
 
 
 module.exports = {
@@ -31,6 +32,8 @@ module.exports = {
 				themeColor02: {
 					100: '#CCDBDC'
 				},
+				themeColor03: colors.zinc,
+
 				brandPurple     : 'rgb(114, 19, 234)',
 				brandPink       : 'rgb(253, 52, 156)',
 				themeBlack: '#0a0a0a'

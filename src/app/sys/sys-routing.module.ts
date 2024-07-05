@@ -21,12 +21,18 @@ import { InstancedCubesComponent } from './instanced-cubes/instanced-cubes.compo
 import { CubeSceneComponent } from './cube-scene/cube-scene.component';
 import { LowPolyScenesComponent } from './low-poly-scenes/low-poly-scenes.component';
 import { TubeComponent } from './tube/tube.component';
+import { LandingComponent } from './landing/landing.component';
 
 export const routes: Routes = [
 	{
 		pathMatch : 'full',
 		path      : '',
-		redirectTo: 'dk'
+		redirectTo: 'landing'
+	},
+	{
+		path        : 'landing',
+		title       : 'Landing',
+		component   : LandingComponent
 	},
 	{
 		path        : 'home',
