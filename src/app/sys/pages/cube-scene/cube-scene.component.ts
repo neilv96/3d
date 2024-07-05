@@ -4,10 +4,11 @@ import { gsap }                                                                 
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls';
 
 @Component({
-  selector: 'app-cube-scene',
-  templateUrl: './cube-scene.component.html',
-  styleUrls: ['./cube-scene.component.scss']
-})
+	           selector   : 'app-cube-scene',
+	           templateUrl: './cube-scene.component.html',
+	           standalone : true,
+	           styleUrls  : [ './cube-scene.component.scss' ]
+           })
 export class CubeSceneComponent implements AfterViewInit {
 
 	@ViewChild('container') container!: ElementRef;

@@ -1,0 +1,16 @@
+<div class="card-wrapper" [ngClass]="{'overflow-hidden':cardOverflowHidden}">
+		<app-card-toolbar [toolbar]="toolbar">
+				<ng-content select="[ToolbarContent]"></ng-content>
+		</app-card-toolbar>
+		<!--		<div class="card-toolbar" [ngClass]="{'cdkDragHandle': cardDrag}">-->
+		<!--				<div class="toolbar-label">-->
+		<!--						{{ toolbar.label }}-->
+		<!--				</div>-->
+		<!--				@for (b of toolbar.buttons; track b) {-->
+		<!--						<app-input-icon [icon]="b.icon" (click)="b.func()"></app-input-icon>-->
+		<!--				}-->
+		<!--		</div>-->
+		<div class="card-body" [ngClass]="{'p-3.5':cardPadding, 'bg-white/20':cardTinting, 'overflow-hidden':cardOverflowHidden}">
+				<ng-content></ng-content>
+		</div>
+</div>

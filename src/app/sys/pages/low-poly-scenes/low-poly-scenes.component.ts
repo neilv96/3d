@@ -9,6 +9,7 @@ import { GLTFLoader }                                      from 'three/examples/
 @Component({
 	           selector   : 'app-low-poly-scenes',
 	           templateUrl: './low-poly-scenes.component.html',
+	           standalone : true,
 	           styleUrls  : [ './low-poly-scenes.component.scss' ]
            })
 export class LowPolyScenesComponent implements AfterViewInit {

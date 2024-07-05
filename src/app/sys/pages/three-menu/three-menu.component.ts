@@ -1,13 +1,13 @@
 import { AfterViewInit, ChangeDetectionStrategy, Component, inject, ViewChild }                        from '@angular/core';
 import { NgxThreeModule, provideCSS3dRenderer, provideWebGLRenderer, ThMesh, ThScene, WEBGL_RENDERER } from 'ngx-three';
 import * as THREE                                                                                      from 'three';
-import { sphereFragShader }                                                                            from '../../../assets/shaders/sphere_fragment_shader';
-import { sphereVertexShader }                                                                          from '../../../assets/shaders/sphere_vertex_shader';
-import { sphereFragShader_2 }                                                                          from '../../../assets/shaders/sphere_fragment_shader_2';
-import { sphereVertexShader_2 }                                                                        from '../../../assets/shaders/sphere_vertex_shader_2';
+import { sphereFragShader }                                                                            from '../../../../assets/shaders/sphere_fragment_shader';
+import { sphereVertexShader }                                                                          from '../../../../assets/shaders/sphere_vertex_shader';
+import { sphereFragShader_2 }                                                                          from '../../../../assets/shaders/sphere_fragment_shader_2';
+import { sphereVertexShader_2 }                                                                        from '../../../../assets/shaders/sphere_vertex_shader_2';
 import { gsap }                                                                                        from 'gsap';
-import { sphereAroundFrag }                                                                            from '../../../assets/shaders/sphereAround_fragment_shader';
-import { sphereAroundVertex }                                                                          from '../../../assets/shaders/sphereAround_vertex_shader';
+import { sphereAroundFrag }                                                                            from '../../../../assets/shaders/sphereAround_fragment_shader';
+import { sphereAroundVertex }                                                                          from '../../../../assets/shaders/sphereAround_vertex_shader';
 
 
 

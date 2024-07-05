@@ -1,6 +1,9 @@
 import { Component }                                   from '@angular/core';
 import { ForceDataIntf, ForceLinkIntf, ForceNodeIntf } from './lib/models/chard-models';
-import * as THREE                                             from 'three';
+import * as THREE                                      from 'three';
+import { BarChartComponent }                           from './lib/components/bar-chart/bar-chart.component';
+import { HeatMapComponent }                            from './lib/components/heat-map/heat-map.component';
+import { ForceDirectedChartComponent }                 from './lib/components/force-directed-chart/force-directed-chart.component';
 
 
 
@@ -8,7 +11,13 @@ import * as THREE                                             from 'three';
 @Component({
 	           selector   : 'app-charts',
 	           templateUrl: './charts.component.html',
-	           styleUrls  : [ './charts.component.scss' ]
+	           styleUrls  : [ './charts.component.scss' ],
+	           imports: [
+		           BarChartComponent,
+		           HeatMapComponent,
+		           ForceDirectedChartComponent
+	           ],
+	           standalone : true
            })
 export class ChartsComponent {
 
@@ -20,8 +29,6 @@ export class ChartsComponent {
 	constructor() {
 		this.generateMockConnectionData();
 	}
-
-
 
 	generateMockConnectionData() {
 		for (let i = 1; i <= 10; i++) {

@@ -1,0 +1,14 @@
+<div class="h-6 w-full flex items-center justify-center gap-1 text-xs leading-none rounded-md whitespace-nowrap" [ngStyle]="{backgroundColor: colorOverride?.base, color: colorOverride?.text}" [ngClass]="['bg-'+colorCode+'-600', 'text-'+colorCode+'-100', emph ? 'font-bold'  : 'font-medium', icon || val ? 'pr-2' : 'px-2']">
+		@if (icon || val) {
+				<div [ngClass]="['bg-'+colorCode+'-800', 'text-'+colorCode+'-100', emph ? 'font-bold'  : 'font-medium']" class="w-6 h-6 flex-none rounded-l-md flex items-center justify-center">
+						@if (icon && !val) {
+								<i class="fas -mb-px" [ngClass]="icon"></i>
+						} @else if (val && !icon) {
+								{{ val }}
+						}
+				</div>
+		}
+		<div class="flex-1 flex items-center justify-center">
+				{{ text }}
+		</div>
+</div>

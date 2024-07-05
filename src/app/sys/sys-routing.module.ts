@@ -1,30 +1,27 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { SysComponent }          from './sys.component';
-import { LaptopIframeComponent } from './laptop-iframe/laptop-iframe.component';
-import { DkComponent }           from './dk/dk.component';
-import { KymComponent } from './kym/kym.component';
-import { BusComponent } from './bus/bus.component';
-import { PortalComponent } from './portal/portal.component';
-import { IphoneComponent } from './iphone/iphone.component';
-import { SandboxThreeComponent }  from './sandbox-three/sandbox-three.component';
+import { LaptopIframeComponent } from './pages/laptop-iframe/laptop-iframe.component';
+import { DkComponent }           from './pages/dk/dk.component';
+import { KymComponent } from './pages/kym/kym.component';
+import { BusComponent } from './pages/bus/bus.component';
+import { PortalComponent } from './pages/portal/portal.component';
+import { IphoneComponent } from './pages/iphone/iphone.component';
+import { SandboxThreeComponent }  from './pages/sandbox-three/sandbox-three.component';
 import { OverviewComponent }      from './pages/overview/overview.component';
-import { WarehouseComponent }     from './warehouse/warehouse.component';
-import { CtrlComponent }      from './ctrl/ctrl.component';
-import { MenuStackComponent } from './pages/menu-stack/menu-stack.component';
-import { TestPageComponent }  from './test-page/test-page.component';
-import { ChartsComponent } from './charts/charts.component';
-import { DemoComponent } from './demo/demo.component';
-import { ThreeCubeComponent } from './three-cube/three-cube.component';
-import { CurlComponent } from './curl/curl.component';
-import { InstancedCubesComponent } from './instanced-cubes/instanced-cubes.component';
-import { CubeSceneComponent }     from './cube-scene/cube-scene.component';
+import { WarehouseComponent }     from './pages/warehouse/warehouse.component';
+import { CtrlComponent }      from './pages/ctrl/ctrl.component';
+import { ChartsComponent } from './pages/charts/charts.component';
+import { ThreeCubeComponent } from './pages/three-cube/three-cube.component';
+import { CurlComponent } from './pages/curl/curl.component';
+import { InstancedCubesComponent } from './pages/instanced-cubes/instanced-cubes.component';
+import { CubeSceneComponent }     from './pages/cube-scene/cube-scene.component';
 import { LowPolyScenesComponent } from './pages/low-poly-scenes/low-poly-scenes.component';
-import { TubeComponent }          from './tube/tube.component';
+import { TubeComponent }          from './pages/tube/tube.component';
 import { LandingComponent } from './landing/landing.component';
-import { ThreeMenuComponent } from './three-menu/three-menu.component';
-import { ThreeRelationshipChartComponent } from './three-relationship-chart/three-relationship-chart.component';
-import { ThreeTelstraComponent } from './three-telstra/three-telstra.component';
+import { ThreeMenuComponent } from './pages/three-menu/three-menu.component';
+import { ThreeRelationshipChartComponent } from './pages/three-relationship-chart/three-relationship-chart.component';
+import { ThreeTelstraComponent } from './pages/three-telstra/three-telstra.component';
 
 export const routes: Routes = [
 	{
@@ -88,24 +85,9 @@ export const routes: Routes = [
 		component   : CtrlComponent
 	},
 	{
-		path        : 'menu-stack',
-		title       : 'Menu Stack',
-		component   : MenuStackComponent
-	},
-	{
-		path        : 'test-page',
-		title       : 'Test Page',
-		component   : TestPageComponent
-	},
-	{
 		path        : 'charts',
 		title       : 'Charts',
 		component   : ChartsComponent
-	},
-	{
-		path        : 'demo',
-		title       : 'Demo',
-		component   : DemoComponent
 	},
 	{
 		path        : 'cube',

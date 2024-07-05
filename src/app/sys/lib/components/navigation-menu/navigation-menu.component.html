@@ -9,9 +9,9 @@
 				<mat-menu #menu="matMenu">
 
 						@for (i of routes; track i.title) {
-														<div class="text-themeColor02-100 p-2 cursor-pointer hover:bg-gray-400" [routerLink]="i.path">
-																				{{i.title}}
-																		</div>
+								<div class="text-themeColor02-100 p-2 cursor-pointer hover:bg-gray-400" [routerLink]="i.path">
+										{{ i.title }}
+								</div>
 						}
 
 				</mat-menu>

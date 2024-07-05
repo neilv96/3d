@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, ViewChild }                                                      from '@angular/core';
-import * as THREE                                                                                   from 'three';
-import { RaycasterEmitEvent, RenderState, ThCanvas, ThOrbitControls, ThPerspectiveCamera, ThScene } from 'ngx-three';
-import { gsap }                                                                                     from 'gsap';
+import * as THREE                                                                                                   from 'three';
+import { NgxThreeModule, RaycasterEmitEvent, RenderState, ThCanvas, ThOrbitControls, ThPerspectiveCamera, ThScene } from 'ngx-three';
+import { gsap }                                                                                                     from 'gsap';
 import { BufferAttribute }                                                                          from 'three';
 
 
@@ -10,7 +10,9 @@ import { BufferAttribute }                                                      
 @Component({
 	           selector   : 'app-force-directed-chart',
 	           templateUrl: './force-directed-chart.component.html',
-	           styleUrls  : [ './force-directed-chart.component.scss' ]
+	           styleUrls  : [ './force-directed-chart.component.scss' ],
+	           standalone     : true,
+	           imports        : [ NgxThreeModule ]
            })
 export class ForceDirectedChartComponent implements AfterViewInit {
 

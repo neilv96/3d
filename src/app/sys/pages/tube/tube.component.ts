@@ -11,6 +11,7 @@ import { coords }                                          from './coords';
 @Component({
 	           selector   : 'app-tube',
 	           templateUrl: './tube.component.html',
+	           standalone : true,
 	           styleUrls  : [ './tube.component.scss' ]
            })
 export class TubeComponent implements AfterViewInit {

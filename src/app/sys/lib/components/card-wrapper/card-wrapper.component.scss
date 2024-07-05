@@ -1,0 +1,17 @@
+:host {
+	@apply block;
+}
+
+
+
+.card-wrapper {
+	@apply w-full h-full flex flex-col gap-px;
+
+
+
+
+
+	.card-body {
+		@apply w-full flex-1 backdrop-blur-xl;
+	}
+}

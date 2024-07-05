@@ -1,10 +1,10 @@
-import { AfterViewInit, Component, inject, ViewChild }                                      from '@angular/core';
-import { provideWebGLRenderer, RenderState, ThOrthographicCamera, ThScene, WEBGL_RENDERER } from 'ngx-three';
-import * as THREE                                                                           from 'three';
-import { pointVertexShader }                                                                from './shaders/pointVertexShader';
-import { pointFragmentShader }                                                              from './shaders/pointFragmentShader';
-import { simulationVertexShader }                                                           from './shaders/simulationVertexShader';
-import { simulationFragmentShader }                                                         from './shaders/simulationFragmentShader';
+import { AfterViewInit, Component, inject, ViewChild }                                                      from '@angular/core';
+import { NgxThreeModule, provideWebGLRenderer, RenderState, ThOrthographicCamera, ThScene, WEBGL_RENDERER } from 'ngx-three';
+import * as THREE                                                                                           from 'three';
+import { pointVertexShader }                                                                                from './shaders/pointVertexShader';
+import { pointFragmentShader }                                                                              from './shaders/pointFragmentShader';
+import { simulationVertexShader }                                                                           from './shaders/simulationVertexShader';
+import { simulationFragmentShader }                                                                         from './shaders/simulationFragmentShader';
 
 
 
@@ -18,7 +18,9 @@ import { simulationFragmentShader }                                             
 			                                antialias: true,
 			                                alpha    : false
 		                                })
-	           ]
+	           ],
+	           standalone : true,
+	           imports    : [ NgxThreeModule ]
            })
 export class CurlComponent implements AfterViewInit {
 
@@ -39,7 +41,6 @@ export class CurlComponent implements AfterViewInit {
 		type     : THREE.FloatType
 	});
 
-
 	particles: Float32Array;
 
 	renderUniforms = {
@@ -57,13 +58,13 @@ export class CurlComponent implements AfterViewInit {
 	};
 
 	pointMaterial = new THREE.ShaderMaterial({
-		                                       vertexShader  : pointVertexShader,
-		                                       fragmentShader: pointFragmentShader,
-		                                       uniforms      : this.renderUniforms,
-		                                       transparent   : true,
-		                                       blending      : THREE.NormalBlending,
-		                                       depthWrite    : false
-	                                       });
+		                                         vertexShader  : pointVertexShader,
+		                                         fragmentShader: pointFragmentShader,
+		                                         uniforms      : this.renderUniforms,
+		                                         transparent   : true,
+		                                         blending      : THREE.NormalBlending,
+		                                         depthWrite    : false
+	                                         });
 
 	simMaterial = new THREE.ShaderMaterial({
 		                                       vertexShader  : simulationVertexShader,
@@ -71,7 +72,7 @@ export class CurlComponent implements AfterViewInit {
 		                                       uniforms      : this.simUniforms
 	                                       });
 
-	bufferGeo = new THREE.BufferGeometry()
+	bufferGeo = new THREE.BufferGeometry();
 	dotBufferGeo = new THREE.BufferGeometry();
 
 	constructor() {
@@ -83,12 +84,11 @@ export class CurlComponent implements AfterViewInit {
 			this.particles[i3 + 1] = i / this.size / this.size;
 		}
 
-		console.log(this.particles)
+		console.log(this.particles);
 
-
-		this.bufferGeo.setAttribute('position', new THREE.BufferAttribute(this.positions,3));
-		this.bufferGeo.setAttribute('uv', new THREE.BufferAttribute(this.uvs,2));
-		this.dotBufferGeo.setAttribute('position', new THREE.BufferAttribute(this.particles,3));
+		this.bufferGeo.setAttribute('position', new THREE.BufferAttribute(this.positions, 3));
+		this.bufferGeo.setAttribute('uv', new THREE.BufferAttribute(this.uvs, 2));
+		this.dotBufferGeo.setAttribute('position', new THREE.BufferAttribute(this.particles, 3));
 	}
 
 	ngAfterViewInit() {
@@ -116,11 +116,11 @@ export class CurlComponent implements AfterViewInit {
 		// this.webGlRenderer.setRenderTarget(this.target);
 		// this.webGlRenderer.clear();
 		// this.webGlRenderer.render(this.scene.objRef!, this.camera.objRef!);
-		this.renderUniforms.positions.value = this.target.texture
+		this.renderUniforms.positions.value = this.target.texture;
 		this.renderUniforms.uTime.value = 0.5;
-		this.renderUniforms.uFocus.value = THREE.MathUtils.lerp(this.renderUniforms.uFocus.value, 5.1, 0.1)
-		this.renderUniforms.uFov.value = THREE.MathUtils.lerp(this.renderUniforms.uFov.value, 60, 0.1)
-		this.renderUniforms.uBlur.value = THREE.MathUtils.lerp(this.renderUniforms.uBlur.value, (5.6 - 1.8) * 9, 0.1)
+		this.renderUniforms.uFocus.value = THREE.MathUtils.lerp(this.renderUniforms.uFocus.value, 5.1, 0.1);
+		this.renderUniforms.uFov.value = THREE.MathUtils.lerp(this.renderUniforms.uFov.value, 60, 0.1);
+		this.renderUniforms.uBlur.value = THREE.MathUtils.lerp(this.renderUniforms.uBlur.value, (5.6 - 1.8) * 9, 0.1);
 
 	}
 }

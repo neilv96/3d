@@ -1,17 +1,18 @@
-import { AfterViewInit, ChangeDetectionStrategy, Component, inject, ViewChild }                                                          from '@angular/core';
-import { provideWebGLRenderer, RenderState, ThCamera, ThDirectionalLight, ThMesh, ThObject3D, ThOrbitControls, ThScene, WEBGL_RENDERER } from 'ngx-three';
-import { AnimationAction, AnimationMixer, LoopOnce, Mesh }                                                                               from 'three';
-import * as THREE                                                                                                                        from 'three';
-import { gsap }                                                                                                                          from 'gsap';
-import { ScrollTrigger }                                                                                                                 from 'gsap/ScrollTrigger';
-import { GLTF }                                                                                                                          from 'three/examples/jsm/loaders/GLTFLoader';
-import { boxVert }                                                                                                                       from '../sandbox-three/shaders/box_vert';
-import { boxFrag }                                                                                                                       from '../sandbox-three/shaders/box_frag';
-import { GUI }                                                                                                                           from 'dat.gui';
-import { dissolve_frag }                                                                                                                 from '../sandbox-three/shaders/dissolve_frag';
-import { dissolve_vert }                                                                                                                 from '../sandbox-three/shaders/dissolve_vert';
-import { r3f_dissolve_frag }                                                                                                             from '../sandbox-three/shaders/r3f_dissolve_frag';
-import { r3f_dissolve_vert }                                                                                                             from '../sandbox-three/shaders/r3f_dissolve_vert';
+import { AfterViewInit, ChangeDetectionStrategy, Component, inject, ViewChild }                                                                          from '@angular/core';
+import { NgxThreeModule, provideWebGLRenderer, RenderState, ThCamera, ThDirectionalLight, ThMesh, ThObject3D, ThOrbitControls, ThScene, WEBGL_RENDERER } from 'ngx-three';
+import { AnimationAction, AnimationMixer, LoopOnce, Mesh }                                                                                               from 'three';
+import * as THREE                                                                                                                                        from 'three';
+import { gsap }                                                                                                                                          from 'gsap';
+import { ScrollTrigger }                                                                                                                                 from 'gsap/ScrollTrigger';
+import { GLTF }                                                                                                                                          from 'three/examples/jsm/loaders/GLTFLoader';
+import { boxVert }                                                                                                                                       from '../sandbox-three/shaders/box_vert';
+import { boxFrag }                                                                                                                                       from '../sandbox-three/shaders/box_frag';
+import { GUI }                                                                                                                                           from 'dat.gui';
+import { dissolve_frag }                                                                                                                                 from '../sandbox-three/shaders/dissolve_frag';
+import { dissolve_vert }                                                                                                                                 from '../sandbox-three/shaders/dissolve_vert';
+import { r3f_dissolve_frag }                                                                                                                             from '../sandbox-three/shaders/r3f_dissolve_frag';
+import { r3f_dissolve_vert }                                                                                                                             from '../sandbox-three/shaders/r3f_dissolve_vert';
+
 
 
 
@@ -20,7 +21,9 @@ import { r3f_dissolve_vert }                                                    
 	           templateUrl    : './bus.component.html',
 	           styleUrls      : [ './bus.component.scss' ],
 	           changeDetection: ChangeDetectionStrategy.OnPush,
-	           providers      : [ provideWebGLRenderer() ]
+	           providers      : [ provideWebGLRenderer() ],
+	           standalone     : true,
+	           imports        : [ NgxThreeModule ]
 
            })
 export class BusComponent implements AfterViewInit {
@@ -125,7 +128,7 @@ export class BusComponent implements AfterViewInit {
 				//@ts-ignore
 				(<THREE.Mesh> x).material.uniforms.uBorder.value = this.border.border;
 			}
-		})
+		});
 		//@ts-ignore
 		// this.bus.objRef!.material.uniforms.uTime.value = this.newTime.time;
 		if (this.animationMixer) {
@@ -146,9 +149,6 @@ export class BusComponent implements AfterViewInit {
 	newTime = {time: 2};
 	frequency = {frequency: 0.1};
 	border = {border: 2};
-
-
-
 
 	objInit(gltf: GLTF) {
 		this.animationMixer = new AnimationMixer(gltf.scene);
@@ -178,26 +178,26 @@ export class BusComponent implements AfterViewInit {
 
 		const shaderMaterial = new THREE.ShaderMaterial({
 
-			                                        uniforms      : {
-				                                        uTime: {
-					                                        value: this.time
-				                                        },
-				                                        uFreq: {
-																									value: this.frequency
-				                                        },
-				                                        uBorder: {
-					                                        value: this.border
-				                                        },
-				                                        uNoiseTexture: {
-					                                        value: texture
-				                                        }
-			                                        },
-			                                           // fragmentShader: dissolve_frag,
-			                                           //     vertexShader  : dissolve_vert
-			                                        fragmentShader: r3f_dissolve_frag,
-			                                        vertexShader  : r3f_dissolve_vert
+			                                                uniforms: {
+				                                                uTime        : {
+					                                                value: this.time
+				                                                },
+				                                                uFreq        : {
+					                                                value: this.frequency
+				                                                },
+				                                                uBorder      : {
+					                                                value: this.border
+				                                                },
+				                                                uNoiseTexture: {
+					                                                value: texture
+				                                                }
+			                                                },
+			                                                // fragmentShader: dissolve_frag,
+			                                                //     vertexShader  : dissolve_vert
+			                                                fragmentShader: r3f_dissolve_frag,
+			                                                vertexShader  : r3f_dissolve_vert
 
-		                                        });
+		                                                });
 
 		this.bus.objRef!.traverse(x => {
 			console.log(x.name);
@@ -210,10 +210,10 @@ export class BusComponent implements AfterViewInit {
 				// } else {
 				// @ts-ignore
 				(<THREE.Mesh> x).material = shaderMaterial;
-					// @ts-ignore
-					(<THREE.Mesh> x).material.opacity = 0.2;
-					// @ts-ignore
-					(<THREE.Mesh> x).material.transparent = true;
+				// @ts-ignore
+				(<THREE.Mesh> x).material.opacity = 0.2;
+				// @ts-ignore
+				(<THREE.Mesh> x).material.transparent = true;
 				// }
 				// (<THREE.Mesh> x).add(new THREE.Mesh((<THREE.Mesh> x).geometry, shaderMaterial));
 
@@ -222,15 +222,12 @@ export class BusComponent implements AfterViewInit {
 
 	}
 
-
-
-
 	initGUI() {
-		const gui = new GUI()
-		const cubeFolder = gui.addFolder('Cube')
-		cubeFolder.add(this.newTime, 'time', 0, 20)
-		cubeFolder.add(this.border, 'border', 0, 20)
-		cubeFolder.add(this.frequency, 'frequency', 0, 20)
-		cubeFolder.open()
+		const gui = new GUI();
+		const cubeFolder = gui.addFolder('Cube');
+		cubeFolder.add(this.newTime, 'time', 0, 20);
+		cubeFolder.add(this.border, 'border', 0, 20);
+		cubeFolder.add(this.frequency, 'frequency', 0, 20);
+		cubeFolder.open();
 	}
 }

@@ -2,24 +2,23 @@ import { AfterViewInit, ChangeDetectionStrategy, Component, HostListener, inject
 import { NgxThreeModule, provideCSS3dRenderer, provideWebGLRenderer, ThCanvas, ThGroup, ThMesh, ThOrbitControls, ThPerspectiveCamera, ThPointLight, ThScene, WEBGL_RENDERER } from 'ngx-three';
 import * as THREE                                                                                                                                                             from 'three';
 import { gsap }                                                                                                                                                               from 'gsap';
-import { CubeTextureComponent }   from './components/cube-texture/cube-texture.component';
-import { NgForOf, NgIf, NgStyle } from '@angular/common';
-import { CubeDissolveComponent }  from './components/cube-dissolve/cube-dissolve.component';
+import { CubeTextureComponent }                                                                                                                                               from './components/cube-texture/cube-texture.component';
+import { NgStyle }                                                                                                                                                            from '@angular/common';
+import { CubeDissolveComponent }                                                                                                                                              from './components/cube-dissolve/cube-dissolve.component';
 import { filter }                                                                                                                                                             from 'rxjs';
 import { NavigationEnd, Router }                                                                                                                                              from '@angular/router';
+import { OverviewContentSectComponent }                                                                                                                                       from '../../lib/components/overview-content-sect/overview-content-sect.component';
 
 
 
 
-export interface NotificationGroups {
-	[group: string]: NotificationIntf[];
-}
+export type NotificationGroups = Record<string, NotificationIntf[]>;
 
 export interface NotificationIntf {
 	title: string;
 	description: string;
 	category: string;
-	color: String;
+	color: string;
 }
 
 interface ValueIntf {
@@ -29,16 +28,16 @@ interface ValueIntf {
 @Component({
 	           selector       : 'app-three-cube',
 	           standalone     : true,
-	           imports: [ NgxThreeModule, CubeTextureComponent, NgStyle, CubeDissolveComponent, NgForOf, NgIf ],
+	           imports        : [ NgxThreeModule, CubeTextureComponent, NgStyle, CubeDissolveComponent, OverviewContentSectComponent ],
 	           changeDetection: ChangeDetectionStrategy.OnPush,
 	           providers      : [
 		           provideWebGLRenderer({antialias: true}),
 		           provideCSS3dRenderer()
 	           ],
 	           templateUrl    : './three-cube.component.html',
-	           styleUrls       : ['./three-cube.component.scss']
+	           styleUrl       : './three-cube.component.scss'
            })
-export class ThreeCubeComponent implements AfterViewInit {
+export class ThreeCubeComponent implements OnInit, AfterViewInit {
 
 	notifications: NotificationGroups = {
 		'Group 1': [
@@ -181,14 +180,14 @@ export class ThreeCubeComponent implements AfterViewInit {
 	selection = new THREE.Vector2(1, 1);
 
 	//flag used to track whether user is in overview page or not - used to control whether host listeners are active or not
-	pageActive: boolean = true;
+	pageActive = true;
 
 	//radius of circle used to map out position and rotation of notification meshes
-	radius: number = 500;
+	radius = 500;
 
 	//flags to track what state user is in
-	scrolling: boolean = false; //used for mouse wheel event
-	selected: boolean = false; //used for mouse up event
+	scrolling = false; //used for mouse wheel event
+	selected = false; //used for mouse up event
 
 	//array of ids of notifications used to map between meshes and notifications - primarily used in mouse wheel listener function
 	notificationIds: number[] = [];
@@ -220,7 +219,7 @@ export class ThreeCubeComponent implements AfterViewInit {
 	selectedNotificationId: number | undefined = undefined;
 
 	//amount in radians, how big the distance is when a user scrolls through the notification cards i.e. 1 scroll = rotationIncrement
-	rotationIncrement: number = 0;
+	rotationIncrement = 0;
 
 	//track which notification is currently being hovered over - triggers the 'slide out' animation if hoveredNotification matches id of mesh
 	hoveredNotification: number | undefined = undefined;
@@ -229,51 +228,64 @@ export class ThreeCubeComponent implements AfterViewInit {
 	hoveredGroup: number | undefined = undefined;
 
 	constructor(
+			private router: Router
 	) {
 		this.webGlRenderer.domElement.style.zIndex = '10';
 		this.webGlRenderer.outputColorSpace = THREE.SRGBColorSpace;
 		this.webGlRenderer.shadowMap.enabled = true;
-		this.webGlRenderer.setPixelRatio(window.devicePixelRatio);
+		this.webGlRenderer.pixelRatio = window.devicePixelRatio;
 		this.createNotificationObjects();
 
+		this.router.events.pipe(
+				filter((event): event is NavigationEnd => event instanceof NavigationEnd)
+		).subscribe((event: NavigationEnd) => {
+			if (event.url !== '/overview') {
+				this.pageActive = false;
+			} else if (event.url == '/overview') {
+				this.pageActive = true;
+			}
+		});
 	}
 
+	ngOnInit() {
+		this.pageActive = this.router.url === '/overview';
+	}
 
 	ngAfterViewInit() {
 		this.scene.objRef!.fog = new THREE.Fog(0x94a3b8, 4, 10000);
-		// this.placeholderMeshes.forEach(mesh => {
-		// 	this.placeholderGroup.add(mesh);
-		// });
-		// this.scene.objRef!.add(this.placeholderGroup);
+		this.placeholderMeshes.forEach(mesh => {
+			this.placeholderGroup.add(mesh);
+		});
+		this.scene.objRef!.add(this.placeholderGroup);
 	}
 
 	createNotificationObjects() {
-		let groups = Object.keys(this.notifications);
-		let deg = Math.PI * 2 / groups.length;
+		const groups = Object.keys(this.notifications);
+		const deg = Math.PI * 2 / groups.length;
 
 		this.rotationIncrement = deg / 4;
 		groups.forEach((group, groupIndex) => {
-			let steps = this.notifications[group].length;
+			const steps = this.notifications[group].length;
 
-			let stepSize = deg / steps;
-			let startAngle = deg * groupIndex;
+			const stepSize = deg / steps;
+			const startAngle = deg * groupIndex;
 
 			// let angleStep = Math.PI / 2 / this.notifications[group].length;
 			// let quadrant = Math.PI / 2 * groupIndex;
 
 			//create curved plane for group
 
-			let planeTheta = (deg * groupIndex);
-			let textTheta = ((2 * Math.PI) / groups.length) * groupIndex + Math.PI / groups.length;
-			let curvedPlaneGeometry = new THREE.CylinderGeometry(0.5, 0.5, 0.1, 64, 10, true, planeTheta, (2 * Math.PI / 4) - 0.2);
+			const planeTheta = (deg * groupIndex);
+			const textTheta = ((2 * Math.PI) / groups.length) * groupIndex + Math.PI / groups.length;
+			const curvedPlaneGeometry = new THREE.CylinderGeometry(0.5, 0.5, 0.1, 64, 10, true, planeTheta, (2 * Math.PI / 4) - 0.2);
 
-			let curvedMesh = new THREE.Mesh(curvedPlaneGeometry, this.groupPlaneMaterial);
+			const curvedMesh = new THREE.Mesh(curvedPlaneGeometry, this.groupPlaneMaterial);
 			curvedMesh.userData['groupName'] = group;
 			curvedMesh.userData['theta'] = planeTheta;
 
 			this.curvedMeshes.push(curvedMesh);
 
-			let groupPos: any = {};
+			const groupPos: any = {};
 
 			groupPos.rotation = textTheta;
 			groupPos.position = {
@@ -283,18 +295,18 @@ export class ThreeCubeComponent implements AfterViewInit {
 			};
 			groupPos.group = group;
 			groupPos.notifications = [];
-			let notifPositions: any[] = [];
-			let childIds: number[] = [];
+			const notifPositions: any[] = [];
+			const childIds: number[] = [];
 
 			this.notifications[group].forEach((notif, notifIndex) => {
-				let thetaShift = Math.PI / 2;
-				let theta = 2 * Math.PI - (startAngle + (stepSize * notifIndex)) + thetaShift;
+				const thetaShift = Math.PI / 2;
+				const theta = 2 * Math.PI - (startAngle + (stepSize * notifIndex)) + thetaShift;
 				// let theta = startAngle + (notifIndex * stepSize);
 
-				let notificationGeometry = new THREE.PlaneGeometry(350, 245);
-				let notificationMesh = new THREE.Mesh(notificationGeometry, this.planeMaterial);
+				const notificationGeometry = new THREE.PlaneGeometry(350, 245);
+				const notificationMesh = new THREE.Mesh(notificationGeometry, this.planeMaterial);
 
-				let placeholderMesh = new THREE.Mesh(notificationGeometry, this.placeholderMaterial);
+				const placeholderMesh = new THREE.Mesh(notificationGeometry, this.placeholderMaterial);
 
 				placeholderMesh.position.set(
 						(this.radius * 0.7) * Math.cos(theta),
@@ -315,7 +327,6 @@ export class ThreeCubeComponent implements AfterViewInit {
 				placeholderMesh.userData['data'] = [ notif ];
 				placeholderMesh.userData['id'] = notificationMesh.id;
 				placeholderMesh.userData['theta'] = theta;
-				console.log('NOTIFICATIONMESH', notificationMesh);
 
 				this.notificationMeshes.push(notificationMesh);
 				this.placeholderMeshes.push(placeholderMesh);
@@ -375,7 +386,7 @@ export class ThreeCubeComponent implements AfterViewInit {
 		});
 	}
 
-	scrollCounter: number = 1;
+	scrollCounter = 1;
 
 	@HostListener('window:wheel', [ '$event' ])
 	onMouseScroll(e: WheelEvent) {
@@ -385,20 +396,20 @@ export class ThreeCubeComponent implements AfterViewInit {
 			if (this.selected && this.selectedNotificationId && !this.scrolling) {
 				this.scrolling = true;
 
-				let max = this.notificationIds.length - 1;
-				let index = this.notificationIds.indexOf(this.selectedNotificationId);
-				let num = e.deltaY > 0 ? -this.scrollCounter : e.deltaY < 0 ? this.scrollCounter : 0;
+				const max = this.notificationIds.length - 1;
+				const index = this.notificationIds.indexOf(this.selectedNotificationId);
+				const num = e.deltaY > 0 ? -this.scrollCounter : e.deltaY < 0 ? this.scrollCounter : 0;
 				let newIndex = index + num;
 
 				if (newIndex < 0) {
-					let old = newIndex;
+					const old = newIndex;
 					newIndex = max + newIndex + 1;
 				} else if (newIndex > max) {
-					let old = newIndex;
+					const old = newIndex;
 					newIndex = newIndex - max;
 				}
-				let newId = this.notificationIds[newIndex];
-				let oldId = this.selectedNotificationId;
+				const newId = this.notificationIds[newIndex];
+				const oldId = this.selectedNotificationId;
 
 				//SLIDE OUT notification card
 				this.notificationsGroup.objRef!.traverse(x => {
@@ -474,13 +485,13 @@ export class ThreeCubeComponent implements AfterViewInit {
 		if (this.pageActive) {
 			e.preventDefault();
 
-			let rect = this.canvas.elementRef.nativeElement.getBoundingClientRect();
+			const rect = this.canvas.elementRef.nativeElement.getBoundingClientRect();
 			this.mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
 			this.mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
 
 			this.raycaster.setFromCamera(this.mouse, this.camera.objRef!);
 
-			let intersection = this.raycaster.intersectObject(this.placeholderGroup);
+			const intersection = this.raycaster.intersectObject(this.placeholderGroup);
 
 			if (intersection.length > 0 && intersection[0].object.userData['data']) {
 
@@ -503,7 +514,7 @@ export class ThreeCubeComponent implements AfterViewInit {
 				}
 				//IF THERE'S A HOVERED NOTIFICATION SET AND THERES A NEW ONE BEING POINTED TO, RESET OLD AND SET NEW
 				else if (this.hoveredNotification && this.hoveredNotification !== intersection[0].object.userData['id'] && !this.selected) {
-					let oldId = this.hoveredNotification;
+					const oldId = this.hoveredNotification;
 					this.hoveredNotification = intersection[0].object.userData['id'];
 
 					//RESET OLD
@@ -605,7 +616,7 @@ export class ThreeCubeComponent implements AfterViewInit {
 
 			e.preventDefault();
 			this.raycaster.setFromCamera(this.mouse, this.camera.objRef!);
-			let intersection = this.raycaster.intersectObject(this.placeholderGroup);
+			const intersection = this.raycaster.intersectObject(this.placeholderGroup);
 
 			if (intersection.length > 0) {
 				if (!this.selected) {
@@ -619,11 +630,11 @@ export class ThreeCubeComponent implements AfterViewInit {
 						this.selectedNotifications = intersection[0].object.userData['data'];
 					}
 
-					let pointRotation = this.getPointRotation(intersection[0]);
+					const pointRotation = this.getPointRotation(intersection[0]);
 
 					this.selectedNotificationId = intersection[0].object.userData['id'];
 
-					let tl = gsap.timeline();
+					const tl = gsap.timeline();
 
 					if (!intersection[0].object.userData['group']) {
 						this.notificationsGroup.objRef!.traverse(x => {
@@ -688,7 +699,7 @@ export class ThreeCubeComponent implements AfterViewInit {
 		}
 	}
 
-	getPointRotation(intersection: THREE.Intersection<THREE.Object3D>) {
+	getPointRotation(intersection: THREE.Intersection) {
 		let pointRotation = 0;
 		// if (intersection.object.userData['group']) {
 		// 	this.notificationGroup.traverse(x => {

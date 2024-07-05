@@ -1,7 +1,7 @@
 import { AfterViewInit, ChangeDetectionStrategy, Component, inject, OnInit, ViewChild }                                                                                                                                                          from '@angular/core';
-import { AnimationAction, AnimationMixer, Color, LoopOnce, Mesh }                                                                                                                                                                                from 'three';
-import { provideCSS3dRenderer, provideWebGLRenderer, RenderState, ThCSS2DObject, ThCSS3DObject, ThDirectionalLight, ThGroup, ThMesh, ThObject3D, ThOrbitControls, ThPerspectiveCamera, ThScene, ThSpotLight, ThSpotLightHelper, WEBGL_RENDERER } from 'ngx-three';
-import * as THREE                                                                                                                                                                                                                                from 'three';
+import { AnimationAction, AnimationMixer, Color, LoopOnce, Mesh }                                                                                                                                                                                                from 'three';
+import { NgxThreeModule, provideCSS3dRenderer, provideWebGLRenderer, RenderState, ThCSS2DObject, ThCSS3DObject, ThDirectionalLight, ThGroup, ThMesh, ThObject3D, ThOrbitControls, ThPerspectiveCamera, ThScene, ThSpotLight, ThSpotLightHelper, WEBGL_RENDERER } from 'ngx-three';
+import * as THREE                                                                                                                                                                                                                                                from 'three';
 import { gsap }                                                                                                                                                                                                                                  from 'gsap';
 import { RGBShiftShader }                                                                                                                                                                                                                        from 'three/examples/jsm/shaders/RGBShiftShader';
 import { LuminosityShader }                                                                                                                                                                                                                      from 'three/examples/jsm/shaders/LuminosityShader';
@@ -22,8 +22,9 @@ interface FacePosition {
 	           templateUrl    : './dk.component.html',
 	           styleUrls      : [ './dk.component.scss' ],
 	           changeDetection: ChangeDetectionStrategy.OnPush,
-	           providers      : [ provideWebGLRenderer(), provideCSS3dRenderer() ]
-
+	           providers      : [ provideWebGLRenderer(), provideCSS3dRenderer() ],
+	           standalone     : true,
+	           imports        : [ NgxThreeModule ]
            })
 export class DkComponent implements OnInit, AfterViewInit {
 	public readonly Math = Math;

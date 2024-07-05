@@ -1,7 +1,7 @@
 import { Component, HostListener, inject, OnInit, ViewChild }                                                                           from '@angular/core';
-import { CanvasTexture, Color, Mesh, PerspectiveCamera, Scene }                                                                         from 'three';
-import { GLTFLoaderService, provideWebGLRenderer, RaycasterEmitEvent, ThCamera, ThCanvas, ThObject3D, ThScene, ThView, WEBGL_RENDERER } from 'ngx-three';
-import * as THREE                                                                                                                       from 'three';
+import { CanvasTexture, Color, Mesh, PerspectiveCamera, Scene }                                                                                         from 'three';
+import { GLTFLoaderService, NgxThreeModule, provideWebGLRenderer, RaycasterEmitEvent, ThCamera, ThCanvas, ThObject3D, ThScene, ThView, WEBGL_RENDERER } from 'ngx-three';
+import * as THREE                                                                                                                                       from 'three';
 import { GLTF }                                                                                                                         from 'three/examples/jsm/loaders/GLTFLoader';
 
 
@@ -21,7 +21,9 @@ export interface Item {
 	           selector   : 'app-warehouse',
 	           templateUrl: './warehouse.component.html',
 	           styleUrls  : [ './warehouse.component.scss' ],
-	           providers  : [ provideWebGLRenderer({antialias: true}) ]
+	           providers  : [ provideWebGLRenderer({antialias: true}) ],
+	           standalone : true,
+	           imports    : [ NgxThreeModule ]
            })
 export class WarehouseComponent implements OnInit {
 

@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, ViewChild } from '@angular/core';
-import { ThMesh }                              from 'ngx-three';
+import { NgxThreeModule, ThMesh }              from 'ngx-three';
 import * as THREE                              from 'three';
 import { boxVert }                             from './shaders/box_vert';
 import { boxFrag }                             from './shaders/box_frag';
@@ -11,7 +11,9 @@ import { GUI }                                 from 'dat.gui';
 @Component({
 	           selector   : 'app-sandbox-three',
 	           templateUrl: './sandbox-three.component.html',
-	           styleUrls  : [ './sandbox-three.component.scss' ]
+	           styleUrls  : [ './sandbox-three.component.scss' ],
+	           standalone : true,
+	           imports    : [ NgxThreeModule ]
            })
 export class SandboxThreeComponent implements AfterViewInit {
 

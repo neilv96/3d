@@ -1,5 +1,6 @@
-<div class="h-full w-full flex items-center justify-center relative bg-white">
+<div class="h-full w-full flex items-center justify-center relative">
 
+		<app-overview-content-sect class="absolute left-1/4 z-10" [data]="selectedNotifications"></app-overview-content-sect>
 
 		<th-canvas #canvas>
 				<th-scene #scene (beforeRender)="beforeRender()">
@@ -71,7 +72,16 @@
 						</th-group>
 						<!-- CSS -->
 
+						<th-group #notificationsGroup>
+								@if (notificationMeshes && notificationMeshes.length > 0) {
 
+										@for (mesh of notificationMeshes; track mesh.id) {
+												<th-cSS3DObject [userData]="{'id': mesh.id, 'theta': mesh.userData['theta'], 'data': mesh.userData['data']}" [rotation]="mesh.rotation" [scale]="[1,1,1]" [position]="[mesh.position.x, 0, mesh.position.z]">
+														<app-overview-content-sect class="absolute left-1/4 z-10" [data]="[{title: 'Card Title', description: 'Card Description', color: '#ff00ff', category: 'cat4'}]"></app-overview-content-sect>
+												</th-cSS3DObject>
+										}
+								}
+						</th-group>
 
 
 						<th-ambientLight [position]="[0,0,0]" [intensity]="2"/>
@@ -87,7 +97,7 @@
 						                      [args]="[25, aspect , 0.1, 15000]"
 						                      [rotation]="[0,0,0]"
 						                      [position]="[0,800,2500]">
-								<th-orbitControls [enableRotate]="true" [enablePan]="false" [enableZoom]="true" #controls [target]="[0,0,0]" [enableDamping]="true">
+								<th-orbitControls [enableRotate]="true" [enablePan]="false" [enableZoom]="false" #controls [target]="[0,0,0]" [enableDamping]="true">
 								</th-orbitControls>
 						</th-perspectiveCamera>
 				</th-scene>

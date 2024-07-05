@@ -1,0 +1,18 @@
+<div class="card-toolbar">
+		@if (toolbar.keyColor) {
+				<div class="toolbar-keyColor" [ngStyle]="{backgroundColor: toolbar.keyColor}"></div>
+		}
+		<div class="toolbar-label">
+				{{ toolbar.label }}
+		</div>
+
+		@if (showChildren) {
+				<div #ToolbarContent class="h-full">
+						<ng-content></ng-content>
+				</div>
+		}
+
+		@for (b of toolbar.buttons; track b) {
+				<app-input-icon visToolbarIcon [icon]="b.icon" (click)="b.func ? b.func() : undefined"></app-input-icon>
+		}
+</div>

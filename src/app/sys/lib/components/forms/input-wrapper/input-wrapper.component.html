@@ -1,0 +1,10 @@
+<div class="input-wrapper" [ngClass]="'input-wrapper-'+size">
+		@if (label) {
+				<div class="input-label">{{ label }}</div>
+		}
+		<div class="input-area">
+				<ng-content>
+
+				</ng-content>
+		</div>
+</div>

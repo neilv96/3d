@@ -1,9 +1,9 @@
 import { AfterViewInit, Component, Input, OnChanges, OnInit, ViewChild } from '@angular/core';
 import { ForceDataIntf }                                                 from '../../models/chard-models';
 import * as THREE                                                        from 'three';
-import { Vector3 }                                                       from 'three';
-import { ThScene }                                                       from 'ngx-three';
-import { group }                                                         from '@angular/animations';
+import { Vector3 }                 from 'three';
+import { NgxThreeModule, ThScene } from 'ngx-three';
+import { group }                   from '@angular/animations';
 import { Sky }                                                           from 'three/examples/jsm/objects/Sky';
 import * as d3 from "d3";
 
@@ -17,7 +17,9 @@ export interface ChordDataIntf {
 @Component({
 	           selector   : 'app-chord-chart',
 	           templateUrl: './chord-chart.component.html',
-	           styleUrls  : [ './chord-chart.component.scss' ]
+	           styleUrls  : [ './chord-chart.component.scss' ],
+	           standalone     : true,
+	           imports        : [ NgxThreeModule ]
            })
 export class ChordChartComponent implements AfterViewInit, OnInit {
 

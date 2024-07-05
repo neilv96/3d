@@ -1,10 +1,13 @@
-import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, inject, OnInit, ViewChild }                                                                                                                      from '@angular/core';
-import { DRACOLoaderService, provideCSS3dRenderer, provideWebGLRenderer, RaycasterEmitEvent, ThCamera, ThCSS3DObject, ThDirectionalLight, ThGroup, ThLight, ThMesh, ThObject3D, ThOrbitControls, ThPlaneGeometry, ThScene, WEBGL_RENDERER } from 'ngx-three';
-import * as THREE                                                                                                                                                                                                                           from 'three';
-import { Clock, Color, Plane, Vector3 }                                                                                                                                                                     from 'three';
-import { Reflector }                                                                                                                                                                                        from 'three/examples/jsm/objects/Reflector';
-import { interval }                                                                                                                                                                                         from 'rxjs';
-import { gsap }                   from 'gsap';
+import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, inject, OnInit, ViewChild }                                                                                                                                      from '@angular/core';
+import { DRACOLoaderService, NgxThreeModule, provideCSS3dRenderer, provideWebGLRenderer, RaycasterEmitEvent, ThCamera, ThCSS3DObject, ThDirectionalLight, ThGroup, ThLight, ThMesh, ThObject3D, ThOrbitControls, ThPlaneGeometry, ThScene, WEBGL_RENDERER } from 'ngx-three';
+import * as THREE                                                                                                                                                                                                                                           from 'three';
+import { Clock, Color, Plane, Vector3 }                                                                                                                                                                                                                     from 'three';
+import { Reflector }                                                                                                                                                                                                                                        from 'three/examples/jsm/objects/Reflector';
+import { interval }                                                                                                                                                                                                                                         from 'rxjs';
+import { gsap }                                                                                                                                                                                                                                             from 'gsap';
+import { NgClass }                                                                                                                                                                                                                                          from '@angular/common';
+import { UrlPipe }                                                                                                                                                                                                                                          from './url.pipe';
+
 
 
 
@@ -17,7 +20,9 @@ export interface Site {
 	           templateUrl    : './laptop-iframe.component.html',
 	           styleUrls      : [ './laptop-iframe.component.scss' ],
 	           changeDetection: ChangeDetectionStrategy.OnPush,
-	           providers      : [ provideWebGLRenderer(), provideCSS3dRenderer() ]
+	           providers      : [ provideWebGLRenderer(), provideCSS3dRenderer() ],
+	           standalone     : true,
+	           imports: [ NgxThreeModule, NgClass, UrlPipe ]
            })
 export class LaptopIframeComponent implements AfterViewInit, OnInit {
 
@@ -79,40 +84,38 @@ export class LaptopIframeComponent implements AfterViewInit, OnInit {
 	public insideBox!: THREE.Object3D;
 	public outsideBox!: THREE.Object3D;
 
-	public white: Color = new THREE.Color('rgb(255,255,255)')
-	public red: Color = new THREE.Color('rgb(255,0,0)')
+	public white: Color = new THREE.Color('rgb(255,255,255)');
+	public red: Color = new THREE.Color('rgb(255,0,0)');
 
-	public portalPlane = new THREE.Plane( new THREE.Vector3( 0, 0, 1 ), 0.0 );
+	public portalPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0.0);
 
-	public outsidePlanes= [
+	public outsidePlanes = [
 		{// Right
-			rotateY: Math.PI / 2,
-			rotateX: 0,
-			translate: [0.5, 0, 0]
+			rotateY  : Math.PI / 2,
+			rotateX  : 0,
+			translate: [ 0.5, 0, 0 ]
 		},
 		{// Left
-			rotateY: -Math.PI / 2,
-			rotateX: 0,
-			translate: [-0.5, 0, 0]
+			rotateY  : -Math.PI / 2,
+			rotateX  : 0,
+			translate: [ -0.5, 0, 0 ]
 		},
 		{// Top
-			rotateY: 0,
-			rotateX: -Math.PI / 2,
-			translate: [0, 0.5, 0]
+			rotateY  : 0,
+			rotateX  : -Math.PI / 2,
+			translate: [ 0, 0.5, 0 ]
 		},
 		{// Bottom
-			rotateY: 0,
-			rotateX: Math.PI / 2,
-			translate: [0, -0.5, 0]
+			rotateY  : 0,
+			rotateX  : Math.PI / 2,
+			translate: [ 0, -0.5, 0 ]
 		},
 		{// Back
-			rotateY: 0,
-			rotateX: Math.PI,
-			translate: [0, 0, -0.5]
-		},
-	]
-
-
+			rotateY  : 0,
+			rotateX  : Math.PI,
+			translate: [ 0, 0, -0.5 ]
+		}
+	];
 
 	links: string[] = [
 		'https://www.youtube.com/embed/EOO5iQX1JL0?si=4SyWhQE7A-LyYvqe',
@@ -123,7 +126,6 @@ export class LaptopIframeComponent implements AfterViewInit, OnInit {
 
 	protected webGlRenderer = inject(WEBGL_RENDERER);
 
-
 	constructor(
 			public dracoLoader: DRACOLoaderService,
 			public cdRef: ChangeDetectorRef
@@ -133,14 +135,13 @@ export class LaptopIframeComponent implements AfterViewInit, OnInit {
 		// in this case we need to disable cors (should not be necessary if you host the decoder yourself)
 		dracoLoader.setCrossOrigin('no-cors');
 
-		 // this.createInsideBox();
-		 // this.createOutsideBox();
+		// this.createInsideBox();
+		// this.createOutsideBox();
 		// dracoLoader.setDecoderPath('https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/jsm/libs/draco/gltf/');
 		// dracoLoader.setCrossOrigin('no-cors');
 		this.webGlRenderer.domElement.style.pointerEvents = 'none';
 		this.webGlRenderer.domElement.style.zIndex = '1';
 		this.webGlRenderer.localClippingEnabled = true;
-
 
 		this.calcPose();
 	}
@@ -149,9 +150,12 @@ export class LaptopIframeComponent implements AfterViewInit, OnInit {
 
 	}
 
-	initPlaneGeo(plane: {rotateY: number, rotateX: number, translate: number[] }, ref: any) {
-		return ref.clone().rotateY(plane.rotateY).rotateX(plane.rotateX).translate(plane.translate[0],plane.translate[1],plane.translate[2])
-
+	initPlaneGeo(plane: {
+		rotateY: number,
+		rotateX: number,
+		translate: number[]
+	}, ref: any) {
+		return ref.clone().rotateY(plane.rotateY).rotateX(plane.rotateX).translate(plane.translate[0], plane.translate[1], plane.translate[2]);
 
 	}
 
@@ -176,79 +180,82 @@ export class LaptopIframeComponent implements AfterViewInit, OnInit {
 
 	}
 
-
 	createInsideBox() {
-		const geo = new THREE.BoxGeometry(1, 1, 1)
+		const geo = new THREE.BoxGeometry(1, 1, 1);
 		const mat = new THREE.MeshLambertMaterial({
-			                                          color: 0xff0000,
-		                                          })
+			                                          color: 0xff0000
+		                                          });
 		const insideMat = new THREE.MeshLambertMaterial({
 			                                                color: 0xffffff,
-			                                                side: THREE.BackSide,
-		                                                })
-		const box = new THREE.Mesh(geo, mat)
-		box.scale.setScalar(1)
-		box.rotation.x = Math.PI / 4
-		box.rotation.y = Math.PI / 4
-		const innerBox = new THREE.Mesh(geo, insideMat)
-		const insideBox = new THREE.Object3D()
-		insideBox.add(box)
-		insideBox.add(innerBox)
-		insideBox.name = "outside box"
+			                                                side : THREE.BackSide
+		                                                });
+		const box = new THREE.Mesh(geo, mat);
+		box.scale.setScalar(1);
+		box.rotation.x = Math.PI / 4;
+		box.rotation.y = Math.PI / 4;
+		const innerBox = new THREE.Mesh(geo, insideMat);
+		const insideBox = new THREE.Object3D();
+		insideBox.add(box);
+		insideBox.add(innerBox);
+		insideBox.name = 'outside box';
 
 		this.insideBox = insideBox;
 
 		// this.portalContainer.objRef!.add(insideBox);
-		console.log('made inside')
+		console.log('made inside');
 
-		return insideBox
+		return insideBox;
 	}
 
 	createOutsideBox() {
-		const outsidePlaneGeo = new THREE.PlaneGeometry(1, 1, 1, 1)
+		const outsidePlaneGeo = new THREE.PlaneGeometry(1, 1, 1, 1);
 		const planeOptionArr = [
 			{// Right
-				rotateY: Math.PI / 2,
-				rotateX: 0,
-				translate: [0.5, 0, 0]
+				rotateY  : Math.PI / 2,
+				rotateX  : 0,
+				translate: [ 0.5, 0, 0 ]
 			},
 			{// Left
-				rotateY: -Math.PI / 2,
-				rotateX: 0,
-				translate: [-0.5, 0, 0]
+				rotateY  : -Math.PI / 2,
+				rotateX  : 0,
+				translate: [ -0.5, 0, 0 ]
 			},
 			{// Top
-				rotateY: 0,
-				rotateX: -Math.PI / 2,
-				translate: [0, 0.5, 0]
+				rotateY  : 0,
+				rotateX  : -Math.PI / 2,
+				translate: [ 0, 0.5, 0 ]
 			},
 			{// Bottom
-				rotateY: 0,
-				rotateX: Math.PI / 2,
-				translate: [0, -0.5, 0]
+				rotateY  : 0,
+				rotateX  : Math.PI / 2,
+				translate: [ 0, -0.5, 0 ]
 			},
 			{// Back
-				rotateY: 0,
-				rotateX: Math.PI,
-				translate: [0, 0, -0.5]
-			},
-		]
+				rotateY  : 0,
+				rotateX  : Math.PI,
+				translate: [ 0, 0, -0.5 ]
+			}
+		];
 		const outsideMat = new THREE.MeshBasicMaterial({
-			                                               colorWrite: false,
-		                                               })
-		const outsideBox = new THREE.Object3D()
+			                                               colorWrite: false
+		                                               });
+		const outsideBox = new THREE.Object3D();
 		planeOptionArr.forEach((opt) => {
-			const { rotateY, rotateX, translate } = opt
-			const geo = outsidePlaneGeo.clone().rotateY(rotateY).rotateX(rotateX).translate(translate[0], translate[1], translate[2])
-			const mesh = new THREE.Mesh(geo, outsideMat)
-			mesh.renderOrder = -1
-			outsideBox.add(mesh)
-		})
-		outsideBox.name = "outside box"
+			const {
+				      rotateY,
+				      rotateX,
+				      translate
+			      } = opt;
+			const geo = outsidePlaneGeo.clone().rotateY(rotateY).rotateX(rotateX).translate(translate[0], translate[1], translate[2]);
+			const mesh = new THREE.Mesh(geo, outsideMat);
+			mesh.renderOrder = -1;
+			outsideBox.add(mesh);
+		});
+		outsideBox.name = 'outside box';
 
 		this.outsideBox = outsideBox;
 		// this.portalContainer.objRef!.add(outsideBox);
-		console.log('made outside')
+		console.log('made outside');
 
 	}
 
@@ -266,25 +273,24 @@ export class LaptopIframeComponent implements AfterViewInit, OnInit {
 
 		this.switching = true;
 
-		console.log('start')
+		console.log('start');
 		this.delay(1000).then(x => {
 			console.log('finish');
 			this.selectedLink = this.links[1];
 			this.switching = false;
-			this.cdRef.markForCheck()
-		})
+			this.cdRef.markForCheck();
+		});
 	}
 
 	async delay(ms: number) {
-		await new Promise<void>(resolve => setTimeout(()=>resolve(), ms));
+		await new Promise<void>(resolve => setTimeout(() => resolve(), ms));
 	}
 
 	screenClick() {
-		console.log('CLICKED SCREEN!')
+		console.log('CLICKED SCREEN!');
 		this.objectVisible = true;
 		this.lookAtPortal();
 	}
-
 
 	hoverLaptop() {
 		if (this.looking) {
@@ -298,9 +304,8 @@ export class LaptopIframeComponent implements AfterViewInit, OnInit {
 		}
 	}
 
-
 	lookAtLaptop(x: number = 20, y: number = 20, z: number = 10) {
-		console.log('LOOKING AT LAPTOP')
+		console.log('LOOKING AT LAPTOP');
 		let component: LaptopIframeComponent = this;
 		gsap.to(this.camera.objRef!.position, {
 			duration: 2,
@@ -314,15 +319,14 @@ export class LaptopIframeComponent implements AfterViewInit, OnInit {
 		});
 	}
 
-
 	lookAtPortal() {
 		console.log('PORTAL POSITION', this.portalObject.position);
 		const portalPos = this.portalObject.position!;
 		let component: LaptopIframeComponent = this;
 		gsap.to(this.camera.objRef!.position, {
 			duration: 2,
-			x       : portalPos.x*2,
-			y       : portalPos.y*2,
+			x       : portalPos.x * 2,
+			y       : portalPos.y * 2,
 			z       : portalPos.z - 5,
 			onUpdate: function() {
 				component.looking = true;

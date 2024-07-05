@@ -1,0 +1,39 @@
+:host {
+	@apply flex-none;
+}
+
+
+
+.card-toolbar {
+	@apply h-12 flex-none flex items-center gap-px;
+	@apply  font-medium text-lg leading-none backdrop-blur-xl;
+
+	.toolbar-keyColor {
+		@apply h-full w-2 flex-none;
+	}
+
+
+
+	.toolbar-label {
+		@apply flex items-center gap-3.5;
+		@apply bg-white/40 h-full flex-1 px-3.5;
+
+	}
+
+
+
+	.toolbar-button {
+		@apply cursor-pointer h-full flex-none aspect-square flex items-center justify-center text-xl leading-none;
+		@apply transition-all duration-300;
+		@apply bg-white/40 hover:bg-white/50;
+	}
+
+
+
+	&:has(.toolbar-keyColor) {
+		.toolbar-label {
+			@apply pl-1.5;
+		}
+	}
+
+}

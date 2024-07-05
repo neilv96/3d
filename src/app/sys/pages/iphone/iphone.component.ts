@@ -1,8 +1,9 @@
 import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, inject, QueryList, ViewChild, ViewChildren } from '@angular/core';
-import * as THREE                                                                                                    from 'three';
-import { DRACOLoaderService, provideCSS3dRenderer, provideWebGLRenderer, ThMesh, ThObject3D, WEBGL_RENDERER } from 'ngx-three';
-import { GLTF }                                                                                               from 'three/examples/jsm/loaders/GLTFLoader';
+import * as THREE                                                                                                             from 'three';
+import { DRACOLoaderService, NgxThreeModule, provideCSS3dRenderer, provideWebGLRenderer, ThMesh, ThObject3D, WEBGL_RENDERER } from 'ngx-three';
+import { GLTF }                                                                                                               from 'three/examples/jsm/loaders/GLTFLoader';
 import { gsap }                                                                                                                          from 'gsap';
+import { UrlPipe } from '../laptop-iframe/url.pipe';
 
 
 
@@ -11,7 +12,9 @@ import { gsap }                                                                 
 	           selector       : 'app-iphone',
 	           templateUrl    : './iphone.component.html',
 	           changeDetection: ChangeDetectionStrategy.OnPush,
-	           providers      : [ provideWebGLRenderer(), provideCSS3dRenderer() ]
+	           providers      : [ provideWebGLRenderer(), provideCSS3dRenderer() ],
+	           standalone     : true,
+	           imports: [ NgxThreeModule, UrlPipe ]
 
            })
 export class IphoneComponent implements AfterViewInit {

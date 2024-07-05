@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, ViewChild } from '@angular/core';
-import { ThMesh, ThObject3D }                  from 'ngx-three';
+import { NgxThreeModule, ThMesh, ThObject3D }  from 'ngx-three';
 import * as THREE                              from 'three';
 import { GLTF }                                from 'three/examples/jsm/loaders/GLTFLoader';
 import { AnimationMixer, LoopOnce, Mesh }      from 'three';
@@ -12,7 +12,9 @@ import { kym_fragment }                        from './shaders/kym_fragment';
 @Component({
 	           selector   : 'app-kym',
 	           templateUrl: './kym.component.html',
-	           styleUrls  : [ './kym.component.scss' ]
+	           styleUrls  : [ './kym.component.scss' ],
+	           standalone     : true,
+	           imports        : [ NgxThreeModule ]
            })
 export class KymComponent implements AfterViewInit {
 

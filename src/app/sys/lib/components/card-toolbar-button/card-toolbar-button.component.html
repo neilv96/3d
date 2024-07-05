@@ -1,0 +1,22 @@
+<div [ngClass]="commonClass" class="h-full flex base-divide-900 divide-x">
+		<!--		<div [ngClass]="iconClass">-->
+
+		<!--		<div *ngIf="btn.name" [ngClass]="nameClass" class="px-2">-->
+		@if (btn.name) {
+				<div class="flex items-center px-2">
+						<span class="text-themeColor01-500">{{ btn.name }}</span>
+				</div>
+		}
+		<div class="w-9 flex items-center justify-center">
+				@if (btn.icon === 'loading') {
+						<div class="w-6 h-6 flex items-center justify-center text-xl">
+								<i class="absolute fa-solid fa-sharp fa-spinner-third animate-spin"></i>
+								<i class="absolute fa-solid fa-sharp fa-spinner-third fa-spin opacity-25"></i>
+								<i class="absolute fa-solid fa-sharp fa-circle text-[6px] animate-pulse"></i>
+						</div>
+				}
+				@if (btn.icon !== 'loading') {
+						<i [ngClass]="['fa-'+btn.icon,  'text-themeColor01-500']" class="fas fa-sharp"></i>
+				}
+		</div>
+</div>

@@ -1,0 +1,34 @@
+.input-wrapper {
+	@apply w-full flex gap-px;
+
+	.input-label {
+		@apply w-1/4 h-full px-3.5 flex-none bg-white/10 flex items-center;
+		@apply font-sans font-medium;
+	}
+
+
+
+	.input-area {
+		@apply bg-white/10 flex-1 h-full;
+	}
+
+
+
+	&.input-wrapper-sm {
+		@apply h-9;
+
+		.input-label {
+			@apply text-sm leading-none;
+		}
+	}
+
+
+
+	&.input-wrapper-lg {
+		@apply h-12;
+
+		.input-label {
+			@apply text-lg leading-none;
+		}
+	}
+}

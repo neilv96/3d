@@ -2,7 +2,8 @@ import { PipeTransform, Pipe } from "@angular/core";
 import { DomSanitizer, SafeHtml } from "@angular/platform-browser";
 
 @Pipe({
-	      name: "sanitizeUrl"
+	      standalone: true,
+	      name      : 'sanitizeUrl'
       })
 export class UrlPipe implements PipeTransform {
 

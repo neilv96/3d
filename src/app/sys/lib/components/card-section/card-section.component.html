@@ -1,0 +1,15 @@
+<div class="w-full h-full flex flex-col gap-px rounded-3xl overflow-hidden flex-none backdrop-blur-xl">
+		@if (cardTitle || cardDescr) {
+				<div class="w-full p-3.5 flex-none bg-white/20 flex flex-col gap-1.5 justify-center font-sans text-xl leading-none tracking-tight">
+						@if (cardTitle) {
+								<div class="font-bold">{{ cardTitle }}</div>
+						}
+						@if (cardDescr) {
+								<div class="font-xlight">{{ cardDescr }}</div>
+						}
+				</div>
+		}
+		<div class="w-full flex-1 flex flex-col gap-px overflow-scroll">
+				<ng-content></ng-content>
+		</div>
+</div>

@@ -15,6 +15,7 @@ import { gsap }                                                                 
 @Component({
 	           selector   : 'app-instanced-cubes',
 	           templateUrl: './instanced-cubes.component.html',
+	           standalone : true,
 	           styleUrls  : [ './instanced-cubes.component.scss' ]
            })
 export class InstancedCubesComponent implements AfterViewInit {

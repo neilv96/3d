@@ -1,11 +1,11 @@
-import { Component, ViewChild }                                                                                                 from '@angular/core';
-import { provideCSS2dRenderer, provideCSS3dRenderer, provideWebGLRenderer, RenderState, ThCamera, ThObject3D, ThOrbitControls } from 'ngx-three';
-import { AnimationAction, AnimationMixer, LoopOnce, LoopRepeat, Mesh }                                                          from 'three';
-import * as THREE                                                                                                               from 'three';
-import { gsap }                                                                                                                 from 'gsap';
-import { GUI }                                                                                                                  from 'dat.gui';
-import { animation }                                                                                                            from '@angular/animations';
-import { GLTF }                                                                                                                 from 'three/examples/jsm/loaders/GLTFLoader';
+import { Component, ViewChild }                                                                                                                 from '@angular/core';
+import { NgxThreeModule, provideCSS2dRenderer, provideCSS3dRenderer, provideWebGLRenderer, RenderState, ThCamera, ThObject3D, ThOrbitControls } from 'ngx-three';
+import { AnimationAction, AnimationMixer, LoopOnce, LoopRepeat, Mesh }                                                                          from 'three';
+import * as THREE                                                                                                                               from 'three';
+import { gsap }                                                                                                                                 from 'gsap';
+import { GUI }                                                                                                                                  from 'dat.gui';
+import { animation }                                                                                                                            from '@angular/animations';
+import { GLTF }                                                                                                                                 from 'three/examples/jsm/loaders/GLTFLoader';
 
 
 
@@ -14,8 +14,9 @@ import { GLTF }                                                                 
 	           selector   : 'app-overview',
 	           templateUrl: './overview.component.html',
 	           styleUrls  : [ './overview.component.scss' ],
-	           providers  : [ provideWebGLRenderer({antialias: true}), provideCSS2dRenderer(), provideCSS3dRenderer() ]
-
+	           providers  : [ provideWebGLRenderer({antialias: true}), provideCSS2dRenderer(), provideCSS3dRenderer() ],
+	           standalone : true,
+	           imports    : [ NgxThreeModule ]
            })
 export class OverviewComponent {
 

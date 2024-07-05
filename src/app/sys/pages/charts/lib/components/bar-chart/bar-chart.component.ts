@@ -1,10 +1,10 @@
-import { AfterViewInit, Component, ViewChild }                 from '@angular/core';
-import * as THREE                                              from 'three';
-import * as d3                                                                       from 'd3';
-import { provideCSS2dRenderer, provideCSS3dRenderer, provideWebGLRenderer, ThScene } from 'ngx-three';
-import { TextGeometry }                                                              from 'three/examples/jsm/geometries/TextGeometry.js';
-import { Vector3 }                                             from 'three';
-import { Sky } from 'three/examples/jsm/objects/Sky';
+import { AfterViewInit, Component, ViewChild }                                       from '@angular/core';
+import * as THREE                                                                    from 'three';
+import * as d3                                                                                       from 'd3';
+import { NgxThreeModule, provideCSS2dRenderer, provideCSS3dRenderer, provideWebGLRenderer, ThScene } from 'ngx-three';
+import { TextGeometry }                                                                              from 'three/examples/jsm/geometries/TextGeometry.js';
+import { Vector3 }                                                                   from 'three';
+import { Sky }                                                                       from 'three/examples/jsm/objects/Sky';
 
 
 
@@ -13,8 +13,9 @@ import { Sky } from 'three/examples/jsm/objects/Sky';
 	           selector   : 'app-bar-chart',
 	           templateUrl: './bar-chart.component.html',
 	           styleUrls  : [ './bar-chart.component.scss' ],
-	           providers      : [ provideWebGLRenderer({antialias: true}), provideCSS2dRenderer() ]
-
+	           providers  : [ provideWebGLRenderer({antialias: true}), provideCSS2dRenderer() ],
+	           standalone     : true,
+	           imports        : [ NgxThreeModule ]
 
            })
 export class BarChartComponent implements AfterViewInit {
@@ -23,7 +24,7 @@ export class BarChartComponent implements AfterViewInit {
 
 	labels: string[] = [ 'January', 'February', 'March', 'April', 'May', 'June', 'July' ];
 
-	data: number[] = [ 10, 20, 25, 12, 5,15, 8 ];
+	data: number[] = [ 10, 20, 25, 12, 5, 15, 8 ];
 
 	colors: string[] = [
 		'rgba(255, 99, 132, 0.2)',

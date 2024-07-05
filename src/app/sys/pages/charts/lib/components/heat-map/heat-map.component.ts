@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, ViewChild } from '@angular/core';
-import * as THREE          from 'three';
-import { ThMesh, ThScene } from 'ngx-three';
-import * as d3             from "d3";
+import * as THREE                          from 'three';
+import { NgxThreeModule, ThMesh, ThScene } from 'ngx-three';
+import * as d3                             from "d3";
 import { gsap }                                                                                                                                                                                                      from 'gsap';
 import { Sky } from 'three/examples/jsm/objects/Sky';
 
@@ -11,7 +11,9 @@ import { Sky } from 'three/examples/jsm/objects/Sky';
 @Component({
 	           selector   : 'app-heat-map',
 	           templateUrl: './heat-map.component.html',
-	           styleUrls  : [ './heat-map.component.scss' ]
+	           styleUrls  : [ './heat-map.component.scss' ],
+	           standalone     : true,
+	           imports        : [ NgxThreeModule ]
            })
 export class HeatMapComponent implements AfterViewInit {
 

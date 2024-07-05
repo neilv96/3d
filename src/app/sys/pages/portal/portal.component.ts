@@ -1,8 +1,8 @@
 import { AfterViewInit, ChangeDetectionStrategy, Component, inject, OnInit, ViewChild } from '@angular/core';
 import * as THREE                                                                       from 'three';
-import { Renderer, Scene, Texture, Vector3 }                                                                                                                                         from 'three';
-import { provideCSS2dRenderer, provideCSS3dRenderer, provideWebGLRenderer, RenderState, TextureLoaderService, ThCamera, ThCanvas, ThMesh, ThOrbitControls, ThScene, WEBGL_RENDERER } from 'ngx-three';
-import { gsap }                                                                                                                                                                      from 'gsap';
+import { Renderer, Scene, Texture, Vector3 }                                                                                                                                                         from 'three';
+import { NgxThreeModule, provideCSS2dRenderer, provideCSS3dRenderer, provideWebGLRenderer, RenderState, TextureLoaderService, ThCamera, ThCanvas, ThMesh, ThOrbitControls, ThScene, WEBGL_RENDERER } from 'ngx-three';
+import { gsap }                                                                                                                                                                                      from 'gsap';
 
 
 
@@ -12,7 +12,9 @@ import { gsap }                                                                 
 	           templateUrl    : './portal.component.html',
 	           styleUrls      : [ './portal.component.scss' ],
 	           changeDetection: ChangeDetectionStrategy.OnPush,
-	           providers      : [ provideWebGLRenderer({antialias: true}), provideCSS3dRenderer() ]
+	           providers      : [ provideWebGLRenderer({antialias: true}), provideCSS3dRenderer() ],
+	           standalone : true,
+	           imports    : [ NgxThreeModule ]
            })
 export class PortalComponent implements OnInit, AfterViewInit {
 
