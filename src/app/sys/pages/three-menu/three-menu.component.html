@@ -1,0 +1,122 @@
+<th-canvas>
+
+		<th-scene #scene (beforeRender)="beforeRender()">
+				<th-effectComposer>
+						<th-renderPass/>
+						<th-unrealBloomPass [strength]="0.2"/>
+						<th-sMAAPass></th-sMAAPass>
+				</th-effectComposer>
+				<th-mesh #parentSphere (beforeRender)="beforeCubeRender()" [rotation]="[-Math.PI/2,0,0]">
+						<th-sphereGeometry [args]="[8,32,32]"></th-sphereGeometry>
+						<th-meshBasicMaterial [objRef]="textureBasicMaterial"></th-meshBasicMaterial>
+				</th-mesh>
+
+				<!--				<th-mesh [position]="[-0.6,0,-3]">-->
+				<!--						<th-sphereGeometry [args]="[0.5,32,32]"></th-sphereGeometry>-->
+				<!--						<th-shaderMaterial [objRef]="shaderSunMaterial"></th-shaderMaterial>-->
+
+				<!--&lt;!&ndash;						<th-meshBasicMaterial [side]="THREE.DoubleSide" [opacity]="0.5" [transparent]="true" [wireframe]="false" [color]="'white' | color"></th-meshBasicMaterial>&ndash;&gt;-->
+				<!--				</th-mesh>-->
+
+				<!--				<th-mesh [position]="[0,0,-3]">-->
+				<!--						<th-sphereGeometry [args]="[0.35,32,32]"></th-sphereGeometry>-->
+				<!--						<th-shaderMaterial [objRef]="shaderAroundMaterial"></th-shaderMaterial>-->
+				<!--				</th-mesh>-->
+				<!--				<th-mesh  (beforeRender)="beforeCubeRender()" [position]="[0,0,-3]">-->
+				<!--						<th-sphereGeometry [args]="[0.3,32,32]"></th-sphereGeometry>-->
+				<!--						<th-shaderMaterial [objRef]="shaderPerlinMaterial"></th-shaderMaterial>-->
+				<!--				</th-mesh>-->
+
+
+				<!--				<th-mesh (onClick)="onHover()">-->
+				<!--						<th-cSS3DObject  [scale]="[0.008, 0.008, 0.008]" [position]="[1.7, 1, -3]">-->
+				<!--								<div class="uppercase">Memory</div>-->
+				<!--						</th-cSS3DObject>-->
+				<!--				</th-mesh>-->
+				<!--				<th-mesh [position]="[0.3, 1,-3]">-->
+				<!--						<th-sphereGeometry [args]="[0.2,32,16]"></th-sphereGeometry>-->
+				<!--						<th-meshBasicMaterial [side]="THREE.DoubleSide" [opacity]="1" [transparent]="true" [wireframe]="false" [color]="'white' | color"></th-meshBasicMaterial>-->
+				<!--				</th-mesh>-->
+				<!--				<th-mesh [position]="[1.7,1,-3]">-->
+				<!--						<th-boxGeometry [args]="[2,0.3,0.1]"></th-boxGeometry>-->
+				<!--						<th-meshBasicMaterial [transparent]="true" [opacity]="0.2"  [color]="'white' | color"></th-meshBasicMaterial>-->
+				<!--				</th-mesh>-->
+				<!--				<th-mesh [position]="[1.7,1,-3]">-->
+				<!--						<th-lineSegments [objRef]="edges1"></th-lineSegments>-->
+				<!--				</th-mesh>-->
+
+				<!--				<th-mesh>-->
+				<!--						<th-cSS3DObject [scale]="[0.008, 0.008, 0.008]" [position]="[2, 0.5, -3]">-->
+				<!--								<div class="uppercase ">Music</div>-->
+				<!--						</th-cSS3DObject>-->
+				<!--				</th-mesh>-->
+				<!--				<th-mesh [position]="[0.6, 0.5,-3]">-->
+				<!--						<th-sphereGeometry [args]="[0.2,32,16]"></th-sphereGeometry>-->
+				<!--						<th-meshBasicMaterial [side]="THREE.DoubleSide" [opacity]="1" [transparent]="true" [wireframe]="false" [color]="'white' | color"></th-meshBasicMaterial>-->
+				<!--				</th-mesh>-->
+				<!--				<th-mesh [position]="[2,0.5,-3]">-->
+				<!--						<th-boxGeometry [args]="[2,0.3,0.1]"></th-boxGeometry>-->
+				<!--						<th-meshBasicMaterial  [transparent]="true" [opacity]="0.2" [color]="'white' | color"></th-meshBasicMaterial>-->
+				<!--				</th-mesh>-->
+				<!--				<th-mesh [position]="[2,0.5,-3]">-->
+				<!--						<th-lineSegments [objRef]="edges2"></th-lineSegments>-->
+				<!--				</th-mesh>-->
+
+				<!--				<th-mesh>-->
+				<!--						<th-cSS3DObject  [scale]="[0.008, 0.008, 0.008]" [position]="[2.1, 0, -3]">-->
+				<!--								<div class="uppercase ">Xbox Live</div>-->
+				<!--						</th-cSS3DObject>-->
+				<!--				</th-mesh>-->
+				<!--				<th-mesh [position]="[0.7, 0,-3]">-->
+				<!--						<th-sphereGeometry [args]="[0.2,32,16]"></th-sphereGeometry>-->
+				<!--						<th-meshBasicMaterial [side]="THREE.DoubleSide" [opacity]="1" [transparent]="true" [wireframe]="false" [color]="'white' | color"></th-meshBasicMaterial>-->
+				<!--				</th-mesh>-->
+				<!--				<th-mesh #box1 [position]="[2.1,0,-3]">-->
+				<!--						<th-boxGeometry [args]="[2,0.3,0.1]"></th-boxGeometry>-->
+				<!--						<th-meshBasicMaterial [transparent]="true" [opacity]="0.2"  [color]="'white' | color"></th-meshBasicMaterial>-->
+				<!--				</th-mesh>-->
+				<!--				<th-mesh [position]="[2.1,0,-3]">-->
+				<!--						<th-lineSegments [objRef]="edges3"></th-lineSegments>-->
+				<!--				</th-mesh>-->
+
+
+				<!--				<th-mesh [position]="[2, -0.5, -3]">-->
+				<!--						<th-cSS3DObject [scale]="[0.008, 0.008, 0.008]">-->
+				<!--								<div class="uppercase ">Settings</div>-->
+				<!--						</th-cSS3DObject>-->
+				<!--				</th-mesh>-->
+				<!--				<th-mesh [position]="[0.6, -0.5,-3]">-->
+				<!--						<th-sphereGeometry [args]="[0.2,32,16]"></th-sphereGeometry>-->
+				<!--						<th-meshBasicMaterial [side]="THREE.DoubleSide" [opacity]="1" [transparent]="true" [wireframe]="false" [color]="'white' | color"></th-meshBasicMaterial>-->
+				<!--				</th-mesh>-->
+				<!--				<th-mesh [position]="[2,-0.5,-3]">-->
+				<!--						<th-boxGeometry [args]="[2,0.3,0.1]"></th-boxGeometry>-->
+				<!--						<th-meshBasicMaterial [transparent]="true" [opacity]="0.2" [color]="'white' | color"></th-meshBasicMaterial>-->
+				<!--				</th-mesh>-->
+				<!--				<th-mesh [position]="[2,-0.5,-3]">-->
+				<!--						<th-lineSegments [objRef]="edges4"></th-lineSegments>-->
+				<!--				</th-mesh>-->
+
+				<th-pointLight
+			#light1
+						[castShadow]="false"
+						[position]="[0,1, 0]"
+						[color]="'#ffffff' | color"
+						[intensity]="20"
+						[distance]="100"
+						[decay]="20"
+				/>
+				<th-ambientLight [intensity]="1" [color]="'#ffffff' | color "/>
+
+
+				<th-perspectiveCamera #camera2 [args]="[75, 2, 0.1, 100]" [rotation]="[0,0,0]" [position]="[0,0,1]">
+						<th-orbitControls [target]="[0,0,5]"
+						>
+						</th-orbitControls>
+				</th-perspectiveCamera>
+				<!--				<th-pointLightHelper [args]="[light1.objRef,1]"/>-->
+		</th-scene>
+
+
+</th-canvas>
+

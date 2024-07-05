@@ -1,6 +1,10 @@
 <div class="w-full h-12 flex items-center justify-center bg-themeColor03-800 relative text-white">
 		<div class="tracking wide">3D Sandbox</div>
-		<div class="absolute right-6">
+		<div class="absolute right-6 flex items-center justify-center ">
+				<button mat-button [routerLink]="'/sys/landing'">
+						<mat-icon  fontIcon="home"></mat-icon>
+				</button>
+
 				<button class="" mat-button [matMenuTriggerFor]="menu">Menu</button>
 				<mat-menu #menu="matMenu">
 

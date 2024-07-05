@@ -3,6 +3,7 @@ import { routes }          from '../../../sys-routing.module';
 import { MatMenuModule }   from '@angular/material/menu';
 import { MatButtonModule } from '@angular/material/button';
 import { RouterLink }      from '@angular/router';
+import {MatIconModule} from '@angular/material/icon';
 
 
 
@@ -11,16 +12,17 @@ import { RouterLink }      from '@angular/router';
 	           selector   : 'app-navigation-menu',
 	           templateUrl: './navigation-menu.component.html',
 	           styleUrls  : [ './navigation-menu.component.scss' ],
-	           imports    : [
+	           imports: [
 		           MatMenuModule,
 		           MatButtonModule,
-		           RouterLink
+		           RouterLink,
+		           MatIconModule
 	           ],
 	           standalone : true
            })
 export class NavigationMenuComponent {
 
-	protected readonly routes = routes;
+	protected readonly routes = routes.filter(x => x.title && x.title !== 'Landing');
 
 	constructor() {
 	}

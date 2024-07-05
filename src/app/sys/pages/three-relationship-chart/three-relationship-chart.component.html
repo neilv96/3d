@@ -1,0 +1,27 @@
+<div class="w-full h-full relative">
+		<th-canvas #canvas>
+				<th-scene (beforeRender)="beforeRender()" #scene>
+						<th-cSS2DObject [position]="[tooltipPosition.x,tooltipPosition.y + 1.0, tooltipPosition.z]" #tooltip>
+								<div class="w-48 h-12 flex flex-col text-xl  tracking-wide items-center justify-center transition-opacity opacity-{{tooltipOpacity.value}}">
+										<div>{{ tooltipData?.obligation?.id || '' }}</div>
+								</div>
+						</th-cSS2DObject>
+						@for (ctrl of tooltipControlData; track ctrl.id) {
+								<th-cSS2DObject [position]="[ctrl.position.x,ctrl.position.y + 1.0,ctrl.position.z]">
+										<div class="w-48 h-12 flex flex-col text-xl items-center justify-center tracking-wide">
+												<div>{{ ctrl.id }}</div>
+										</div>
+								</th-cSS2DObject>
+						}
+						<th-object3D #spotlightFocus [position]="[20,0,0]">
+						</th-object3D>
+
+						<th-ambientLight [intensity]="2"></th-ambientLight>
+
+						<th-perspectiveCamera #camera [position]="[0,2, outerRadius * 2]" [args]="[75, 2, 0.1, 1000]">
+								<th-orbitControls [autoRotate]="autoRotate" [autoRotateSpeed]="0.1" #controls [target]="[0,0,0]">
+								</th-orbitControls>
+						</th-perspectiveCamera>
+				</th-scene>
+		</th-canvas>
+</div>

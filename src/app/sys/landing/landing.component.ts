@@ -16,6 +16,6 @@ import { RouterLink } from '@angular/router';
            })
 export class LandingComponent {
 
-	protected readonly routes = routes.filter(x => x.title);
+	protected readonly routes = routes.filter(x => x.title && x.title !== 'Landing');
 
 }

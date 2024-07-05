@@ -1,0 +1,51 @@
+<th-canvas>
+		<th-scene #scene>
+				<th-object3D #telstra [rotation]="[0,-Math.PI,0]" [position]="[0,-8,0]" loadGLTF url="assets/3d/telstra_t.glb"></th-object3D>
+
+				<th-mesh #cylinderOcc [rotation]="[0, 0,0]" [position]="[0,-12,0]">
+						<th-cylinderGeometry [args]="[4.1,4.1,20.1,64,1,true]"></th-cylinderGeometry>
+						<th-meshBasicMaterial [colorWrite]="false" [side]="THREE.DoubleSide" [color]="'white' | color"></th-meshBasicMaterial>
+				</th-mesh>
+				<th-mesh #cylinder [rotation]="[0, 0,0]" [position]="[0,-12,0]">
+						<th-cylinderGeometry #cylinderGeo [args]="[4,4,20, 64,1,true]"></th-cylinderGeometry>
+						<th-meshBasicMaterial [side]="THREE.DoubleSide" [color]="'#1e49e2' | color"></th-meshBasicMaterial>
+				</th-mesh>
+
+				<!--				<th-mesh #circle [rotation]="[-Math.PI/2, 0,0]" [position]="[0,-0,0]">-->
+				<!--						<th-circleGeometry #cylinderGeo [args]="[5,64]"></th-circleGeometry>-->
+				<!--						<th-meshBasicMaterial  [side]="THREE.DoubleSide" [color]="'#1e49e2' | color"></th-meshBasicMaterial>-->
+				<!--				</th-mesh>-->
+				<!--				<th-mesh #occ [rotation]="[0, Math.PI/2,0]" [position]="[0,-10,0]">-->
+				<!--						<th-boxGeometry #occGeo [args]="[5,20, 20]"></th-boxGeometry>-->
+				<!--						<th-meshBasicMaterial [colorWrite]="false" [side]="THREE.DoubleSide" [color]="'#1e49e2' | color"></th-meshBasicMaterial>-->
+				<!--				</th-mesh>-->
+
+
+				<th-ambientLight [intensity]="2">
+
+				</th-ambientLight>
+				<th-directionalLight
+			#light1
+						[castShadow]="false"
+						[position]="[0,0,1]"
+						[color]="'#ffffff' | color"
+						[intensity]="2"
+				/>
+				<th-directionalLight
+			#light2
+						[castShadow]="false"
+						[position]="[0,0,-1]"
+						[color]="'#ffffff' | color"
+						[intensity]="2"
+				/>
+
+
+				<th-perspectiveCamera #camera2
+				                      [args]="[25, 2 , 0.1, 100]"
+				                      [rotation]="[0,0,0]"
+				                      [position]="[0,8,40]">
+						<th-orbitControls [target]="[0,0,0]">
+						</th-orbitControls>
+				</th-perspectiveCamera>
+		</th-scene>
+</th-canvas>

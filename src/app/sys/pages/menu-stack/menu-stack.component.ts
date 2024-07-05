@@ -3,7 +3,7 @@ import { Component } from '@angular/core';
 @Component({
   selector: 'app-menu-stack',
   templateUrl: './menu-stack.component.html',
-  styleUrls: ['./menu-stack.component.scss']
+  styleUrls: [ './menu-stack.component.scss']
 })
 export class MenuStackComponent {
 

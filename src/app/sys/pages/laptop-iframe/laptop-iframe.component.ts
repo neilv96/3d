@@ -13,13 +13,13 @@ export interface Site {
 }
 
 @Component({
-	           selector       : 'app-home',
-	           templateUrl    : './home.component.html',
-	           styleUrls      : [ './home.component.scss' ],
+	           selector       : 'app-laptop-iframe',
+	           templateUrl    : './laptop-iframe.component.html',
+	           styleUrls      : [ './laptop-iframe.component.scss' ],
 	           changeDetection: ChangeDetectionStrategy.OnPush,
 	           providers      : [ provideWebGLRenderer(), provideCSS3dRenderer() ]
            })
-export class HomeComponent implements AfterViewInit, OnInit {
+export class LaptopIframeComponent implements AfterViewInit, OnInit {
 
 	public readonly Math = Math;
 	public sprite = false;
@@ -301,7 +301,7 @@ export class HomeComponent implements AfterViewInit, OnInit {
 
 	lookAtLaptop(x: number = 20, y: number = 20, z: number = 10) {
 		console.log('LOOKING AT LAPTOP')
-		let component: HomeComponent = this;
+		let component: LaptopIframeComponent = this;
 		gsap.to(this.camera.objRef!.position, {
 			duration: 2,
 			x       : 0.03424515504457222,
@@ -318,7 +318,7 @@ export class HomeComponent implements AfterViewInit, OnInit {
 	lookAtPortal() {
 		console.log('PORTAL POSITION', this.portalObject.position);
 		const portalPos = this.portalObject.position!;
-		let component: HomeComponent = this;
+		let component: LaptopIframeComponent = this;
 		gsap.to(this.camera.objRef!.position, {
 			duration: 2,
 			x       : portalPos.x*2,
