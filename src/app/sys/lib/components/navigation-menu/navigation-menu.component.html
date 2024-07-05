@@ -3,9 +3,13 @@
 		<div class="absolute right-6">
 				<button class="" mat-button [matMenuTriggerFor]="menu">Menu</button>
 				<mat-menu #menu="matMenu">
-						<div class="text-themeColor02-100 p-2 cursor-pointer hover:bg-gray-400" *ngFor="let i of routes" [routerLink]="i.path">
-								{{i.title}}
-						</div>
+
+						@for (i of routes; track i.title) {
+														<div class="text-themeColor02-100 p-2 cursor-pointer hover:bg-gray-400" [routerLink]="i.path">
+																				{{i.title}}
+																		</div>
+						}
+
 				</mat-menu>
 		</div>
 </div>

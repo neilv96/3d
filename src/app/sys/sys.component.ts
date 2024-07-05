@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { RouterOutlet }      from '@angular/router';
-import { SysModule }         from './sys.module';
+import { NavigationMenuComponent } from './lib/components/navigation-menu/navigation-menu.component';
 
 @Component({
 	           selector   : 'app-sys',
@@ -9,7 +9,7 @@ import { SysModule }         from './sys.module';
 	           standalone : true,
 	           imports: [
 		           RouterOutlet,
-		           SysModule
+		           NavigationMenuComponent
 	           ]
            })
 export class SysComponent implements OnInit {

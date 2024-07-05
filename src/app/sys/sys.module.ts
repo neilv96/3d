@@ -51,7 +51,6 @@ import { TubeComponent } from './tube/tube.component';
 		          WarehouseComponent,
 		          CtrlComponent,
 		          MenuStackComponent,
-		          NavigationMenuComponent,
 		          TestPageComponent,
 		          ThreeWrapperComponent,
             ChartsComponent,
@@ -70,7 +69,6 @@ import { TubeComponent } from './tube/tube.component';
             TubeComponent
 	          ],
 	          exports     : [
-		          NavigationMenuComponent,
 		          ThreeWrapperComponent
 	          ],
 	          imports     : [
