@@ -1,7 +1,7 @@
 <div class="w-full h-full flex flex-col overflow-scroll">
 		<div class="w-full h-full flex flex-wrap gap-2 items-center p-16 ">
 				@for (i of routes; track i.title) {
-						<div class="w-64 h-48 flex items-center justify-center border bg-themeColor03-300 border-themeColor03-400 cursor-pointer hover:bg-themeColor03-400 transition-colors " [routerLink]="i.path">
+						<div class="w-64 h-48 flex items-center justify-center border bg-themeColor03-300 border-themeColor03-400 cursor-pointer hover:bg-themeColor03-400 transition-colors " [routerLink]="'/sys/'+i.path">
 								<div class=" text-2xl">{{ i.title }}</div>
 						</div>
 				}
