@@ -23,6 +23,9 @@ import { ThreeMenuComponent } from './pages/three-menu/three-menu.component';
 import { ThreeRelationshipChartComponent } from './pages/three-relationship-chart/three-relationship-chart.component';
 import { ThreeTelstraComponent } from './pages/three-telstra/three-telstra.component';
 
+
+export type Status = 'Complete' | 'Incomplete' | 'unknown'
+
 export const routes: Routes = [
 	{
 		pathMatch : 'full',
@@ -32,107 +35,143 @@ export const routes: Routes = [
 	{
 		path        : 'landing',
 		title       : 'Landing',
-		component   : LandingComponent
+		component   : LandingComponent,
 	},
 	{
 		path        : 'laptop-iframe',
 		title       : 'Laptop I-Frame',
-		component   : LaptopIframeComponent
+		component   : LaptopIframeComponent,
+		data: {
+			status: 'Incomplete'
+		}
 	},
 	{
 		path        : 'dk',
 		title       : 'Defence Kit',
-		component   : DkComponent
+		component   : DkComponent,
+		data: {
+			status: 'Incomplete'
+		}
 	},
 	{
 		path        : 'kym',
 		title       : 'Kym Bot',
-		component   : KymComponent
+		component   : KymComponent,
+		data: {
+			status: 'Complete'
+		}
 	},
 	{
 		path        : 'bus',
 		title       : 'Bus',
-		component   : BusComponent
+		component   : BusComponent,
+				data: {
+			status: 'Complete'
+		}
 	},
 	{
 		path        : 'portal',
 		title       : 'Portal',
-		component   : PortalComponent
+		component   : PortalComponent,
+				data: {
+			status: 'Incomplete'
+		}
 	},
 	{
 		path        : 'iphone',
 		title       : 'iPhone',
-		component   : IphoneComponent
+		component   : IphoneComponent,
+				data: {
+			status: 'Incomplete'
+		}
 	},
 	{
 		path        : 'sandbox-three',
 		title       : '3D Sandbox',
-		component   : SandboxThreeComponent
+		component   : SandboxThreeComponent,
+				data: {
+			status: 'Complete'
+		}
 	},
 	{
 		path        : 'overview',
 		title       : '3D Overview',
-		component   : OverviewComponent
+		component   : OverviewComponent,
+				data: {
+			status: 'Complete'
+		}
 	},
 	{
 		path        : 'warehouse',
 		title       : 'Warehouse',
-		component   : WarehouseComponent
+		component   : WarehouseComponent,
+				data: {
+			status: 'Incomplete'
+		}
 	},
 	{
 		path        : 'ctrl',
 		title       : 'CTRL',
-		component   : CtrlComponent
+		component   : CtrlComponent,
+				data: {
+			status: 'Incomplete'
+		}
 	},
 	{
 		path        : 'charts',
 		title       : 'Charts',
-		component   : ChartsComponent
+		component   : ChartsComponent,
+				data: {
+			status: 'Complete'
+		}
 	},
 	{
 		path        : 'cube',
 		title       : 'Cube',
-		component   : ThreeCubeComponent
-	},
-	{
-		path        : 'cube-scene',
-		title       : 'Cube Scene',
-		component   : CubeSceneComponent
-	},
-	{
-		path        : 'curl',
-		title       : 'Curl Orb',
-		component   : CurlComponent
+		component   : ThreeCubeComponent,
+				data: {
+			status: 'Complete'
+		}
 	},
 	{
 		path        : 'instanced-cubes',
 		title       : 'Instanced Cubes',
-		component   : InstancedCubesComponent
+		component   : InstancedCubesComponent,
+				data: {
+			status: 'Incomplete'
+		}
 	},
 	{
 		path        : 'low-poly',
 		title       : 'Low Poly Scenes',
-		component   : LowPolyScenesComponent
+		component   : LowPolyScenesComponent,
+				data: {
+			status: 'Incomplete'
+		}
 	},
 	{
 		path        : 'tube',
 		title       : 'Tube',
-		component   : TubeComponent
-	},
-	{
-		path        : 'spinning-menu',
-		title       : 'Spinning Menu',
-		component   : ThreeMenuComponent
+		component   : TubeComponent,
+				data: {
+			status: 'Complete'
+		}
 	},
 	{
 		path        : 'relationship-chart',
 		title       : 'Relationship Chart',
-		component   : ThreeRelationshipChartComponent
+		component   : ThreeRelationshipChartComponent,
+				data: {
+			status: 'Incomplete'
+		}
 	},
 	{
 		path        : 'telstra-logo',
 		title       : 'Telstra Logo',
-		component   : ThreeTelstraComponent
+		component   : ThreeTelstraComponent,
+				data: {
+			status: 'Complete'
+		}
 	}
 ];
 

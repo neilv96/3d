@@ -1,8 +1,18 @@
-import { Component, HostListener, inject, OnInit, ViewChild }                                                                           from '@angular/core';
+import { AfterViewInit, Component, ElementRef, HostListener, inject, OnInit, ViewChild }                                                                from '@angular/core';
 import { CanvasTexture, Color, Mesh, PerspectiveCamera, Scene }                                                                                         from 'three';
 import { GLTFLoaderService, NgxThreeModule, provideWebGLRenderer, RaycasterEmitEvent, ThCamera, ThCanvas, ThObject3D, ThScene, ThView, WEBGL_RENDERER } from 'ngx-three';
 import * as THREE                                                                                                                                       from 'three';
-import { GLTF }                                                                                                                         from 'three/examples/jsm/loaders/GLTFLoader';
+import { GLTF, GLTFLoader }                                                                                                                             from 'three/examples/jsm/loaders/GLTFLoader';
+import { OrbitControls }                                                                                                                                from 'three/examples/jsm/controls/OrbitControls';
+import { PointerLockControls }                                                                                                                          from 'three/examples/jsm/controls/PointerLockControls.js';
+import { NgClass }                                                                                                                                      from '@angular/common';
+import { TransformControls }                                                                                                                            from 'three/examples/jsm/controls/TransformControls.js';
+import { MatInput }                                                                                                                                     from '@angular/material/input';
+import { FormControl, FormGroup, ReactiveFormsModule }                                                                                                  from '@angular/forms';
+import { MatDialog }                                                                                                                                    from '@angular/material/dialog';
+import { OptimizerDialogComponent }                                                                                                                     from './components/optimizer-dialog/optimizer-dialog.component';
+import { GLTFExporter }                                                                                                                                 from 'three/examples/jsm/exporters/GLTFExporter';
+import { VRButton }                                                                                                                                     from 'three/examples/jsm/webxr/VRButton';
 
 
 
@@ -21,62 +31,68 @@ export interface Item {
 	           selector   : 'app-warehouse',
 	           templateUrl: './warehouse.component.html',
 	           styleUrls  : [ './warehouse.component.scss' ],
-	           providers  : [ provideWebGLRenderer({antialias: true}) ],
-	           standalone : true,
-	           imports    : [ NgxThreeModule ]
+	           imports    : [
+		           NgClass,
+		           MatInput,
+		           ReactiveFormsModule
+	           ],
+	           standalone : true
+	           // imports    : [ NgxThreeModule ]
            })
-export class WarehouseComponent implements OnInit {
+export class WarehouseComponent implements AfterViewInit {
 
-	@ViewChild('scene') scene!: ThScene;
-	@ViewChild('canvas', {static: true}) canvas!: ThCanvas;
-	@ViewChild('thView') thView!: ThView;
-	@ViewChild('camera') camera!: ThCamera;
-	@ViewChild('sheet') sheet!: ThObject3D;
-	@ViewChild('pallet') pallet!: ThObject3D;
+	@ViewChild('container') container!: ElementRef;
 
-	protected webGlRenderer = inject(WEBGL_RENDERER);
+	// @ViewChild('scene') scene!: ThScene;
+	// @ViewChild('canvas', {static: true}) canvas!: ThCanvas;
+	// @ViewChild('thView') thView!: ThView;
+	// @ViewChild('camera') camera!: ThCamera;
+	// @ViewChild('sheet') sheet!: ThObject3D;
+	// @ViewChild('pallet') pallet!: ThObject3D;
+
+	// protected webGlRenderer = inject(WEBGL_RENDERER);
 
 	public canvasWidth = window.innerWidth;
 	public canvasHeight = window.innerHeight;
-	public views = [
-		{
-			left        : 0,
-			bottom      : 0,
-			width       : 0.5,
-			height      : 1.0,
-			background  : new THREE.Color(30, 70, 100),
-			eye         : [ 0, 5, 10 ],
-			up          : [ 0, 0, 0 ],
-			fov         : 75,
-			controls    : true,
-			updateCamera: (camera: PerspectiveCamera, scene: Scene) => {
-				this.updateSize();
-				camera.position.x += this.mouseX * 0.05;
-				camera.position.x = Math.max(Math.min(camera.position.x, 2000), -2000);
-				camera.lookAt(scene.position);
-				camera.updateProjectionMatrix();
-			}
-		},
-		{
-			left      : 0.5,
-			bottom    : 0.5,
-			width     : 0.5,
-			height    : 0.5,
-			background: new Color(50, 255, 100),
-			eye       : [ 0, 10, 0 ],
-			up        : [ 0, 0, 0 ],
-			fov       : 45,
-			controls  : false,
-
-			updateCamera: (camera: PerspectiveCamera, _scene: Scene) => {
-				this.updateSize();
-				camera.position.x -= this.mouseX * 0.05;
-				camera.position.x = Math.max(Math.min(camera.position.x, 2000), -2000);
-				camera.lookAt(0, 0, 0);
-				camera.updateProjectionMatrix();
-			}
-		}
-	];
+	// public views = [
+	// 	{
+	// 		left        : 0,
+	// 		bottom      : 0,
+	// 		width       : 0.5,
+	// 		height      : 1.0,
+	// 		background  : new THREE.Color(30, 70, 100),
+	// 		eye         : [ 0, 5, 10 ],
+	// 		up          : [ 0, 0, 0 ],
+	// 		fov         : 75,
+	// 		controls    : true,
+	// 		updateCamera: (camera: PerspectiveCamera, scene: Scene) => {
+	// 			this.updateSize();
+	// 			camera.position.x += this.mouseX * 0.05;
+	// 			camera.position.x = Math.max(Math.min(camera.position.x, 2000), -2000);
+	// 			camera.lookAt(scene.position);
+	// 			camera.updateProjectionMatrix();
+	// 		}
+	// 	},
+	// 	{
+	// 		left      : 0.5,
+	// 		bottom    : 0.5,
+	// 		width     : 0.5,
+	// 		height    : 0.5,
+	// 		background: new Color(50, 255, 100),
+	// 		eye       : [ 0, 10, 0 ],
+	// 		up        : [ 0, 0, 0 ],
+	// 		fov       : 45,
+	// 		controls  : false,
+	//
+	// 		updateCamera: (camera: PerspectiveCamera, _scene: Scene) => {
+	// 			this.updateSize();
+	// 			camera.position.x -= this.mouseX * 0.05;
+	// 			camera.position.x = Math.max(Math.min(camera.position.x, 2000), -2000);
+	// 			camera.lookAt(0, 0, 0);
+	// 			camera.updateProjectionMatrix();
+	// 		}
+	// 	}
+	// ];
 
 	items: Item[] = [
 		// {
@@ -102,188 +118,779 @@ export class WarehouseComponent implements OnInit {
 	//pre reqs before stackable?
 	//
 
-	addMode: {
-		pallet: boolean,
-		sheet: boolean
-	} = {
-		pallet: false,
-		sheet : false
-	};
-	public mouseX = 0;
-	public mouseY = 0;
-	public worldMouseX = 0;
-	public worldMouseY = 0;
-	public worldMouseZ = 0;
+	moveForward = false;
+	moveBackward = false;
+	moveLeft = false;
+	moveRight = false;
 
-	public shadowTexture?: CanvasTexture;
+	scene: THREE.Scene = new THREE.Scene();
+	camera: THREE.PerspectiveCamera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+	renderer!: THREE.WebGLRenderer;
+	controls!: OrbitControls;
+	transformControls!: TransformControls;
+
+	newPallet: THREE.Object3D = new THREE.Object3D();
+	pallet!: THREE.Object3D;
+	planeMesh!: THREE.Mesh;
+	restrictionMesh!: THREE.Mesh;
+	mouseVector: THREE.Vector3 = new THREE.Vector3(0, 0, 0);
+	mousePointer: THREE.Vector2 = new THREE.Vector2(1, 1);
+	raycaster = new THREE.Raycaster();
+	objectGroup: THREE.Group = new THREE.Group();
+	restrictions: THREE.Box3[] = [];
+	pallets: THREE.Object3D[] = [];
+
+	palletSize!: THREE.Vector3;
+
+	editing: boolean = false;
+	adding: boolean = false;
+	restricting: boolean = false;
+	transformMode: 'translate' | 'rotate' | 'scale' = 'translate';
+	content: any[] = [
+		{type: 'Pallets'}
+	];
+
+	spaceData: {
+		totalArea: number,
+		availableArea: number,
+		occupiedArea: number,
+		totalVolume: number,
+		availableVolume: number,
+		occupiedVolume: number
+	} = {
+		totalArea      : 0,
+		availableArea  : 0,
+		occupiedArea   : 0,
+		totalVolume    : 0,
+		availableVolume: 0,
+		occupiedVolume : 0
+	};
+
+	customObjects: THREE.Mesh[] = [];
+
+	objectFormGroup = new FormGroup({
+		                                name  : new FormControl<string>('Custom_Object_1'),
+		                                height: new FormControl<number>(1),
+		                                width : new FormControl<number>(1),
+		                                depth : new FormControl<number>(1)
+	                                });
+
+	newObject!: THREE.Object3D | THREE.Mesh;
+
+	warehouseBox!: THREE.Box3;
+
+	tempMaterial = new THREE.MeshStandardMaterial({
+		                                              color      : 0x00ff00,
+		                                              transparent: true,
+		                                              opacity    : 0.5
+	                                              });
 
 	constructor(
-			private gltfLoaderSvc: GLTFLoaderService
-	) {
-		this.webGlRenderer.domElement.style.pointerEvents = 'none';
-		this.webGlRenderer.domElement.style.zIndex = '0';
-		this.webGlRenderer.localClippingEnabled = false;
+			public dialog: MatDialog
+	) {}
+
+	ngAfterViewInit() {
+		this.init();
 	}
 
-	ngOnInit(): void {
-		if (!this.canvas || !this.canvas.rendererCanvas) {
-			return;
+	init() {
+		this.createObjects();
+		this.setupCamera();
+		this.setupLights();
+
+		// this.setupListeners(); -- use for 1st person controls
+		this.startRendering();
+	}
+
+	setTransformControls(mode: 'translate' | 'rotate' | 'scale') {
+		this.transformControls.mode = mode;
+		this.transformMode = mode;
+	}
+
+	applyTransform() {
+		this.transformControls.removeEventListener('dragging-changed', this.handleDraggingChange);
+		this.transformControls.detach();
+		this.restricting = false;
+		let boundBox = new THREE.Box3().setFromObject(this.restrictionMesh);
+		let size = boundBox.getSize(new THREE.Vector3());
+		this.updateSpace(size);
+		this.restrictions.push(boundBox);
+	}
+
+	creatingObject: boolean = false;
+
+	// generateCustomObject() {
+	// 	this.creatingObject = true;
+	// }
+
+	createCustomObject(i: number) {
+
+		this.newObject = this.customObjects[i].clone();
+		//@ts-ignore
+		this.newObject.material = this.tempMaterial;
+		this.scene.add(this.newObject);
+		this.adding = true;
+
+	}
+
+	createPallet() {
+		this.newPallet.visible = true;
+		this.newObject = this.newPallet;
+		this.scene.add(this.newObject);
+		this.adding = true;
+	}
+
+	createPathRestriction( ) {
+//center: THREE.Vector3, vLanes: number, hLanes: number, spaceBetweenHLanes: number, vLength: number, vWidth: number, hLength: number
+		//TEMP INPUT VALUES
+		let center = new THREE.Vector3(0,0,0);
+		let vLanes: number = 1;
+		let hLanes: number = 0;
+		let spaceBetweenHLanes: number = 0;
+		let dims = this.warehouseBox.getSize(new THREE.Vector3);
+		let vLength: number = dims.z;
+		let vWidth: number = 3;
+		//////////
+
+		let vLaneMeshes: THREE.Mesh[] = [];
+		let vLaneBoxes: THREE.Box3[] = [];
+		let totalWidth: number = 0;
+		for (let i = 0; i < vLanes; i++) {
+			let mesh = new THREE.Mesh(new THREE.BoxGeometry(vWidth, 1, vLength), new THREE.MeshBasicMaterial({
+				                                                                                                 color      : 0xff0000,
+				                                                                                                 transparent: true,
+				                                                                                                 opacity    : 0.2
+			                                                                                                 } ));
+			mesh.userData = {name: 'restriction'};
+			let boundBox = new THREE.Box3().setFromObject(mesh);
+			totalWidth += boundBox.getSize(new THREE.Vector3()).x;
+			let geo = new THREE.EdgesGeometry(mesh.geometry);
+			let mat = new THREE.LineBasicMaterial({color: 0xff0000});
+			let wireframe = new THREE.LineSegments(geo, mat);
+			mesh.add(wireframe);
+			wireframe.raycast = () => {};
+			wireframe.userData = {name: 'restriction'};
+			vLaneMeshes.push(mesh);
+			vLaneBoxes.push(boundBox);
 		}
-		this.shadowTexture = new CanvasTexture(this.canvas.rendererCanvas);
+
+		let startPos = center.x - totalWidth / 2;
+
+		for(let i = 0; i < vLaneMeshes.length; i++) {
+			// assuming the mesh is a BoxGeometry. Replace with appropriate measure for other shapes.
+			let meshWidth = vLaneBoxes[i].getSize(new THREE.Vector3()).x;
+
+			startPos += meshWidth / 2; // because we want to position the center of the mesh
+			vLaneMeshes[i].position.set(startPos, center.y, center.z);
+			startPos += meshWidth / 2; // prepare for the next mesh
+			this.objectGroup.add(vLaneMeshes[i]);
+			this.restrictions.push(vLaneBoxes[i]);
+		}
+
+
+
+
+
+
+
 	}
 
-	onSheetLoad() {
-		let boundingBox = new THREE.Box3().setFromObject(this.sheet.objRef!);
-		let size = new THREE.Vector3;
-		boundingBox.getSize(size);
-		this.items.push(
-				{
-					name      : 'Sheet',
-					dimensions: {
-						height: Number(size.y.toFixed(2)),
-						width : Number(size.x.toFixed(2)),
-						depth : Number(size.z.toFixed(2))
-					}
+	createRestriction() {
+		this.restricting = true;
+		this.transformControls = new TransformControls(this.camera, this.renderer.domElement);
+		this.transformControls.mode = 'translate';
+
+		this.restrictionMesh = new THREE.Mesh(new THREE.BoxGeometry(2, 2, 2), new THREE.MeshBasicMaterial({
+			                                                                                                  color      : 0xff0000,
+			                                                                                                  transparent: true,
+			                                                                                                  opacity    : 0.2
+		                                                                                                  }));
+		this.restrictionMesh.position.set(0, 1.3, 0);
+		this.restrictionMesh.userData = {name: 'restriction'};
+
+		this.transformControls.attach(this.restrictionMesh);
+		let geo = new THREE.EdgesGeometry(this.restrictionMesh.geometry);
+		let mat = new THREE.LineBasicMaterial({color: 0xff0000});
+		let wireframe = new THREE.LineSegments(geo, mat);
+		wireframe.raycast = () => {};
+		wireframe.userData = {name: 'restriction'};
+		this.restrictionMesh.add(wireframe);
+
+		this.objectGroup.add(this.restrictionMesh);
+
+		this.scene.add(this.transformControls);
+		this.transformControls.addEventListener('dragging-changed', this.handleDraggingChange);
+	}
+
+	handleDraggingChange = (event: THREE.Event) => {
+		this.controls.enabled = !event['value'];
+	};
+
+	calculateInitialSpace(area: THREE.Vector3) {
+
+		let totalArea = +(area.x * area.z).toFixed(2);
+		let totalVolume = +(area.x * area.y * area.z).toFixed(2);
+
+		this.spaceData = {
+			...this.spaceData,
+			totalArea      : totalArea,
+			availableArea  : totalArea,
+			totalVolume    : totalVolume,
+			availableVolume: totalVolume
+		};
+	}
+
+	updateSpace(area: THREE.Vector3, add: boolean = true, stacked?: boolean) {
+		//calculate area
+
+		let targetArea = +(area.x * area.z).toFixed(2);
+		let targetVolume = +(area.x * area.y * area.z).toFixed(2);
+		if (add) {
+
+			let newAvailableAreaSpace = stacked ? this.spaceData.availableArea : +(this.spaceData.availableArea - targetArea).toFixed(2);
+			let newOccupiedAreaSpace = stacked ? this.spaceData.occupiedArea : +(this.spaceData.occupiedArea + targetArea).toFixed(2);
+			let newAvailableVolumeSpace = +(this.spaceData.availableVolume - targetVolume).toFixed(2);
+			let newOccupiedVolumeSpace = +(this.spaceData.occupiedVolume + targetVolume).toFixed(2);
+			this.spaceData = {
+				...this.spaceData,
+				availableArea  : newAvailableAreaSpace,
+				occupiedArea   : newOccupiedAreaSpace,
+				availableVolume: newAvailableVolumeSpace,
+				occupiedVolume : newOccupiedVolumeSpace
+			};
+		}
+
+	}
+
+	createObjects() {
+		const loader = new GLTFLoader;
+
+		loader.load('assets/3d/warehouse/warehouse_new.glb', (gltf) => {
+
+			// gltf.scene.scale.set(0, 1, 0);
+			gltf.scene.traverse(x => {
+				if ((x as Mesh).isMesh) {
+
+					//@ts-ignore
+					x.material.side = THREE.DoubleSide;
 				}
-		)
-		this.sheet.objRef!.traverse(x => {
-			if ((x as Mesh).isMesh) {
-				//@ts-ignore
-				(<THREE.Mesh> x).material.opacity = 0.2;
-				//@ts-ignore
-				(<THREE.Mesh> x).material.transparent = true;
-			}
+			});
+
+			//calculate dimension of warehouse
+			let boundBox = new THREE.Box3().setFromObject(gltf.scene);
+			let size = boundBox.getSize(new THREE.Vector3());
+
+			this.calculateInitialSpace(size);
+			let targetScale: THREE.Vector3 = new THREE.Vector3(100, size.y, 150);
+			let scale: THREE.Vector3 = new THREE.Vector3(targetScale.x / size.x, 1, targetScale.z / size.z);
+
+			this.planeMesh = new THREE.Mesh(new THREE.PlaneGeometry(size.x, size.z), new THREE.MeshBasicMaterial({
+				                                                                                                     side       : THREE.DoubleSide,
+				                                                                                                     opacity    : 0,
+				                                                                                                     transparent: true,
+				                                                                                                     color      : new THREE.Color(0xff00ff)
+			                                                                                                     }));
+			this.planeMesh.position.set(0, 0, 0);
+			this.planeMesh.rotation.set(Math.PI / 2, 0, 0);
+
+			this.planeMesh.userData = {name: 'plane'};
+			this.objectGroup.add(this.planeMesh);
+			this.scene.add(this.objectGroup);
+
+			// gltf.scene.scale.multiply(scale);
+			gltf.scene.position.set(0, 3.64, 0);
+			this.scene.add(gltf.scene);
+			this.warehouseBox = new THREE.Box3().setFromObject(gltf.scene);
+
+		});
+		loader.load('assets/3d/warehouse/pallet.glb', (gltf) => {
+
+			//@ts-ignore
+			let otherTempMaterial = gltf.scene.children[0].material;
+			let mesh = gltf.scene.children[0];
+			mesh.position.set(0, 0, 0);
+			mesh.scale.set(0.02, 0.02, 0.02);
+			this.pallet = mesh;
+			this.newPallet = mesh.clone();
+			//@ts-ignore
+			this.newPallet.material = this.tempMaterial;
+			//@ts-ignore
+			this.newPallet.material.needsUpdate = true;
+			//@ts-ignore
+			mesh.geometry.computeBoundingBox();
+			let boundBox = new THREE.Box3().setFromObject(mesh);
+			let height = boundBox.max.y - boundBox.min.y;
+			this.pallet.userData['height'] = height;
+			this.newPallet.userData['height'] = height;
+			this.palletSize = boundBox.getSize(new THREE.Vector3());
+
+			// this.objectGroup.add(this.pallet)
+			// this.scene.add(mesh);
 		});
 	}
 
-	onPalletLoad() {
-		let boundingBox = new THREE.Box3().setFromObject(this.pallet.objRef!);
-		let size = new THREE.Vector3;
-		boundingBox.getSize(size);
-		this.items.push(
-				{
-					name      : 'Pallet',
-					dimensions: {
-						height: Number(size.y.toFixed(2)),
-						width : Number(size.x.toFixed(2)),
-						depth : Number(size.z.toFixed(2))
-					}
-				}
-		)
-		this.pallet.objRef!.traverse(x => {
-			if ((x as Mesh).isMesh) {
-				//@ts-ignore
-				(<THREE.Mesh> x).material.opacity = 0.2;
-				//@ts-ignore
-				(<THREE.Mesh> x).material.transparent = true;
+
+	setupListeners() {
+		const onKeyDown = (event: KeyboardEvent) => {
+			switch (event.code) {
+
+				case 'ArrowUp':
+				case 'KeyW':
+					this.moveForward = true;
+					break;
+
+				case 'ArrowLeft':
+				case 'KeyA':
+					this.moveLeft = true;
+					break;
+
+				case 'ArrowDown':
+				case 'KeyS':
+					this.moveBackward = true;
+					break;
+
+				case 'ArrowRight':
+				case 'KeyD':
+					this.moveRight = true;
+					break;
+
 			}
+
+		};
+
+		const onKeyUp = (event: KeyboardEvent) => {
+
+			switch (event.code) {
+
+				case 'ArrowUp':
+				case 'KeyW':
+					this.moveForward = false;
+					break;
+
+				case 'ArrowLeft':
+				case 'KeyA':
+					this.moveLeft = false;
+					break;
+
+				case 'ArrowDown':
+				case 'KeyS':
+					this.moveBackward = false;
+					break;
+
+				case 'ArrowRight':
+				case 'KeyD':
+					this.moveRight = false;
+					break;
+			}
+		};
+		document.addEventListener('keydown', onKeyDown);
+		document.addEventListener('keyup', onKeyUp);
+
+	}
+
+	intersectsRestriction(box: THREE.Box3) {
+		return this.restrictions.some(r => {
+			return box.intersectsBox(r);
 		});
 	}
 
-	beforeSceneRender() {
+	getRestrictionIntersections(box: THREE.Box3) {
+		let intersections: THREE.Box3[] = [];
+		this.restrictions.forEach(r => {
+			if (r.intersectsBox(box)) {
+				intersections.push(box);
+			}
+		});
+		return intersections;
 	}
 
-	selectedObject: string = '';
-	async addSheet(event: MouseEvent, obj: 'pallet' | 'sheet') {
-		event.stopPropagation();
-		this.selectedObject = obj;
-		if (obj === 'pallet') {
-			this.addMode.pallet = true;
-			this.addMode.sheet = false;
+	containedWithin(box1: THREE.Box3, box2: THREE.Box3) {
+		return box1.containsBox(box2);
+	}
 
-		}
-		if (obj === 'sheet') {
-			this.addMode.sheet = true;
-			this.addMode.pallet = false;
+	setupObjectWizard() {
+		let ref = this.dialog.open(OptimizerDialogComponent, {
+			data: {
+				objects: this.customObjects
+			}
+		});
+		ref.afterClosed().subscribe(result => {
 
-		}
+			if (result) {
+				this.wiz(result);
+			}
+		});
 
 	}
 
-	public updateSize() {
-		if (!this.canvas || !this.canvas.rendererCanvas) {
-			return;
+	wiz(count: number) {
+
+		let toBeRemoved: THREE.Object3D<THREE.Event>[] = [];
+		this.scene.traverse(x => {
+			if (x.userData && x.userData['name'] && x.userData['name'] === 'pallet') {
+				if (x.parent) {
+					toBeRemoved.push(x);
+				}
+			}
+		});
+
+
+
+		//remove boxes from pallet counter and from scene
+		toBeRemoved.forEach(x => {
+			let index = this.pallets.findIndex(p => p.id === x.id);
+			if (index != -1) {
+				this.pallets.splice(index,1);
+			}
+			if (x.parent) {
+				x.parent.remove(x);
+			}
+		});
+
+		let currentPosition: THREE.Vector3 = new THREE.Vector3(this.warehouseBox.min.x + this.palletSize.x, this.palletSize.y, this.warehouseBox.min.z + this.palletSize.z);
+		let startingPosition: THREE.Vector3 = new THREE.Vector3(this.warehouseBox.min.x + this.palletSize.x, this.palletSize.y, this.warehouseBox.min.z + this.palletSize.z);
+		let maxStackSize: number = 5;
+		let currentStackSize: number = 0;
+		let obj: THREE.Object3D;
+		let unplacedObjectCount: number = 0;
+
+
+		for (let i = 0; i < count; i++) {
+			obj = this.pallet.clone();
+			obj.userData = {name: 'pallet'};
+			let objSize;
+			if (currentStackSize != maxStackSize) {
+
+				obj.position.copy(currentPosition);
+				this.objectGroup.add(obj);
+				this.pallets.push(obj);
+				currentPosition.setY(currentPosition.y + this.palletSize.y);
+				currentStackSize++;
+
+				this.updateSpace(new THREE.Box3().setFromObject(obj).getSize(new THREE.Vector3()), true, i != 0);
+
+			} else if (currentStackSize === maxStackSize) {
+				//if stack size full, find the next viable spot to place next stack
+				//consider restrictions and warehouse boundaries
+
+				currentStackSize = 0;
+
+				let tempPosition: THREE.Vector3 = currentPosition.clone();
+
+				tempPosition.setX(currentPosition.x + this.palletSize.x);
+				tempPosition.setY(this.palletSize.y);
+
+				let tempBoundBox = new THREE.Box3().setFromCenterAndSize(tempPosition, this.palletSize);
+
+				let full: boolean = false;
+
+				//loop until a legal position is found
+				while (!this.containedWithin(this.warehouseBox, tempBoundBox) || this.intersectsRestriction(tempBoundBox)) {
+
+					if (!this.containedWithin(this.warehouseBox, tempBoundBox)) {
+						startingPosition.setZ(tempPosition.z + this.palletSize.z);
+						tempPosition = startingPosition.clone();
+						tempBoundBox = new THREE.Box3().setFromCenterAndSize(tempPosition, this.palletSize);
+
+					}
+					if (this.intersectsRestriction(tempBoundBox)) {
+						let boxes: THREE.Box3[] = this.getRestrictionIntersections(tempBoundBox);
+						if (boxes.length > 0) {
+							tempPosition.setX(boxes[0].max.x + 0.1);
+							tempBoundBox = new THREE.Box3().setFromCenterAndSize(tempPosition, this.palletSize);
+						}
+					}
+
+					//if warehouse is full
+					if (tempBoundBox.max.z > this.warehouseBox.max.z) {
+						full = true;
+						unplacedObjectCount = count - i;
+						i = count;
+						break;
+					}
+
+				}
+
+				if (!full) {
+					currentPosition.copy(tempPosition);
+
+					obj.position.copy(currentPosition);
+					this.objectGroup.add(obj);
+					this.pallets.push(obj);
+
+					currentPosition.setY(currentPosition.y + this.palletSize.y);
+					currentStackSize++;
+					this.updateSpace(new THREE.Box3().setFromObject(obj).getSize(new THREE.Vector3()), true, false);
+
+				}
+
+			}
 		}
-
-		this.canvasWidth = this.canvas.rendererCanvas.width;
-		this.canvasHeight = this.canvas.rendererCanvas.height;
-	}
-
-	beforePalletRender() {
-		let vector = new THREE.Vector3(this.mouseX, this.mouseY, 0);
-		vector.unproject(this.camera.objRef!);
-
-		if (this.addMode.sheet) {
-			let dir = vector.sub(this.camera.objRef!.position).normalize();
-			let distance = -this.camera.objRef!.position.z / dir.z;
-			let pos = this.camera.objRef!.position.clone().add(dir.multiplyScalar(distance));
-			this.sheet.objRef!.position.set(pos.x, 0, pos.y);
-		}
-
-		if (this.addMode.pallet) {
-			let dir = vector.sub(this.camera.objRef!.position).normalize();
-			let distance = -this.camera.objRef!.position.z / dir.z;
-			let pos = this.camera.objRef!.position.clone().add(dir.multiplyScalar(distance));
-			this.pallet.objRef!.position.set(pos.x, 0, pos.y);
-		}
-
 	}
 
 	@HostListener('document:mousemove', [ '$event' ])
-	public onMouseMove(e: MouseEvent) {
-		this.mouseX = ((e.clientX + (0.25 * this.canvasWidth)) / window.innerWidth) * 2 - 1;
-		this.mouseY = (e.clientY / window.innerHeight) * 2 - 1;
+	onMouseMove(e: MouseEvent) {
 
-		// if (!this.canvas || !this.canvas.rendererCanvas) {
-		// 	return;
-		// }
-		// if (this.addMode.sheet || this.addMode.pallet) {
-		// 	const rect = this.canvas.rendererCanvas.getBoundingClientRect();
-		// 	// let x = ((e.clientX + (0.25 * this.canvasWidth) )/ window.innerWidth) * 2 - 1;
-		// 	// let y = ((e.clientY) / window.innerHeight) * 2 + 1;
-		// 	this.mouseX = ((e.clientX + (0.25 * this.canvasWidth)) / window.innerWidth) * 2 - 1;
-		// 	this.mouseY = -((e.clientY) / window.innerHeight) * 2 + 1;
-		//
-		// 	let vector = new THREE.Vector3(this.mouseX, this.mouseY, 0.5);
-		// 	vector.unproject(this.camera.objRef!);
-		// 	var dir = vector.sub(this.camera.objRef!.position).normalize();
-		// 	var distance = -this.camera.objRef!.position.z / dir.z;
-		// 	var pos = this.camera.objRef!.position.clone().add(dir.multiplyScalar(distance));
-		// 	this.worldMouseX = pos.x;
-		// 	this.worldMouseY = pos.y;
-		// 	this.worldMouseZ = pos.z;
-		// 	if (this.addMode.sheet) this.sheet.objRef!.position.set(pos.x, pos.y, pos.z);
-		// 	if (this.addMode.pallet) this.pallet.objRef!.position.set(pos.x, pos.y, pos.z);
-		//
-		// }
-	}
+		if (this.editing && this.adding) {
 
-	@HostListener('document:click', [ '$event' ])
-	public onMouseClick(e: MouseEvent) {
-		console.log('CLICKED', e);
-		if (!this.canvas || !this.canvas.rendererCanvas) {
-			return;
-		}
-		if (this.addMode.sheet || this.addMode.pallet) {
-			if (this.addMode.sheet) {
-				this.createSheet().then(result => {
-					if (result) {
-						result.scene.traverse(x => {
-						});
-						result.scene.scale.set(0.025, 0.025, 0.025);
-						const {x,y,z} = this.sheet.objRef!.position;
-						result.scene.position.set(x,y,z);
-						this.scene.objRef!.add(result.scene);
-						console.log('ADDED IT TO THE SHIZZZ');
-						this.addMode.sheet = false;
+			let newVector = new THREE.Vector2();
+			this.mouseVector = new THREE.Vector3();
+			this.mouseVector.set((e.clientX / window.innerWidth) * 2 - 1, -(e.clientY / window.innerHeight) * 2 + 1, 0);
+			newVector.set((e.clientX / window.innerWidth) * 2 - 1, -(e.clientY / window.innerHeight) * 2 + 1);
+			this.mousePointer = newVector;
+			this.mouseVector.unproject(this.camera);
+			this.mouseVector.sub(this.camera.position).normalize();
+			let distance = -this.camera.position.z / this.mouseVector.z;
+			// this.newPallet.position.copy(this.camera.position).add(this.mouseVector.multiplyScalar(distance));
+
+			this.raycaster.setFromCamera(newVector, this.camera);
+			let intersections = this.raycaster.intersectObject(this.objectGroup);
+			if (intersections.length > 0) {
+
+				this.newObject.visible = true;
+
+				let intersectionPoint: THREE.Vector3 = new THREE.Vector3();
+				if (intersections.length == 1) { //if only detecting floor/plane
+					intersectionPoint.copy(intersections[0].point);
+				} else if (intersections.length > 1) { //if detecting an object i.e potential stacking
+					let restriction = intersections.find(x => x.object.userData['name'] == 'restriction');
+					let pallet = intersections.find(x => x.object.userData['name'] == 'pallet');
+
+					if (!restriction && pallet) {
+
+						intersectionPoint.copy(pallet.object.position);
+					} else if (restriction && !pallet) {
+						intersectionPoint.copy(intersections[0].point);
 					}
-				});
-			}
+				}
 
+				if (this.intersectsRestriction(new THREE.Box3().setFromObject(this.newObject))) {
+					let plane = intersections.find(x => x.object.userData['name'] == 'plane');
+					if (plane) {
+						intersectionPoint.copy(plane.point);
+					}
+					//@ts-ignore
+					this.newObject.material.color = new THREE.Color(0xff0000);
+					this.newObject.position.copy(intersectionPoint);
+					this.newObject.position.y += this.newObject.userData['height'];
+
+				} else {
+					//@ts-ignore
+					this.newObject.material.color = new THREE.Color(0x00ff00);
+
+					intersectionPoint.setY(intersectionPoint.y + (this.palletSize.y));
+					this.newObject.position.copy(intersectionPoint);
+
+				}
+
+			} else {
+				this.newObject.visible = false;
+			}
+		}
+
+	}
+
+	@HostListener('document:mouseup', [ '$event' ])
+	onMouseUp() {
+		if (this.editing && this.adding) {
+			this.applyObject();
 		}
 	}
 
-	async createSheet() {
-		return await this.gltfLoaderSvc.load('assets/3d/warehouse/metal_sheet.glb');
+	applyObject() {
+		let obj: THREE.Object3D;
+		if (this.newObject.userData['customIndex'] !== undefined) {
+			let i = this.newObject.userData['customIndex'];
+			obj = this.customObjects[i].clone();
+			//@ts-ignore
+		} else {
+
+			//@ts-ignore
+			obj = this.pallet.clone();
+			obj.userData = {name: 'pallet'};
+
+		}
+		obj.position.copy(this.newObject.position);
+		this.objectGroup.add(obj);
+		this.adding = false;
+		this.newObject.visible = false;
+		this.pallets.push(obj);
+		let boundBox = new THREE.Box3().setFromObject(obj);
+		let size = boundBox.getSize(new THREE.Vector3());
+
+		let stacked: boolean = +(obj.position.y - (this.palletSize.y)).toFixed(2) !== 0;
+		// let stacked: boolean = obj.position.y
+		this.updateSpace(size, true, stacked);
 	}
+
+	setupLights() {
+		let ambientLight = new THREE.AmbientLight(0xffffff, 10);
+		let light = new THREE.PointLight(0xffffff, 20);
+		let light2 = new THREE.PointLight(0xffffff, 20);
+		let light3 = new THREE.PointLight(0xffffff, 20);
+
+		light.position.set(0, 0, 0);
+		light2.position.set(0, 0, 10);
+		light3.position.set(0, 0, -10);
+
+		this.scene.add(ambientLight);
+		this.scene.add(light);
+		this.scene.add(light2);
+		this.scene.add(light3);
+
+	}
+
+	setupCamera() {
+		this.camera.position.set(0, 2.5, 5);
+		this.scene.add(this.camera);
+	}
+
+	startRendering() {
+		// this.scene.background = new THREE.Color(0x09090b);
+		this.renderer = new THREE.WebGLRenderer({
+			                                        alpha    : true,
+			                                        canvas   : this.container.nativeElement,
+			                                        antialias: true
+		                                        });
+
+		this.renderer.outputColorSpace = THREE.SRGBColorSpace;
+		this.renderer.setPixelRatio(window.devicePixelRatio);
+		this.renderer.setSize(this.container.nativeElement.clientWidth, this.container.nativeElement.clientHeight);
+
+		this.renderer.xr.enabled = true;
+		document.body.appendChild(VRButton.createButton(this.renderer));
+		// this.renderer.toneMappingExposure = 1;
+		this.controls = new OrbitControls(this.camera, this.renderer.domElement);
+
+		// this.controls.movementSpeed = 5;
+		// this.controls.lookSpeed = 5;
+		// this.controls = new OrbitControls(this.camera, this.renderer.domElement);
+		// this.controls.target = new THREE.Vector3(0,1,1)
+		// this.controls.enableDamping = true;
+		// this.controls.update();
+
+		let props: WarehouseComponent = this;
+
+		props.renderer.setAnimationLoop(render);
+
+		function render() {
+			// requestAnimationFrame(render);
+			// updateCamera();
+			// props.controls.update();
+
+			// props.controls.update(props.clock.getDelta());
+			props.renderer.render(props.scene, props.camera);
+
+		}
+
+	}
+
+	onFormSubmit() {
+		let height: number = this.objectFormGroup.get('height')!.value!;
+		let width: number = this.objectFormGroup.get('width')!.value!;
+		let depth: number = this.objectFormGroup.get('depth')!.value!;
+		let name: string = this.objectFormGroup.get('name')!.value!;
+
+		let mesh = new THREE.Mesh(new THREE.BoxGeometry(width, height, depth), new THREE.MeshBasicMaterial({
+			                                                                                                   color      : 0x0000ff,
+			                                                                                                   transparent: true,
+			                                                                                                   opacity    : 0.5
+		                                                                                                   }));
+
+		mesh.userData = {
+			name       : name,
+			customIndex: this.customObjects.length,
+			height     : height
+		};
+
+		this.customObjects.push(mesh);
+
+		this.creatingObject = false;
+
+	}
+
+	saveData() {
+
+		const gltfExporter: GLTFExporter = new GLTFExporter();
+
+		const options = {
+			trs           : false,
+			onlyVisible   : false,
+			binary        : true,
+			maxTextureSize: 4096
+		};
+		gltfExporter.parse(
+				this.scene,
+				function(result) {
+
+					if (result instanceof ArrayBuffer) {
+
+						saveArrayBuffer(result, 'scene' + new Date().toISOString() + '.glb');
+
+					} else {
+
+						const output = JSON.stringify(result, null, 2);
+						saveString(output, 'scene.gltf');
+
+					}
+
+				},
+				function(error) {
+
+					console.log('An error happened during parsing', error);
+
+				},
+				options
+		);
+
+		function saveString(text: BlobPart, filename: string) {
+
+			save(new Blob([ text ], {type: 'text/plain'}), filename);
+
+		}
+
+		function saveArrayBuffer(buffer: BlobPart, filename: string) {
+
+			save(new Blob([ buffer ], {type: 'application/octet-stream'}), filename);
+
+		}
+
+		const link = document.createElement('a');
+		link.style.display = 'none';
+		document.body.appendChild(link);
+
+		function save(blob: Blob | MediaSource, filename: string) {
+
+			link.href = URL.createObjectURL(blob);
+			link.download = filename;
+			link.click();
+
+		}
+
+	}
+
+	loadData(event: Event) {
+
+		this.controls.dispose();
+		const inputElement = event.target as HTMLInputElement;
+		if (inputElement.files && inputElement.files.length > 0) {
+			const reader = new FileReader();
+			reader.readAsArrayBuffer(inputElement.files[0]);
+
+			reader.onload = () => {
+				const loader = new GLTFLoader;
+				this.scene = new THREE.Scene();
+
+				loader.parse(reader.result!, '', (gltf) => {
+					this.scene.add(gltf.scene);
+					this.setupLights();
+					this.startRendering();
+				});
+
+			};
+			//reader.onerror = error => reject(error);
+		}
+
+	}
+
 }

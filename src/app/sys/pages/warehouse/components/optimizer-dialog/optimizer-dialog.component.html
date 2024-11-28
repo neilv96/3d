@@ -1,0 +1,15 @@
+<div class="w-[30vw] h-[30vh] flex flex-col p-2 text-xs text-gray-300 bg-black bg-opacity-50 z-10 backdrop-blur-lg">
+		<div class="header">Objects</div>
+		<div class="w-full flex flex-col">
+				<div [formGroup]="optimizeFg" class="flex flex-col w-full h-12">
+						<div class="flex w-full">
+								<div>Pallet</div>
+								<input [formControlName]="'pallets'" matInput class="text-center text-black flex-1" />
+						</div>
+
+
+
+						<div (click)="submit()">Submit</div>
+				</div>
+		</div>
+</div>

@@ -50,6 +50,7 @@ export class BusComponent implements AfterViewInit {
 	@ViewChild('exterior') exterior!: ThMesh;
 
 	public animationMixer?: AnimationMixer;
+	gui = new GUI();
 
 	autoRotate: boolean = true;
 	actions: Record<string, AnimationAction> = {};
@@ -61,6 +62,10 @@ export class BusComponent implements AfterViewInit {
 		// this.webGlRenderer.domElement.style.zIndex = '1';
 		this.webGlRenderer.pixelRatio = window.devicePixelRatio;
 		this.webGlRenderer.outputColorSpace = THREE.SRGBColorSpace;
+	}
+
+	ngOnDestroy() {
+		this.gui.destroy();
 	}
 
 	ngAfterViewInit() {
@@ -222,9 +227,10 @@ export class BusComponent implements AfterViewInit {
 
 	}
 
+
+
 	initGUI() {
-		const gui = new GUI();
-		const cubeFolder = gui.addFolder('Cube');
+		const cubeFolder = this.gui.addFolder('Cube');
 		cubeFolder.add(this.newTime, 'time', 0, 20);
 		cubeFolder.add(this.border, 'border', 0, 20);
 		cubeFolder.add(this.frequency, 'frequency', 0, 20);

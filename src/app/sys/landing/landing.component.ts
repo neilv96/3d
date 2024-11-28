@@ -1,6 +1,7 @@
 import { Component }  from '@angular/core';
 import { routes }     from '../sys-routing.module';
 import { RouterLink } from '@angular/router';
+import { NgClass }    from '@angular/common';
 
 
 
@@ -8,8 +9,9 @@ import { RouterLink } from '@angular/router';
 @Component({
 	           selector   : 'app-landing',
 	           standalone : true,
-	           imports    : [
-		           RouterLink
+	           imports: [
+		           RouterLink,
+		           NgClass
 	           ],
 	           templateUrl: './landing.component.html',
 	           styleUrl   : './landing.component.scss'

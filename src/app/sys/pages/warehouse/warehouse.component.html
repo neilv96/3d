@@ -1,80 +1,152 @@
 <div class="relative w-full h-full">
-		<th-canvas #canvas [disableDefaultView]="true"
-		           [viewPort]="{
-    x: 0,
-    y: 0,
-    width: 0.5 * canvasWidth,
-    height: canvasHeight
-  }"
-		>
-				<th-scene (beforeRender)="beforeSceneRender()" [background]="'#ffffff' | color" [castShadow]="false" #scene>
+		<canvas class="relative w-full h-full z-0" #container></canvas>
+		<div class="absolute top-2 left-2 flex flex-col gap-1">
+				<div class="relative card">
+						<div class="w-full h-full flex flex-col">
+								<div class="w-full h-12 flex justify-center ">
+										<div (click)="editing = false" [ngClass]="!editing ? 'text-green-600' : ''" class="header-button flex-1">View</div>
+										<div (click)="editing = true" [ngClass]="editing ? 'text-green-600' : ''" class="header-button flex-1">Edit</div>
+										<div (click)="setupObjectWizard()" class="header-button flex-1">Wizard</div>
+										<div  class="header-button flex-1">Optimize</div>
+								</div>
+								<div class="w-full flex-1 flex flex-col">
+										@if (editing) {
+												<div class="sub-header">Add Objects</div>
+												<div (click)="createPallet()" [ngClass]="adding ? 'border border-green-700 bg-green-600 bg-opacity-10' : ''" class="button">Pallet</div>
+												<div (click)="createRestriction()" [ngClass]="restricting ? 'border border-green-700 bg-green-600 bg-opacity-10' : ''" class="button">Restricted Area</div>
+												<div (click)="createPathRestriction()" class="button">Paths</div>
 
-						<th-gridHelper/>
-						<th-group>
-								<th-object3D [position]="[0,0.4,0]" loadGLTF url="assets/3d/warehouse/warehouse.glb"></th-object3D>
-								<th-object3D [scale]="[0.025,0.025,0.025]" (onLoaded)="onSheetLoad()" [visible]="addMode.sheet" #sheet loadGLTF url="assets/3d/warehouse/metal_sheet.glb"></th-object3D>
-								<th-object3D [scale]="[0.03,0.03,0.03]" (beforeRender)="beforePalletRender()" (onLoaded)="onPalletLoad()" [visible]="addMode.pallet" #pallet loadGLTF url="assets/3d/warehouse/pallet.glb"></th-object3D>
-						</th-group>
+												@for (o of customObjects; track o; let i = $index) {
+														<div (click)="createCustomObject(i)" [ngClass]="restricting ? 'border border-green-700 bg-green-600 bg-opacity-10' : ''" class="button">{{ o.userData['name'] }}</div>
 
-						<th-ambientLight [intensity]="2" [color]="'#ffffff' | color "/>
-						<th-directionalLight
-				#light1
-								[castShadow]="false"
-								[position]="[3,1.5,-3]"
-								[color]="'#ffffff' | color"
-								[intensity]="2"
-						/>
-						<th-directionalLight
-				#light2
-								[castShadow]="false"
-								[position]="[-3,1.5,3]"
-								[color]="'#ffffff' | color"
-								[intensity]="2"
-						/>
-				</th-scene>
-				<th-view (click)="onMouseClick($event)" #thView
-				         *ngFor="let view of views; let i = index"
-				         [scene]="scene"
-				         [viewPort]="{
-      x: view.left * canvasWidth,
-      y: view.bottom * canvasHeight,
-      width: view.width * canvasWidth,
-      height: view.height * canvasHeight
-    }"
-				         [scissor]="thView.viewPort"
-				         [scissorTest]="true"
-				         [clearColor]="view.background"
-				>
-						<th-perspectiveCamera
-				#camera
-								[position]="$any(view.eye)"
-								[fov]="view.fov"
-								[aspect]="2"
-								[near]="1"
-								[far]="1000"
-								[lookAt]="$any(view.up)"
-						>
-								<th-orbitControls *ngIf="view.controls" [target]="[0,0,0]">
+												}
 
-								</th-orbitControls>
-						</th-perspectiveCamera>
-				</th-view>
+												<div (click)="creatingObject = true" class="button mt-auto">Add Custom Object</div>
 
-		</th-canvas>
-		<div class="absolute left-1/2 top-1/2 w-1/2 h-1/2 grid grid-cols-4 gap-1 p-2">
-				<div class="flex flex-col border border-white">
-						<div class="border-b border-white p-1">Controls</div>
-						<div class="p-1 cursor-pointer hover:bg-gray-800" (click)="addSheet($event,'sheet')">Add Sheet</div>
-						<div class="p-1 cursor-pointer hover:bg-gray-800" (click)="addSheet($event,'pallet')">Add Pallet</div>
-				</div>
-				<div class="col-span-3 flex flex-col gap-1">
-						<div class="flex items-center border border-white gap-1 p-1" *ngFor="let i of items">
-								<div class="w-48 ">{{i.name}}</div>
-								<div class="text-sm"><span class="font-bold">Width:</span> {{i.dimensions.width}}</div>
-								<div class="text-sm"><span class="font-bold">Height:</span> {{i.dimensions.height}}</div>
-								<div class="text-sm"><span class="font-bold">Depth:</span>{{i.dimensions.depth}}</div>
+										}
+										@if (!editing) {
+												<div (click)="saveData()" class="button">Save Scene</div>
+												<input type="file" #fileInput style="display:none" (change)="loadData($event)">
+
+												<div (click)="fileInput.click()" class="button">Load Scene
+												</div>
+
+										}
+								</div>
+
 						</div>
+				</div>
+				<div class="relative card">
+						<div class="w-full h-full flex flex-col">
+								<div class="w-full h-12 flex justify-center ">
+										<div class="header-button flex-1">Content Tracker</div>
+								</div>
+								<div class="w-full flex-1 flex flex-col">
+										<div class="grid grid-cols-2 w-full text-center">
+												<div>Pallets</div>
+												<div>{{ pallets.length }}</div>
+												<div>Restrictions</div>
+												<div>{{ restrictions.length }}</div>
+										</div>
 
+
+								</div>
+
+						</div>
+				</div>
+				<div class="relative card">
+						<div class="w-full h-full flex flex-col">
+								<div class="w-full h-12 flex justify-center ">
+										<div class="header-button flex-1">Space</div>
+								</div>
+								<div class="w-full flex-1 flex flex-col">
+										<div class="grid grid-cols-3 w-full text-center">
+												<div class="text-start  col-span-2">Total Area</div>
+												<div class="text-end">{{ spaceData.totalArea }}</div>
+												<div class="text-start  col-span-2">Available Space (Area)</div>
+												<div class="text-end">{{ spaceData.availableArea }}</div>
+												<div class="text-start  col-span-2">Occupied Space (Area)</div>
+												<div class="text-end">{{ spaceData.occupiedArea }}</div>
+												<div class="text-start  col-span-2">Total Volume</div>
+												<div class="text-end">{{ spaceData.totalVolume }}</div>
+												<div class="text-start  col-span-2">Available Space (Volume)</div>
+												<div class="text-end">{{ spaceData.availableVolume }}</div>
+												<div class="text-start  col-span-2">Occupied Space (Volume)</div>
+												<div class="text-end">{{ spaceData.occupiedVolume }}</div>
+										</div>
+
+
+								</div>
+
+						</div>
 				</div>
 		</div>
+
+		@if (creatingObject) {
+				<div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-50 dialog">
+
+						<div [formGroup]="objectFormGroup" class="w-full h-full flex flex-col">
+								<div class="w-full h-12 flex justify-center ">
+										<div class="header flex-1">Create a New Object</div>
+								</div>
+								<div class="sub-header">Metadata</div>
+								<div class="w-full h-8 flex flex-col justify-center">
+										<div class="row">
+												<div class="sub-header flex-1">Name</div>
+												<input [formControlName]="'name'" matInput class="text-center text-black flex-1"/>
+										</div>
+								</div>
+
+								<div class="sub-header">Dimensions</div>
+								<div class="w-full h-24 flex flex-col justify-center">
+
+										<div class="row">
+												<div class="sub-header flex-1">Height</div>
+												<input [formControlName]="'height'" matInput class="text-center text-black flex-1"/>
+
+										</div>
+										<div class="row">
+												<div class="sub-header flex-1">Width</div>
+												<input [formControlName]="'width'" matInput class="text-center text-black flex-1"/>
+										</div>
+										<div class="row">
+												<div class="sub-header flex-1">Depth</div>
+												<input [formControlName]="'depth'" matInput class="text-center text-black flex-1"/>
+										</div>
+								</div>
+
+								<div class="flex w-full h-12 mt-auto items-center justify-center gap-4">
+										<div class="header-button" (click)="creatingObject = false">Cancel</div>
+										<div class="header-button" (click)="onFormSubmit()">Create Object</div>
+								</div>
+						</div>
+				</div>
+		}
+
+
+		@if (restricting) {
+				<div class="absolute top-2 right-2 card">
+						<div class="w-full h-full flex flex-col">
+								<div class="w-full h-12 flex justify-center ">
+										<div class="header-button flex-1">Controls</div>
+
+								</div>
+								<div class="w-full flex-1 flex flex-col">
+										<div (click)="setTransformControls('translate')" [ngClass]="adding ? 'border border-green-700 bg-green-600 bg-opacity-10' : ''" class="button">Translate</div>
+										<div (click)="setTransformControls('scale')" [ngClass]="adding ? 'border border-green-700 bg-green-600 bg-opacity-10' : ''" class="button">Scale</div>
+										<div (click)="setTransformControls('rotate')" [ngClass]="adding ? 'border border-green-700 bg-green-600 bg-opacity-10' : ''" class="button">Rotate</div>
+										<div class="flex items-center justify-center mt-auto">
+												<div [ngClass]="adding ? 'border border-green-700 bg-green-600 bg-opacity-10' : ''" class="button flex-1">Reset</div>
+												<div (click)="applyTransform()" [ngClass]="adding ? 'border border-green-700 bg-green-600 bg-opacity-10' : ''" class="button flex-1">Apply</div>
+
+										</div>
+
+
+								</div>
+
+						</div>
+				</div>
+
+		}
+
 </div>
