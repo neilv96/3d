@@ -1,5 +1,5 @@
 .button {
-	@apply cursor-pointer h-8 flex items-center justify-center hover:text-gray-50 transition-colors text-2xs;
+	@apply cursor-pointer h-8 w-full flex items-center justify-center hover:text-gray-50 hover:bg-themeColor03-800 transition-colors text-2xs;
 }
 
 .header-button {

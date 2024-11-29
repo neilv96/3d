@@ -310,7 +310,7 @@ export class WarehouseComponent implements AfterViewInit {
 		this.chartAreaData = [
 			{
 				label: 'Occupied',
-				data : space.occupiedArea,
+				data : [space.occupiedArea],
 				backgroundColor          : '#f87171', //500
 				hoverBackgroundColor     : hover('#ef4444'),
 				borderColor              : '#ef4444',
@@ -326,8 +326,8 @@ export class WarehouseComponent implements AfterViewInit {
 				fill                     : true
 			},
 			{
-				label: 'Occupied',
-				data : space.totalArea,
+				label: 'Available',
+				data : [space.availableArea],
 				backgroundColor          : '#bef264', //500
 				hoverBackgroundColor     : hover('#84cc16'),
 				borderColor              : '#84cc16',

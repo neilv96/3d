@@ -61,6 +61,7 @@ export class ChartComponent implements AfterViewInit, OnChanges {
 							datasets: this.datasets
 						},
 						options: {
+
 							indexAxis: 'y',
 							events     : [ 'mousemove', 'click' ],
 							hover      : {
@@ -73,11 +74,18 @@ export class ChartComponent implements AfterViewInit, OnChanges {
 							},
 							responsive : true,
 							scales     : {
+
 								x: {
-									stacked: true
+									stacked: true,
+									ticks: {
+										display: false
+									}
 								},
 								y: {
-									stacked: true
+									stacked: true,
+									ticks: {
+										display: false
+									}
 								}
 							}
 						},
