@@ -76,6 +76,8 @@ export class WarehouseComponent implements AfterViewInit {
 	newPallet: THREE.Object3D = new THREE.Object3D();
 	pallet!: THREE.Object3D;
 	planeMesh!: THREE.Mesh;
+	containerMesh!: THREE.Mesh;
+	containerBox!: THREE.Box3;
 	restrictionMesh!: THREE.Mesh;
 	mouseVector: THREE.Vector3 = new THREE.Vector3(0, 0, 0);
 	mousePointer: THREE.Vector2 = new THREE.Vector2(1, 1);
@@ -398,7 +400,19 @@ export class WarehouseComponent implements AfterViewInit {
 			let boundBox = new THREE.Box3().setFromObject(gltf.scene);
 			let size = boundBox.getSize(new THREE.Vector3());
 
-			this.calculateInitialSpace(size);
+			console.log('SIZE', size)
+			let boxMesh = new THREE.Mesh(new THREE.BoxGeometry(size.x,3,size.z), new THREE.MeshBasicMaterial({
+				                                                                                                      side       : THREE.DoubleSide,
+				                                                                                                      opacity    : 0,
+				                                                                                                      transparent: true,
+				                                                                                                      color      : new THREE.Color(0xff00ff)
+			                                                                                                      }));
+			boxMesh.position.set(0,1.7,0);
+			this.containerMesh = boxMesh;
+			this.containerBox = new THREE.Box3().setFromObject(boxMesh);
+			this.scene.add(boxMesh);
+
+			this.calculateInitialSpace(new THREE.Box3().setFromObject(boxMesh).getSize(new THREE.Vector3()));
 			let targetScale: THREE.Vector3 = new THREE.Vector3(100, size.y, 150);
 			let scale: THREE.Vector3 = new THREE.Vector3(targetScale.x / size.x, 1, targetScale.z / size.z);
 
@@ -561,9 +575,11 @@ export class WarehouseComponent implements AfterViewInit {
 
 		let currentPosition: THREE.Vector3 = new THREE.Vector3(this.warehouseBox.min.x + this.palletSize.x, this.palletSize.y, this.warehouseBox.min.z + this.palletSize.z);
 		let startingPosition: THREE.Vector3 = new THREE.Vector3(this.warehouseBox.min.x + this.palletSize.x, this.palletSize.y, this.warehouseBox.min.z + this.palletSize.z);
-		let maxStackSize: number = 5;
+		let maxStackSize: number = 6;
 		let currentStackSize: number = 0;
 		let obj: THREE.Object3D;
+		let xPadding: number = 0;
+		let zPadding: number = 0;
 		let unplacedObjectCount: number = 0;
 
 		for (let i = 0; i < count; i++) {
@@ -588,7 +604,7 @@ export class WarehouseComponent implements AfterViewInit {
 
 				let tempPosition: THREE.Vector3 = currentPosition.clone();
 
-				tempPosition.setX(currentPosition.x + this.palletSize.x);
+				tempPosition.setX(currentPosition.x + this.palletSize.x + xPadding);
 				tempPosition.setY(this.palletSize.y);
 
 				let tempBoundBox = new THREE.Box3().setFromCenterAndSize(tempPosition, this.palletSize);
@@ -599,7 +615,7 @@ export class WarehouseComponent implements AfterViewInit {
 				while (!this.containedWithin(this.warehouseBox, tempBoundBox) || this.intersectsRestriction(tempBoundBox)) {
 
 					if (!this.containedWithin(this.warehouseBox, tempBoundBox)) {
-						startingPosition.setZ(tempPosition.z + this.palletSize.z);
+						startingPosition.setZ(tempPosition.z + this.palletSize.z + zPadding);
 						tempPosition = startingPosition.clone();
 						tempBoundBox = new THREE.Box3().setFromCenterAndSize(tempPosition, this.palletSize);
 
