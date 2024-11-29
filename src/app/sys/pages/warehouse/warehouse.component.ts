@@ -1,21 +1,20 @@
-import { AfterViewInit, Component, ElementRef, HostListener, inject, OnInit, ViewChild }                                                                from '@angular/core';
-import { CanvasTexture, Color, Mesh, PerspectiveCamera, Scene }                                                                                         from 'three';
-import { GLTFLoaderService, NgxThreeModule, provideWebGLRenderer, RaycasterEmitEvent, ThCamera, ThCanvas, ThObject3D, ThScene, ThView, WEBGL_RENDERER } from 'ngx-three';
-import * as THREE                                                                                                                                       from 'three';
-import { GLTF, GLTFLoader }                                                                                                                             from 'three/examples/jsm/loaders/GLTFLoader';
-import { OrbitControls }                                                                                                                                from 'three/examples/jsm/controls/OrbitControls';
-import { PointerLockControls }                                                                                                                          from 'three/examples/jsm/controls/PointerLockControls.js';
-import { NgClass }                                                                                                                                      from '@angular/common';
-import { TransformControls }                                                                                                                            from 'three/examples/jsm/controls/TransformControls.js';
-import { MatInput }                                                                                                                                     from '@angular/material/input';
-import { FormControl, FormGroup, ReactiveFormsModule }                                                                                                  from '@angular/forms';
-import { MatDialog }                                                                                                                                    from '@angular/material/dialog';
-import { OptimizerDialogComponent }                                                                                                                     from './components/optimizer-dialog/optimizer-dialog.component';
-import { GLTFExporter }                                                                                                                                 from 'three/examples/jsm/exporters/GLTFExporter';
-import { VRButton }                                                                                                                                     from 'three/examples/jsm/webxr/VRButton';
-import { ChartDataset }                                                                                                                                 from 'chart.js';
-import { ChartComponent }                                                                                                                               from '../../lib/components/chart/chart.component';
-import tinyColor                                                                                                                                        from 'tinycolor2';
+import { NgClass }                                                       from '@angular/common';
+import { AfterViewInit, Component, ElementRef, HostListener, ViewChild } from '@angular/core';
+import { FormControl, FormGroup, ReactiveFormsModule }                   from '@angular/forms';
+import { MatDialog }                                                     from '@angular/material/dialog';
+import { MatInput }                                                      from '@angular/material/input';
+import { ChartDataset }                                                  from 'chart.js';
+import * as THREE                                                        from 'three';
+import { Mesh }                                                          from 'three';
+import { OrbitControls }                                                 from 'three/examples/jsm/controls/OrbitControls';
+import { TransformControls }                                             from 'three/examples/jsm/controls/TransformControls.js';
+import { GLTFExporter }                                                  from 'three/examples/jsm/exporters/GLTFExporter';
+import { GLTFLoader }                                                    from 'three/examples/jsm/loaders/GLTFLoader';
+import { VRButton }                                                      from 'three/examples/jsm/webxr/VRButton';
+import tinyColor                                                         from 'tinycolor2';
+import { ChartComponent }                                                from '../../lib/components/chart/chart.component';
+import { OptimizerDialogComponent }                                      from './components/optimizer-dialog/optimizer-dialog.component';
+
 
 
 
@@ -123,8 +122,10 @@ export class WarehouseComponent implements AfterViewInit {
 		                                              opacity    : 0.5
 	                                              });
 
-	chartData: ChartDataset<any, any>[] = [];
-	chartLabels: string[] = [ 'Volume'];
+	chartVolumeData: ChartDataset<any, any>[] = [];
+	chartVolumeLabel: string[] = [ 'Volume' ];
+	chartAreaData: ChartDataset<any, any>[] = [];
+	chartAreaLabel: string[] = [ 'Area' ];
 
 	constructor(
 			public dialog: MatDialog
@@ -306,10 +307,10 @@ export class WarehouseComponent implements AfterViewInit {
 				.setAlpha(0.6)
 				.toRgbString();
 
-		this.chartData = [
+		this.chartAreaData = [
 			{
 				label: 'Occupied',
-				data  : [space.occupiedVolume ],
+				data : space.occupiedArea,
 				backgroundColor          : '#f87171', //500
 				hoverBackgroundColor     : hover('#ef4444'),
 				borderColor              : '#ef4444',
@@ -318,15 +319,15 @@ export class WarehouseComponent implements AfterViewInit {
 				hoverBorderColor         : '#ef4444',
 				pointHoverBorderColor    : hover('#ef4444'),
 				pointHoverBackgroundColor: hover('#ef4444'),
-				borderWidth              :  1,
-				pointRadius              :  0,
+				borderWidth              : 1,
+				pointRadius              : 0,
 				pointHoverRadius         : 2,
-				pointHitRadius           :  10,
+				pointHitRadius           : 10,
 				fill                     : true
 			},
 			{
-				label: 'Available',
-				data  : [ space.availableVolume],
+				label: 'Occupied',
+				data : space.totalArea,
 				backgroundColor          : '#bef264', //500
 				hoverBackgroundColor     : hover('#84cc16'),
 				borderColor              : '#84cc16',
@@ -335,10 +336,47 @@ export class WarehouseComponent implements AfterViewInit {
 				hoverBorderColor         : '#84cc16',
 				pointHoverBorderColor    : hover('#84cc16'),
 				pointHoverBackgroundColor: hover('#84cc16'),
-				borderWidth              :  1,
-				pointRadius              :  0,
+				borderWidth              : 1,
+				pointRadius              : 0,
 				pointHoverRadius         : 2,
-				pointHitRadius           :  10,
+				pointHitRadius           : 10,
+				fill                     : true
+			}
+		];
+
+		this.chartVolumeData = [
+			{
+				label                    : 'Occupied',
+				data                     : [ space.occupiedVolume ],
+				backgroundColor          : '#f87171', //500
+				hoverBackgroundColor     : hover('#ef4444'),
+				borderColor              : '#ef4444',
+				pointBackgroundColor     : fill('#ef4444'),
+				pointBorderColor         : '#ef4444',
+				hoverBorderColor         : '#ef4444',
+				pointHoverBorderColor    : hover('#ef4444'),
+				pointHoverBackgroundColor: hover('#ef4444'),
+				borderWidth              : 1,
+				pointRadius              : 0,
+				pointHoverRadius         : 2,
+				pointHitRadius           : 10,
+				fill                     : true
+			},
+			{
+				label                    : 'Available',
+				data                     : [ space.availableVolume ],
+				backgroundColor          : '#bef264', //500
+				hoverBackgroundColor     : hover('#84cc16'),
+				borderColor              : '#84cc16',
+				pointBackgroundColor     : fill('#84cc16'),
+				pointBorderColor         : '#84cc16',
+				hoverBorderColor         : '#84cc16',
+				pointHoverBorderColor    : hover('#84cc16'),
+				pointHoverBackgroundColor: hover('#84cc16'),
+				borderWidth              : 1,
+				pointRadius              : 0,
+				pointHoverRadius         : 2,
+				pointHitRadius           : 10,
 				fill                     : true
 			}
 		];

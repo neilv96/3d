@@ -11,7 +11,7 @@
 
 			.breadcrumb-crumb-inner {
 				@apply h-full flex items-center  flex-1 pl-4 pr-2 ;
-				@apply text-xl font-light  tracking-normal;
+				@apply font-light  tracking-normal;
 				@apply bg-amber-700;
 				@apply transition-all duration-300 ease-out;
 				min-width : 9rem;
@@ -26,7 +26,7 @@
 
 			.breadcrumb-crumb-inner {
 				@apply h-full flex items-center flex-1 pl-2 pr-2;
-				@apply text-xl font-light  tracking-normal;
+				@apply font-light  tracking-normal;
 				@apply bg-amber-500;
 				@apply transition-all duration-300 ease-out;
 				min-width : 9rem;

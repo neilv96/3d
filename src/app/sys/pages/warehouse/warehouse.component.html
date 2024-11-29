@@ -55,9 +55,10 @@
 				<div class="relative card h-44">
 						<div class="w-full h-full flex flex-col divide-y divide-themeColor03-950">
 								<div class="header-group ">
-										<div class="header flex-1">Space</div>
+										<div class="header flex-1">Volume</div>
 								</div>
-								<app-chart [datasets]="chartData" [labels]="chartLabels"></app-chart>
+
+								<app-chart [datasets]="chartVolumeData" [labels]="chartVolumeLabel"></app-chart>
 
 								<!--								<div class="w-full flex-1 flex flex-col">-->
 								<!--										<div class="grid grid-cols-3 w-full text-center">-->
@@ -78,6 +79,14 @@
 
 								<!--								</div>-->
 
+						</div>
+				</div>
+				<div class="relative card h-44">
+						<div class="w-full h-full flex flex-col divide-y divide-themeColor03-950">
+								<div class="header-group ">
+										<div class="header flex-1">Area</div>
+								</div>
+								<app-chart [datasets]="chartAreaData" [labels]="chartAreaLabel"></app-chart>
 						</div>
 				</div>
 				<div class="relative card">
