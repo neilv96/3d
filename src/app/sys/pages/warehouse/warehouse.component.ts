@@ -300,7 +300,6 @@ export class WarehouseComponent implements AfterViewInit {
 	}
 
 	updateCharts(space: SpaceIntf) {
-
 		const fill = (c: string): string => tinyColor(c).setAlpha(0.2).toRgbString();
 
 		const hover = (c: string): string => tinyColor(c)
@@ -309,8 +308,8 @@ export class WarehouseComponent implements AfterViewInit {
 
 		this.chartAreaData = [
 			{
-				label: 'Occupied',
-				data : [space.occupiedArea],
+				label                    : 'Occupied',
+				data                     : [ space.occupiedArea ],
 				backgroundColor          : '#f87171', //500
 				hoverBackgroundColor     : hover('#ef4444'),
 				borderColor              : '#ef4444',
@@ -323,11 +322,11 @@ export class WarehouseComponent implements AfterViewInit {
 				pointRadius              : 0,
 				pointHoverRadius         : 2,
 				pointHitRadius           : 10,
-				fill                     : true
+				fill                     : true,
 			},
 			{
-				label: 'Available',
-				data : [space.availableArea],
+				label                    : 'Available',
+				data                     : [ space.totalArea ],
 				backgroundColor          : '#bef264', //500
 				hoverBackgroundColor     : hover('#84cc16'),
 				borderColor              : '#84cc16',
