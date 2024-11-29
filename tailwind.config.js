@@ -13,6 +13,10 @@ module.exports = {
 			jersey: 'jersey',
 			teko: 'teko'
 		},
+		fontSize   : {
+			'3xs': '0.5rem',
+			'2xs': '0.65rem'
+		},
 		extend    : {
 
 			colors: {

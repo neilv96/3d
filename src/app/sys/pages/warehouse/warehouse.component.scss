@@ -1,5 +1,5 @@
 .button {
-	@apply cursor-pointer h-8 flex items-center justify-center hover:text-gray-50 transition-colors;
+	@apply cursor-pointer h-8 flex items-center justify-center hover:text-gray-50 transition-colors text-2xs;
 }
 
 .header-button {
@@ -9,7 +9,11 @@
 
 
 .header {
-	@apply font-bold h-8 flex items-center justify-center
+	@apply font-bold text-2xs h-8 flex items-center justify-center ;
+}
+
+.header-group {
+	@apply w-full h-8 flex justify-center bg-themeColor03-800;
 }
 
 .sub-header {
@@ -18,12 +22,16 @@
 }
 
 .card {
-	@apply p-2 text-xs  w-60 h-60 text-gray-300  bg-black bg-opacity-50 z-10 backdrop-blur-lg;
+	@apply text-2xs  w-60 bg-themeColor03-900 text-gray-300 border border-themeColor03-950 z-10 ;
+}
+
+.card-body {
+	@apply p-2
 }
 
 
 .dialog {
-	@apply p-2 text-xs w-72 h-96 text-gray-300  bg-black bg-opacity-50 z-10 backdrop-blur-lg;
+	@apply p-2 text-2xs w-72 h-96 text-gray-300  bg-black z-10 ;
 }
 
 .row {
