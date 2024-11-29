@@ -7,7 +7,7 @@
 										<div (click)="editing = false" [ngClass]="!editing ? 'text-green-600' : ''" class="header-button flex-1">View</div>
 										<div (click)="editing = true" [ngClass]="editing ? 'text-green-600' : ''" class="header-button flex-1">Edit</div>
 										<div (click)="setupObjectWizard()" class="header-button flex-1">Wizard</div>
-										<div  class="header-button flex-1">Optimize</div>
+										<div class="header-button flex-1">Optimize</div>
 								</div>
 								<div class="w-full flex-1 flex flex-col">
 										@if (editing) {
@@ -59,6 +59,34 @@
 								<div class="w-full h-12 flex justify-center ">
 										<div class="header-button flex-1">Space</div>
 								</div>
+								<app-chart [datasets]="chartData" [labels]="chartLabels"></app-chart>
+
+								<!--								<div class="w-full flex-1 flex flex-col">-->
+								<!--										<div class="grid grid-cols-3 w-full text-center">-->
+								<!--												<div class="text-start  col-span-2">Total Area</div>-->
+								<!--												<div class="text-end">{{ spaceData.totalArea }}</div>-->
+								<!--												<div class="text-start  col-span-2">Available Space (Area)</div>-->
+								<!--												<div class="text-end">{{ spaceData.availableArea }}</div>-->
+								<!--												<div class="text-start  col-span-2">Occupied Space (Area)</div>-->
+								<!--												<div class="text-end">{{ spaceData.occupiedArea }}</div>-->
+								<!--												<div class="text-start  col-span-2">Total Volume</div>-->
+								<!--												<div class="text-end">{{ spaceData.totalVolume }}</div>-->
+								<!--												<div class="text-start  col-span-2">Available Space (Volume)</div>-->
+								<!--												<div class="text-end">{{ spaceData.availableVolume }}</div>-->
+								<!--												<div class="text-start  col-span-2">Occupied Space (Volume)</div>-->
+								<!--												<div class="text-end">{{ spaceData.occupiedVolume }}</div>-->
+								<!--										</div>-->
+
+
+								<!--								</div>-->
+
+						</div>
+				</div>
+				<div class="relative card">
+						<div class="w-full h-full flex flex-col">
+								<div class="w-full h-12 flex justify-center ">
+										<div class="header-button flex-1">Space</div>
+								</div>
 								<div class="w-full flex-1 flex flex-col">
 										<div class="grid grid-cols-3 w-full text-center">
 												<div class="text-start  col-span-2">Total Area</div>
@@ -74,8 +102,6 @@
 												<div class="text-start  col-span-2">Occupied Space (Volume)</div>
 												<div class="text-end">{{ spaceData.occupiedVolume }}</div>
 										</div>
-
-
 								</div>
 
 						</div>

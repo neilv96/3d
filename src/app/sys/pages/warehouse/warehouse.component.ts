@@ -13,7 +13,9 @@ import { MatDialog }                                                            
 import { OptimizerDialogComponent }                                                                                                                     from './components/optimizer-dialog/optimizer-dialog.component';
 import { GLTFExporter }                                                                                                                                 from 'three/examples/jsm/exporters/GLTFExporter';
 import { VRButton }                                                                                                                                     from 'three/examples/jsm/webxr/VRButton';
-
+import { ChartDataset }                                                                                                                                 from 'chart.js';
+import { ChartComponent }                                                                                                                               from '../../lib/components/chart/chart.component';
+import tinyColor                                                                                                                                        from 'tinycolor2';
 
 
 
@@ -27,6 +29,15 @@ export interface Item {
 	weight?: number;
 }
 
+interface SpaceIntf {
+	totalArea: number,
+	availableArea: number,
+	occupiedArea: number,
+	totalVolume: number,
+	availableVolume: number,
+	occupiedVolume: number
+}
+
 @Component({
 	           selector   : 'app-warehouse',
 	           templateUrl: './warehouse.component.html',
@@ -34,7 +45,8 @@ export interface Item {
 	           imports    : [
 		           NgClass,
 		           MatInput,
-		           ReactiveFormsModule
+		           ReactiveFormsModule,
+		           ChartComponent
 	           ],
 	           standalone : true
 	           // imports    : [ NgxThreeModule ]
@@ -43,75 +55,8 @@ export class WarehouseComponent implements AfterViewInit {
 
 	@ViewChild('container') container!: ElementRef;
 
-	// @ViewChild('scene') scene!: ThScene;
-	// @ViewChild('canvas', {static: true}) canvas!: ThCanvas;
-	// @ViewChild('thView') thView!: ThView;
-	// @ViewChild('camera') camera!: ThCamera;
-	// @ViewChild('sheet') sheet!: ThObject3D;
-	// @ViewChild('pallet') pallet!: ThObject3D;
-
-	// protected webGlRenderer = inject(WEBGL_RENDERER);
-
 	public canvasWidth = window.innerWidth;
 	public canvasHeight = window.innerHeight;
-	// public views = [
-	// 	{
-	// 		left        : 0,
-	// 		bottom      : 0,
-	// 		width       : 0.5,
-	// 		height      : 1.0,
-	// 		background  : new THREE.Color(30, 70, 100),
-	// 		eye         : [ 0, 5, 10 ],
-	// 		up          : [ 0, 0, 0 ],
-	// 		fov         : 75,
-	// 		controls    : true,
-	// 		updateCamera: (camera: PerspectiveCamera, scene: Scene) => {
-	// 			this.updateSize();
-	// 			camera.position.x += this.mouseX * 0.05;
-	// 			camera.position.x = Math.max(Math.min(camera.position.x, 2000), -2000);
-	// 			camera.lookAt(scene.position);
-	// 			camera.updateProjectionMatrix();
-	// 		}
-	// 	},
-	// 	{
-	// 		left      : 0.5,
-	// 		bottom    : 0.5,
-	// 		width     : 0.5,
-	// 		height    : 0.5,
-	// 		background: new Color(50, 255, 100),
-	// 		eye       : [ 0, 10, 0 ],
-	// 		up        : [ 0, 0, 0 ],
-	// 		fov       : 45,
-	// 		controls  : false,
-	//
-	// 		updateCamera: (camera: PerspectiveCamera, _scene: Scene) => {
-	// 			this.updateSize();
-	// 			camera.position.x -= this.mouseX * 0.05;
-	// 			camera.position.x = Math.max(Math.min(camera.position.x, 2000), -2000);
-	// 			camera.lookAt(0, 0, 0);
-	// 			camera.updateProjectionMatrix();
-	// 		}
-	// 	}
-	// ];
-
-	items: Item[] = [
-		// {
-		// 	name      : 'Pallet',
-		// 	dimensions: {
-		// 		height: 0,
-		// 		width : 0,
-		// 		depth : 0
-		// 	}
-		// },
-		// {
-		// 	name      : 'Sheet',
-		// 	dimensions: {
-		// 		height: 0,
-		// 		width : 0,
-		// 		depth : 0
-		// 	}
-		// }
-	];
 
 	//gap between objects
 	//stackable?
@@ -150,14 +95,7 @@ export class WarehouseComponent implements AfterViewInit {
 		{type: 'Pallets'}
 	];
 
-	spaceData: {
-		totalArea: number,
-		availableArea: number,
-		occupiedArea: number,
-		totalVolume: number,
-		availableVolume: number,
-		occupiedVolume: number
-	} = {
+	spaceData: SpaceIntf = {
 		totalArea      : 0,
 		availableArea  : 0,
 		occupiedArea   : 0,
@@ -184,6 +122,9 @@ export class WarehouseComponent implements AfterViewInit {
 		                                              transparent: true,
 		                                              opacity    : 0.5
 	                                              });
+
+	chartData: ChartDataset<any, any>[] = [];
+	chartLabels: string[] = [ 'Volume'];
 
 	constructor(
 			public dialog: MatDialog
@@ -219,10 +160,6 @@ export class WarehouseComponent implements AfterViewInit {
 
 	creatingObject: boolean = false;
 
-	// generateCustomObject() {
-	// 	this.creatingObject = true;
-	// }
-
 	createCustomObject(i: number) {
 
 		this.newObject = this.customObjects[i].clone();
@@ -240,10 +177,10 @@ export class WarehouseComponent implements AfterViewInit {
 		this.adding = true;
 	}
 
-	createPathRestriction( ) {
-//center: THREE.Vector3, vLanes: number, hLanes: number, spaceBetweenHLanes: number, vLength: number, vWidth: number, hLength: number
+	createPathRestriction() {
+		//center: THREE.Vector3, vLanes: number, hLanes: number, spaceBetweenHLanes: number, vLength: number, vWidth: number, hLength: number
 		//TEMP INPUT VALUES
-		let center = new THREE.Vector3(0,0,0);
+		let center = new THREE.Vector3(0, 0, 0);
 		let vLanes: number = 1;
 		let hLanes: number = 0;
 		let spaceBetweenHLanes: number = 0;
@@ -260,7 +197,7 @@ export class WarehouseComponent implements AfterViewInit {
 				                                                                                                 color      : 0xff0000,
 				                                                                                                 transparent: true,
 				                                                                                                 opacity    : 0.2
-			                                                                                                 } ));
+			                                                                                                 }));
 			mesh.userData = {name: 'restriction'};
 			let boundBox = new THREE.Box3().setFromObject(mesh);
 			totalWidth += boundBox.getSize(new THREE.Vector3()).x;
@@ -276,7 +213,7 @@ export class WarehouseComponent implements AfterViewInit {
 
 		let startPos = center.x - totalWidth / 2;
 
-		for(let i = 0; i < vLaneMeshes.length; i++) {
+		for (let i = 0; i < vLaneMeshes.length; i++) {
 			// assuming the mesh is a BoxGeometry. Replace with appropriate measure for other shapes.
 			let meshWidth = vLaneBoxes[i].getSize(new THREE.Vector3()).x;
 
@@ -286,12 +223,6 @@ export class WarehouseComponent implements AfterViewInit {
 			this.objectGroup.add(vLaneMeshes[i]);
 			this.restrictions.push(vLaneBoxes[i]);
 		}
-
-
-
-
-
-
 
 	}
 
@@ -338,6 +269,9 @@ export class WarehouseComponent implements AfterViewInit {
 			totalVolume    : totalVolume,
 			availableVolume: totalVolume
 		};
+
+		this.updateCharts(this.spaceData);
+
 	}
 
 	updateSpace(area: THREE.Vector3, add: boolean = true, stacked?: boolean) {
@@ -360,6 +294,54 @@ export class WarehouseComponent implements AfterViewInit {
 			};
 		}
 
+		this.updateCharts(this.spaceData);
+
+	}
+
+	updateCharts(space: SpaceIntf) {
+
+		const fill = (c: string): string => tinyColor(c).setAlpha(0.2).toRgbString();
+
+		const hover = (c: string): string => tinyColor(c)
+				.setAlpha(0.6)
+				.toRgbString();
+
+		this.chartData = [
+			{
+				label: 'Occupied',
+				data  : [space.occupiedVolume ],
+				backgroundColor          : '#f87171', //500
+				hoverBackgroundColor     : hover('#ef4444'),
+				borderColor              : '#ef4444',
+				pointBackgroundColor     : fill('#ef4444'),
+				pointBorderColor         : '#ef4444',
+				hoverBorderColor         : '#ef4444',
+				pointHoverBorderColor    : hover('#ef4444'),
+				pointHoverBackgroundColor: hover('#ef4444'),
+				borderWidth              :  1,
+				pointRadius              :  0,
+				pointHoverRadius         : 2,
+				pointHitRadius           :  10,
+				fill                     : true
+			},
+			{
+				label: 'Available',
+				data  : [ space.availableVolume],
+				backgroundColor          : '#bef264', //500
+				hoverBackgroundColor     : hover('#84cc16'),
+				borderColor              : '#84cc16',
+				pointBackgroundColor     : fill('#84cc16'),
+				pointBorderColor         : '#84cc16',
+				hoverBorderColor         : '#84cc16',
+				pointHoverBorderColor    : hover('#84cc16'),
+				pointHoverBackgroundColor: hover('#84cc16'),
+				borderWidth              :  1,
+				pointRadius              :  0,
+				pointHoverRadius         : 2,
+				pointHitRadius           :  10,
+				fill                     : true
+			}
+		];
 	}
 
 	createObjects() {
@@ -367,7 +349,6 @@ export class WarehouseComponent implements AfterViewInit {
 
 		loader.load('assets/3d/warehouse/warehouse_new.glb', (gltf) => {
 
-			// gltf.scene.scale.set(0, 1, 0);
 			gltf.scene.traverse(x => {
 				if ((x as Mesh).isMesh) {
 
@@ -397,7 +378,6 @@ export class WarehouseComponent implements AfterViewInit {
 			this.objectGroup.add(this.planeMesh);
 			this.scene.add(this.objectGroup);
 
-			// gltf.scene.scale.multiply(scale);
 			gltf.scene.position.set(0, 3.64, 0);
 			this.scene.add(gltf.scene);
 			this.warehouseBox = new THREE.Box3().setFromObject(gltf.scene);
@@ -424,11 +404,8 @@ export class WarehouseComponent implements AfterViewInit {
 			this.newPallet.userData['height'] = height;
 			this.palletSize = boundBox.getSize(new THREE.Vector3());
 
-			// this.objectGroup.add(this.pallet)
-			// this.scene.add(mesh);
 		});
 	}
-
 
 	setupListeners() {
 		const onKeyDown = (event: KeyboardEvent) => {
@@ -534,13 +511,11 @@ export class WarehouseComponent implements AfterViewInit {
 			}
 		});
 
-
-
 		//remove boxes from pallet counter and from scene
 		toBeRemoved.forEach(x => {
 			let index = this.pallets.findIndex(p => p.id === x.id);
 			if (index != -1) {
-				this.pallets.splice(index,1);
+				this.pallets.splice(index, 1);
 			}
 			if (x.parent) {
 				x.parent.remove(x);
@@ -553,7 +528,6 @@ export class WarehouseComponent implements AfterViewInit {
 		let currentStackSize: number = 0;
 		let obj: THREE.Object3D;
 		let unplacedObjectCount: number = 0;
-
 
 		for (let i = 0; i < count; i++) {
 			obj = this.pallet.clone();

@@ -33,6 +33,8 @@ module.exports = {
 					100: '#CCDBDC'
 				},
 				themeColor03: colors.zinc,
+				green: colors.lime,
+				red: colors.red,
 
 				brandPurple     : 'rgb(114, 19, 234)',
 				brandPink       : 'rgb(253, 52, 156)',
