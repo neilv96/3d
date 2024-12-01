@@ -6,7 +6,7 @@
 
 .card-toolbar {
 	@apply h-12 flex-none flex items-center gap-px;
-	@apply  font-medium text-lg leading-none backdrop-blur-xl;
+	@apply font-medium text-lg leading-none backdrop-blur-xl;
 
 	.toolbar-keyColor {
 		@apply h-full w-2 flex-none;

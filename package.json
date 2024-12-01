@@ -3,7 +3,9 @@
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
-    "start": "ng serve",
+    "start": "npm run twDist && concurrently -n ,tw,serve \"npm run twWatcher\" \"ng serve --host 0.0.0.0 --port 4201\"",
+    "twWatcher": "npx tailwindcss -i src/styles.scss -o src/tailwind.dist.scss -w",
+    "twDist": "npx tailwindcss -i src/styles.scss -o src/tailwind.dist.scss",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
@@ -26,6 +28,7 @@
     "@types/three": "~0.155.1",
     "@types/tinycolor2": "^1.4.6",
     "chart.js": "^4.4.6",
+    "concurrently": "^9.1.0",
     "d3": "^7.9.0",
     "glsl-curl-noise": "^0.0.4",
     "glsl-curl-noise2": "^0.0.4",

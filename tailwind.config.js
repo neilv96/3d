@@ -1,5 +1,5 @@
 /** @type {import('tailwindcss').Config} */
-import colors          from 'tailwindcss/colors';
+import colors from 'tailwindcss/colors';
 
 
 module.exports = {
@@ -8,16 +8,17 @@ module.exports = {
 	],
 	theme  : {
 		fontFamily: {
-			mono: 'mono',
-			neo: 'neo',
+			mono  : 'mono',
+			neo   : 'neo',
 			jersey: 'jersey',
-			teko: 'teko'
+			teko  : 'teko'
 		},
-		fontSize   : {
-			'3xs': '0.5rem',
-			'2xs': '0.65rem'
-		},
-		extend    : {
+
+		extend: {
+			fontSize: {
+				'3xs': '0.5rem',
+				'2xs': '0.65rem',
+			},
 
 			colors: {
 				themeGrey       : {
@@ -31,18 +32,18 @@ module.exports = {
 				},
 
 				themeColor01: {
-					100: '#263D42'
+					100: '#263d42'
 				},
 				themeColor02: {
-					100: '#CCDBDC'
+					100: '#ccdbdc'
 				},
 				themeColor03: colors.zinc,
-				green: colors.lime,
-				red: colors.red,
+				green       : colors.lime,
+				red         : colors.red,
 
-				brandPurple     : 'rgb(114, 19, 234)',
-				brandPink       : 'rgb(253, 52, 156)',
-				themeBlack: '#0a0a0a'
+				brandPurple: 'rgb(114, 19, 234)',
+				brandPink  : 'rgb(253, 52, 156)',
+				themeBlack : '#0a0a0a'
 			}
 		},
 	},
