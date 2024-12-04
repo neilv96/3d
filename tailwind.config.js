@@ -14,12 +14,11 @@ module.exports = {
 			teko  : 'teko'
 		},
 
-		extend: {
-			fontSize: {
+		extend    : {
+			fontSize   : {
 				'3xs': '0.5rem',
 				'2xs': '0.65rem',
 			},
-
 			colors: {
 				themeGrey       : {
 					100: '#292929',

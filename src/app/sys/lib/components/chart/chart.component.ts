@@ -15,6 +15,7 @@ export class ChartComponent implements AfterViewInit, OnChanges {
 
 	@ViewChild('ChartWrapper') chartWrapper!: ElementRef;
 	@Input() datasets: ChartDataset<any, any>[] = [];
+	@Input() max: number = 0;
 
 	@Input() labels: any[] = [];
 	@Input() options: ChartOptions<any>;
@@ -60,7 +61,14 @@ export class ChartComponent implements AfterViewInit, OnChanges {
 							labels  : this.labels,
 							datasets: this.datasets
 						},
+
+
 						options: {
+							layout: {
+								padding: {
+									right: 10
+								}
+							},
 							plugins    : {
 								legend: {
 									labels: {
@@ -86,7 +94,9 @@ export class ChartComponent implements AfterViewInit, OnChanges {
 
 								x: {
 									stacked: true,
+									max: this.max,
 									ticks  : {
+
 										display: false
 									}
 								},
@@ -102,6 +112,8 @@ export class ChartComponent implements AfterViewInit, OnChanges {
 						plugins
 					}
 			);
+
+			console.log(this.chartObj);
 
 		}
 	}

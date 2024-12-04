@@ -1,0 +1,31 @@
+<div class="card w-48">
+		<div class="header-group">
+				<div class="header">Custom Object Configuration</div>
+		</div>
+		<div class="w-full flex flex-col ">
+				<div [formGroup]="objectFormGroup" class="flex flex-col w-full justify-center items-center divide-y  divide-themeColor03-950">
+						<div class="flex w-full h-8 items-center divide-x divide-themeColor03-950">
+								<div class="pl-2 h-full flex items-center justify-start flex-1">Name</div>
+								<input [formControlName]="'name'" matInput class="h-full text-center text-white bg-themeColor03-900 w-24"/>
+						</div>
+
+						<div class="flex w-full h-8 items-center divide-x divide-themeColor03-950">
+								<div class="pl-2 h-full flex items-center justify-start flex-1">Height</div>
+								<input [formControlName]="'height'" matInput class="h-full text-center text-white bg-themeColor03-900 w-12"/>
+
+						</div>
+						<div class="flex w-full h-8 items-center divide-x divide-themeColor03-950">
+								<div class="pl-2 h-full flex items-center justify-start flex-1">Width</div>
+								<input [formControlName]="'width'" matInput class="h-full text-center text-white bg-themeColor03-900 w-12"/>
+						</div>
+						<div class="flex w-full h-8 items-center divide-x divide-themeColor03-950">
+								<div class="pl-2 h-full flex items-center justify-start flex-1">Depth</div>
+								<input [formControlName]="'depth'" matInput class="h-full text-center text-white bg-themeColor03-900 w-12"/>
+						</div>
+						<div class="w-full flex h-8 divide-x divide-themeColor03-950">
+								<div class="flex-1 flex transition-colors items-center justify-center w-full   cursor-pointer hover:bg-themeColor03-800">Cancel</div>
+								<div class="flex-1 flex transition-colors items-center justify-center w-full   cursor-pointer hover:bg-themeColor03-800" (click)="submit()">Create Object</div>
+						</div>
+				</div>
+		</div>
+</div>

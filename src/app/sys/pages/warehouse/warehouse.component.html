@@ -2,7 +2,7 @@
 		<canvas class="relative w-full h-full z-0" #container></canvas>
 		<div class="absolute top-2 left-2 flex flex-col gap-1 select-none">
 				<div class="relative card">
-						<div class="w-full h-full flex flex-col divide-y divide-themeColor03-950">
+						<div class="w-full h-full flex flex-col ">
 								<div class="header-group ">
 										<div (click)="editing = false" [ngClass]="!editing ? 'text-green-600 bg-themeColor03-900' : ''" class="header-button w-1/3 ">View</div>
 										<div (click)="editing = true" [ngClass]="editing ? 'text-green-600 bg-themeColor03-900' : ''" class="header-button w-1/3">Add Objects</div>
@@ -19,7 +19,7 @@
 
 												}
 
-												<div (click)="creatingObject = true" class="button mt-auto">Add Custom Object</div>
+												<div (click)="openCustomObjectDialog()" class="button mt-auto">Add Custom Object</div>
 
 										}
 										@if (!editing) {
@@ -37,14 +37,14 @@
 				<div class="relative card">
 						<div class="w-full h-full flex flex-col divide-y divide-themeColor03-950">
 								<div class="header-group ">
-										<div class="header-button flex-1">Content Tracker</div>
+										<div class="header-button flex-1">Inventory</div>
 								</div>
 								<div class="w-full flex-1 flex flex-col card-body">
 										<div class="grid grid-cols-2 w-full text-center">
-												<div>Pallets</div>
-												<div>{{ pallets.length }}</div>
-												<div>Restrictions</div>
-												<div>{{ restrictions.length }}</div>
+												<div class="text-start">Pallets</div>
+												<div class="text-end">{{ pallets.length }}</div>
+												<div class="text-start">Restrictions</div>
+												<div class="text-end">{{ restrictions.length }}</div>
 										</div>
 
 
@@ -58,7 +58,7 @@
 										<div class="header flex-1">Volume</div>
 								</div>
 
-								<app-chart [datasets]="chartVolumeData" [labels]="chartVolumeLabel"></app-chart>
+								<app-chart [max]="spaceData.totalVolume" [datasets]="chartVolumeData" [labels]="chartVolumeLabel"></app-chart>
 
 
 						</div>
@@ -68,7 +68,7 @@
 								<div class="header-group ">
 										<div class="header flex-1">Area</div>
 								</div>
-								<app-chart [datasets]="chartAreaData" [labels]="chartAreaLabel"></app-chart>
+								<app-chart  [max]="spaceData.totalArea" [datasets]="chartAreaData" [labels]="chartAreaLabel"></app-chart>
 						</div>
 				</div>
 				<div class="relative card">
@@ -109,46 +109,46 @@
 				</div>
 		</div>
 
-		@if (creatingObject) {
-				<div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-50 dialog">
+<!--		@if (creatingObject) {-->
+<!--				<div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-50 dialog">-->
 
-						<div [formGroup]="objectFormGroup" class="w-full h-full flex flex-col">
-								<div class="w-full h-12 flex justify-center ">
-										<div class="header flex-1">Create a New Object</div>
-								</div>
-								<div class="sub-header">Metadata</div>
-								<div class="w-full h-8 flex flex-col justify-center">
-										<div class="row">
-												<div class="sub-header flex-1">Name</div>
-												<input [formControlName]="'name'" matInput class="text-center text-black flex-1"/>
-										</div>
-								</div>
+<!--						<div [formGroup]="objectFormGroup" class="w-full h-full flex flex-col">-->
+<!--								<div class="w-full h-12 flex justify-center ">-->
+<!--										<div class="header flex-1">Create a New Object</div>-->
+<!--								</div>-->
+<!--								<div class="sub-header">Metadata</div>-->
+<!--								<div class="w-full h-8 flex flex-col justify-center">-->
+<!--										<div class="row">-->
+<!--												<div class="sub-header flex-1">Name</div>-->
+<!--												<input [formControlName]="'name'" matInput class="text-center text-black flex-1"/>-->
+<!--										</div>-->
+<!--								</div>-->
 
-								<div class="sub-header">Dimensions</div>
-								<div class="w-full h-24 flex flex-col justify-center">
+<!--								<div class="sub-header">Dimensions</div>-->
+<!--								<div class="w-full h-24 flex flex-col justify-center">-->
 
-										<div class="row">
-												<div class="sub-header flex-1">Height</div>
-												<input [formControlName]="'height'" matInput class="text-center text-black flex-1"/>
+<!--										<div class="row">-->
+<!--												<div class="sub-header flex-1">Height</div>-->
+<!--												<input [formControlName]="'height'" matInput class="text-center text-black flex-1"/>-->
 
-										</div>
-										<div class="row">
-												<div class="sub-header flex-1">Width</div>
-												<input [formControlName]="'width'" matInput class="text-center text-black flex-1"/>
-										</div>
-										<div class="row">
-												<div class="sub-header flex-1">Depth</div>
-												<input [formControlName]="'depth'" matInput class="text-center text-black flex-1"/>
-										</div>
-								</div>
+<!--										</div>-->
+<!--										<div class="row">-->
+<!--												<div class="sub-header flex-1">Width</div>-->
+<!--												<input [formControlName]="'width'" matInput class="text-center text-black flex-1"/>-->
+<!--										</div>-->
+<!--										<div class="row">-->
+<!--												<div class="sub-header flex-1">Depth</div>-->
+<!--												<input [formControlName]="'depth'" matInput class="text-center text-black flex-1"/>-->
+<!--										</div>-->
+<!--								</div>-->
 
-								<div class="flex w-full h-12 mt-auto items-center justify-center gap-4">
-										<div class="header-button" (click)="creatingObject = false">Cancel</div>
-										<div class="header-button" (click)="onFormSubmit()">Create Object</div>
-								</div>
-						</div>
-				</div>
-		}
+<!--								<div class="flex w-full h-12 mt-auto items-center justify-center gap-4">-->
+<!--										<div class="header-button" (click)="creatingObject = false">Cancel</div>-->
+<!--										<div class="header-button" (click)="onFormSubmit()">Create Object</div>-->
+<!--								</div>-->
+<!--						</div>-->
+<!--				</div>-->
+<!--		}-->
 
 
 		@if (restricting) {

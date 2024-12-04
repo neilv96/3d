@@ -1,13 +1,20 @@
 <div class="card w-48 ">
 		<div class="header-group">
 				<div class="header">Object Generator Configuration</div>
-
 		</div>
 		<div class="w-full flex flex-col  ">
-				<div [formGroup]="optimizeFg" class="flex flex-col w-full h-16 justify-center items-center ">
+				<div [formGroup]="optimizeFg" class="flex flex-col w-full h-32 justify-center items-center ">
 						<div class="flex w-full h-8 items-center divide-x divide-themeColor03-950">
 								<div class="h-full flex items-center justify-center flex-1">Pallets</div>
 								<input [formControlName]="'pallets'" matInput class="h-full text-center text-white bg-themeColor03-900 w-12" />
+						</div>
+						<div class="flex w-full h-8 items-center divide-x divide-themeColor03-950">
+								<div class="h-full flex items-center justify-center flex-1">X-Axis Padding</div>
+								<input [formControlName]="'xPadding'" matInput class="h-full text-center text-white bg-themeColor03-900 w-12" />
+						</div>
+						<div class="flex w-full h-8 items-center divide-x divide-themeColor03-950">
+								<div class="h-full flex items-center justify-center flex-1">Z-Axis Padding</div>
+								<input [formControlName]="'zPadding'" matInput  class="h-full text-center text-white bg-themeColor03-900 w-12" />
 						</div>
 
 

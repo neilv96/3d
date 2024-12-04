@@ -4,12 +4,11 @@
 
 .header-button {
 	@extend .button;
-	@apply font-bold;
 }
 
 
 .header {
-	@apply font-bold text-2xs h-8 flex items-center justify-center ;
+	@apply text-2xs h-8 flex items-center justify-center ;
 }
 
 .header-group {
@@ -18,7 +17,6 @@
 
 .sub-header {
 	@extend .header;
-	@apply font-semibold;
 }
 
 .card {

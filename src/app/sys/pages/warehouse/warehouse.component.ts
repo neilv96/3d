@@ -12,8 +12,10 @@ import { GLTFExporter }                                                  from 't
 import { GLTFLoader }                                                    from 'three/examples/jsm/loaders/GLTFLoader';
 import { VRButton }                                                      from 'three/examples/jsm/webxr/VRButton';
 import tinyColor                                                         from 'tinycolor2';
-import { ChartComponent }                                                from '../../lib/components/chart/chart.component';
-import { OptimizerDialogComponent }                                      from './components/optimizer-dialog/optimizer-dialog.component';
+import { ChartComponent }                                from '../../lib/components/chart/chart.component';
+import { GeneratorConfigIntf, OptimizerDialogComponent }             from './components/optimizer-dialog/optimizer-dialog.component';
+import { CreateCustomObjectDialogComponent, CustomObjectConfigIntf } from './components/create-custom-object-dialog/create-custom-object-dialog.component';
+import { WarehouseService }                                              from './services/warehouse.service';
 
 
 
@@ -129,9 +131,18 @@ export class WarehouseComponent implements AfterViewInit {
 	chartAreaData: ChartDataset<any, any>[] = [];
 	chartAreaLabel: string[] = [ 'Area' ];
 
+	address: string = 'Constitution Place, Level 9/1 Constitution Ave, Canberra ACT 2601';
+
 	constructor(
-			public dialog: MatDialog
-	) {}
+			public dialog: MatDialog,
+			public warehouseSvc: WarehouseService
+	) {
+
+
+		this.warehouseSvc.getCoordinates(this.address).subscribe(resp => {
+			console.log('GOOGLE', resp)
+		})
+	}
 
 	ngAfterViewInit() {
 		this.init();
@@ -324,11 +335,11 @@ export class WarehouseComponent implements AfterViewInit {
 				pointRadius              : 0,
 				pointHoverRadius         : 2,
 				pointHitRadius           : 10,
-				fill                     : true,
+				fill                     : true
 			},
 			{
 				label                    : 'Available',
-				data                     : [ space.totalArea ],
+				data                     : [ space.availableArea ],
 				backgroundColor          : '#bef264', //500
 				hoverBackgroundColor     : hover('#84cc16'),
 				borderColor              : '#84cc16',
@@ -400,14 +411,14 @@ export class WarehouseComponent implements AfterViewInit {
 			let boundBox = new THREE.Box3().setFromObject(gltf.scene);
 			let size = boundBox.getSize(new THREE.Vector3());
 
-			console.log('SIZE', size)
-			let boxMesh = new THREE.Mesh(new THREE.BoxGeometry(size.x,3,size.z), new THREE.MeshBasicMaterial({
-				                                                                                                      side       : THREE.DoubleSide,
-				                                                                                                      opacity    : 0,
-				                                                                                                      transparent: true,
-				                                                                                                      color      : new THREE.Color(0xff00ff)
-			                                                                                                      }));
-			boxMesh.position.set(0,1.7,0);
+			console.log('SIZE', size);
+			let boxMesh = new THREE.Mesh(new THREE.BoxGeometry(size.x, 3, size.z), new THREE.MeshBasicMaterial({
+				                                                                                                   side       : THREE.DoubleSide,
+				                                                                                                   opacity    : 0,
+				                                                                                                   transparent: true,
+				                                                                                                   color      : new THREE.Color(0xff00ff)
+			                                                                                                   }));
+			boxMesh.position.set(0, 1.7, 0);
 			this.containerMesh = boxMesh;
 			this.containerBox = new THREE.Box3().setFromObject(boxMesh);
 			this.scene.add(boxMesh);
@@ -439,7 +450,7 @@ export class WarehouseComponent implements AfterViewInit {
 			//@ts-ignore
 			let otherTempMaterial = gltf.scene.children[0].material;
 			let mesh = gltf.scene.children[0];
-			mesh.position.set(0, 0, 0);
+			mesh.position.set(0, 1, 0);
 			mesh.scale.set(0.02, 0.02, 0.02);
 			this.pallet = mesh;
 			this.newPallet = mesh.clone();
@@ -536,13 +547,23 @@ export class WarehouseComponent implements AfterViewInit {
 		return box1.containsBox(box2);
 	}
 
+	openCustomObjectDialog() {
+		let ref = this.dialog.open(CreateCustomObjectDialogComponent);
+		ref.afterClosed().subscribe(result => {
+			if (result) {
+				console.log('RESULT', result)
+				this.createCustomObjectType(result);
+			}
+		})
+	}
+
 	setupObjectWizard() {
 		let ref = this.dialog.open(OptimizerDialogComponent, {
 			data: {
 				objects: this.customObjects
 			}
 		});
-		ref.afterClosed().subscribe(result => {
+		ref.afterClosed().subscribe((result: GeneratorConfigIntf) => {
 
 			if (result) {
 				this.wiz(result);
@@ -551,8 +572,10 @@ export class WarehouseComponent implements AfterViewInit {
 
 	}
 
-	wiz(count: number) {
+	wiz(config: GeneratorConfigIntf) {
 
+
+		console.log('CONFIG', config);
 		let toBeRemoved: THREE.Object3D<THREE.Event>[] = [];
 		this.scene.traverse(x => {
 			if (x.userData && x.userData['name'] && x.userData['name'] === 'pallet') {
@@ -578,11 +601,10 @@ export class WarehouseComponent implements AfterViewInit {
 		let maxStackSize: number = 6;
 		let currentStackSize: number = 0;
 		let obj: THREE.Object3D;
-		let xPadding: number = 0;
-		let zPadding: number = 0;
+
 		let unplacedObjectCount: number = 0;
 
-		for (let i = 0; i < count; i++) {
+		for (let i = 0; i < config.count; i++) {
 			obj = this.pallet.clone();
 			obj.userData = {name: 'pallet'};
 			let objSize;
@@ -604,7 +626,7 @@ export class WarehouseComponent implements AfterViewInit {
 
 				let tempPosition: THREE.Vector3 = currentPosition.clone();
 
-				tempPosition.setX(currentPosition.x + this.palletSize.x + xPadding);
+				tempPosition.setX(currentPosition.x + this.palletSize.x + config.xPadding);
 				tempPosition.setY(this.palletSize.y);
 
 				let tempBoundBox = new THREE.Box3().setFromCenterAndSize(tempPosition, this.palletSize);
@@ -615,7 +637,7 @@ export class WarehouseComponent implements AfterViewInit {
 				while (!this.containedWithin(this.warehouseBox, tempBoundBox) || this.intersectsRestriction(tempBoundBox)) {
 
 					if (!this.containedWithin(this.warehouseBox, tempBoundBox)) {
-						startingPosition.setZ(tempPosition.z + this.palletSize.z + zPadding);
+						startingPosition.setZ(tempPosition.z + this.palletSize.z + config.zPadding);
 						tempPosition = startingPosition.clone();
 						tempBoundBox = new THREE.Box3().setFromCenterAndSize(tempPosition, this.palletSize);
 
@@ -631,8 +653,8 @@ export class WarehouseComponent implements AfterViewInit {
 					//if warehouse is full
 					if (tempBoundBox.max.z > this.warehouseBox.max.z) {
 						full = true;
-						unplacedObjectCount = count - i;
-						i = count;
+						unplacedObjectCount = config.count - i;
+						i = config.count;
 						break;
 					}
 
@@ -812,22 +834,19 @@ export class WarehouseComponent implements AfterViewInit {
 
 	}
 
-	onFormSubmit() {
-		let height: number = this.objectFormGroup.get('height')!.value!;
-		let width: number = this.objectFormGroup.get('width')!.value!;
-		let depth: number = this.objectFormGroup.get('depth')!.value!;
-		let name: string = this.objectFormGroup.get('name')!.value!;
+	createCustomObjectType(config: CustomObjectConfigIntf) {
 
-		let mesh = new THREE.Mesh(new THREE.BoxGeometry(width, height, depth), new THREE.MeshBasicMaterial({
+
+		let mesh = new THREE.Mesh(new THREE.BoxGeometry(config.width, config.height, config.depth), new THREE.MeshBasicMaterial({
 			                                                                                                   color      : 0x0000ff,
 			                                                                                                   transparent: true,
 			                                                                                                   opacity    : 0.5
 		                                                                                                   }));
 
 		mesh.userData = {
-			name       : name,
+			name       : config.name,
 			customIndex: this.customObjects.length,
-			height     : height
+			height     : config.height
 		};
 
 		this.customObjects.push(mesh);
