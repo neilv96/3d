@@ -22,6 +22,7 @@ import { LandingComponent } from './landing/landing.component';
 import { ThreeMenuComponent } from './pages/three-menu/three-menu.component';
 import { ThreeRelationshipChartComponent } from './pages/three-relationship-chart/three-relationship-chart.component';
 import { ThreeTelstraComponent } from './pages/three-telstra/three-telstra.component';
+import { MapComponent } from './pages/map/map.component';
 
 
 export type Status = 'Complete' | 'Incomplete' | 'unknown'
@@ -171,6 +172,14 @@ export const routes: Routes = [
 		component   : ThreeTelstraComponent,
 				data: {
 			status: 'Complete'
+		}
+	},
+	{
+		path        : 'map',
+		title       : 'Map',
+		component   : MapComponent,
+		data: {
+			status: 'Incomplete'
 		}
 	}
 ];
