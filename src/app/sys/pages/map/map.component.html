@@ -1,3 +1,6 @@
-<div class="w-full h-full">
-		<google-map  [options]="options" />
+<div class="w-full h-full relative">
+		<div class="absolute z-50 left-2 top-14 w-72">
+				<div (click)="toggleMarkers()" class="w-24 h-12 bg-themeColor03-50 flex items-center justify-center cursor-pointer">Markers</div>
+		</div>
+		<google-map [height]="'100vh'" [width]="'100vw'"#googleMap [options]="options" />
 </div>

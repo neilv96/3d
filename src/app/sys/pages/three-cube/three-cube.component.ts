@@ -215,6 +215,7 @@ export class ThreeCubeComponent implements OnInit, AfterViewInit {
 		                                                 side       : THREE.DoubleSide
 	                                                 });
 
+
 	//track which notification card is currently selected - currently can only be a single id or undefined - to
 	selectedNotificationId: number | undefined = undefined;
 
